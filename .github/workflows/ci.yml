@@ -1,0 +1,60 @@
+name: Transit BI — CI inicial
+
+on:
+  push:
+    branches: [main, "ci/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Python 3.14 — lint, fixtures y secretos
+    runs-on: windows-2025
+    timeout-minutes: 20
+    env:
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+      PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
+    steps:
+      - name: Checkout sin credenciales persistidas
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Python fijado
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.14.7"
+          architecture: x64
+      - name: Verificar política de archivos
+        run: python infra/ci/check_repository.py
+      - name: Instalar dependencias con hashes
+        run: >-
+          python -m pip --isolated install --index-url https://pypi.org/simple
+          --only-binary=:all: --require-hashes -r requirements-dev.lock
+      - name: Verificar dependencias
+        run: python -m pip check
+      - name: Lint completo del código
+        run: python -m ruff check src tests infra
+      - name: Pruebas unitarias con fixtures sintéticos
+        run: python -m pytest tests/unit -q --basetemp=.cache/pytest-ci --junitxml=.cache/ci-results/unit-tests.xml
+      - name: Construir paquete sin red
+        run: python -m build --wheel --no-isolation --outdir .cache/package-dist
+      - name: Preparar escáner fijado y verificar checksum
+        run: python infra/ci/install_gitleaks.py
+      - name: Escanear historial y candidatos con control positivo
+        run: python infra/ci/check_secrets.py
+      - name: Conservar solo resultados sanitizados
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ci-results-${{ github.run_id }}
+          path: .cache/ci-results/
+          if-no-files-found: ignore
+          retention-days: 7

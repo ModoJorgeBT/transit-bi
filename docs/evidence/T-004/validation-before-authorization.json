@@ -1,0 +1,17 @@
+{
+  "verified_at_utc": "2026-12-01T20:57:00.941616+00:00",
+  "task": "T-004",
+  "objective": "OB-008",
+  "result": "inventory_and_selection_verified_dependency_pending",
+  "runtime_manifest": "infra/docker/config/runtime-versions.json",
+  "dependency_pending": "T-003",
+  "inventory_obtained": true,
+  "sql_server_image_pinned": true,
+  "migration_tool_selected_by_user": "Flyway Community 13.13.0",
+  "migration_execution": "not_executed; future T-011/T-012/T-013/T-022",
+  "artifact_sha256": {
+    "docs/environment.md": "426d9797aa9cec09032732fb5b2db49b645c574e242db3c28bd23da990c7243a",
+    "infra/docker/config/runtime-versions.json": "dd826ec0dbcedb4fc3dfd98d274eb3e3666f50c5f82b4a0bb342da246e447503",
+    "docs/adr/0009-flyway-migrations.md": "1db16a85f47c6da548eb2a6d017f11d6b292885504e2eece1e601b6364835fd2"
+  }
+}

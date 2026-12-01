@@ -1,0 +1,187 @@
+{
+  "verified_at_utc": "2026-12-01T21:26:09.899799+00:00",
+  "task": "T-006",
+  "objective": "OB-008",
+  "requirements": [
+    "RNF-006",
+    "PR-014",
+    "SEG-001"
+  ],
+  "result": "passed",
+  "result_scope": "local_only",
+  "task_status": "en_curso",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "commands": [
+    {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "docs/evidence/T-006/verify_legacy_equivalence.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "infra/ci/check_repository.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "src",
+        "tests",
+        "infra"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/unit",
+        "-q",
+        "--basetemp=C:\\Users\\User\\Documents\\Maestría AD\\Cuatrimestre 4\\Tecnicas Av. de Vis. de Datos\\Proyecto Final\\Transit BI\\.cache\\pytest-t006-3wvpdeow",
+        "--junitxml=C:\\Users\\User\\Documents\\Maestría AD\\Cuatrimestre 4\\Tecnicas Av. de Vis. de Datos\\Proyecto Final\\Transit BI\\.cache\\ci-results\\unit-tests.xml"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "-m",
+        "build",
+        "--wheel",
+        "--no-isolation",
+        "--outdir",
+        ".cache/package-dist"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".cache\\tools\\actionlint\\actionlint.exe",
+        "-shellcheck=",
+        "-pyflakes=",
+        ".github/workflows/ci.yml"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "infra/ci/check_secrets.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "unit_tests_passed": 95,
+  "legacy_findings_resolved": 36,
+  "legacy_files_equivalent": 9,
+  "lint": "src/tests/infra passed without ignores",
+  "workflow_syntax": "actionlint passed",
+  "actionlint": {
+    "source": "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_windows_amd64.zip",
+    "sha256": "6e7241b51e6817ea6a047693d8e6fed13b31819c9a0dd6c5a726e1592d22f6e9",
+    "version": "v1.7.12"
+  },
+  "secrets_scan": {
+    "verified_at_utc": "2026-12-01T21:26:09.888471+00:00",
+    "scanner": "Gitleaks 8.30.1",
+    "result": "passed",
+    "history_findings": 0,
+    "candidate_findings": 0,
+    "positive_control_detected": true,
+    "candidate_files": 211,
+    "redaction": "100%",
+    "secret_values_logged": false
+  },
+  "tool_pins": {
+    "verified_date": "2026-12-01",
+    "checkout": {
+      "repository": "actions/checkout",
+      "version": "v6.0.2",
+      "commit": "de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+    },
+    "setup_python": {
+      "repository": "actions/setup-python",
+      "version": "v6.3.0",
+      "commit": "ece7cb06caefa5fff74198d8649806c4678c61a1"
+    },
+    "upload_artifact": {
+      "repository": "actions/upload-artifact",
+      "version": "v4.6.2",
+      "commit": "ea165f8d65b6e75b540449e92b4886f43607fa02"
+    },
+    "gitleaks": {
+      "version": "8.30.1",
+      "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_windows_x64.zip",
+      "sha256": "d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e"
+    },
+    "source": "GitHub REST: refs de tags y digest del asset del release oficial, consultados en esta sesión"
+  },
+  "artifact_sha256": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "ff68d82fe37c2e8fc5dcdd1c2f05a6c5f1e0d03f7944358b8afe0dcdf11fac25"
+    },
+    {
+      "path": ".gitleaks.toml",
+      "sha256": "f2aef468c02879ff40c2f5657ccbdef2c410f7fce77aa9a200238309980116db"
+    },
+    {
+      "path": "infra/ci/tool-versions.json",
+      "sha256": "dab3e04398260b7a87b954c3975e78e9401ee4f1f260bcef62f5d4e91c420f9f"
+    },
+    {
+      "path": "infra/ci/check_repository.py",
+      "sha256": "f68bd364dad9ed97351de9c64e6fc7a11f354518e2b3b5d4baee39aca365f27c"
+    },
+    {
+      "path": "infra/ci/check_secrets.py",
+      "sha256": "f8e7ad1847b4d0b0ec14340fb65ec92e1dddc082386ad401890c790c9589ab6f"
+    },
+    {
+      "path": "infra/ci/install_gitleaks.py",
+      "sha256": "8170de1903e887452ae70bd1e9681273493e5ba0a9f5f0db288d49d88f56a879"
+    },
+    {
+      "path": "tests/unit/test_ci_repository_policy.py",
+      "sha256": "3a8308210eb794dd9bf2eef0a208e3f56257661339c45a552c6a601c2680dfc4"
+    },
+    {
+      "path": "docs/evidence/T-006/verify_ci_local.py",
+      "sha256": "44a0f35e049f02da0d836be586b6c66bbe492a6646cfc235b9bd8275aa6354a0"
+    },
+    {
+      "path": "docs/evidence/T-006/verify_legacy_equivalence.py",
+      "sha256": "9f7c45280c01ac31f97e44af2550ed203ee8e5497d9e8f2f1df63e4671e5eeec"
+    },
+    {
+      "path": "requirements-dev.lock",
+      "sha256": "ce6f00ca003210fc71de4d8f6861a6c52ff1cc19df131a00e13630f7f8bb98ca"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "51f59c4743c9d36ca1dfc26fe3923be484e85d0c647b2508f2eb693eb9fcae4e"
+    }
+  ],
+  "github_run_url": null,
+  "github_commit": null,
+  "remote_published": false,
+  "sql_or_data_pipeline_executed": false,
+  "remaining": "Publicar rama autorizada con dependencias locales pendientes de commit y registrar un run verde real de GitHub Actions"
+}

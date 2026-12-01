@@ -1,0 +1,4 @@
+title = "TRANSIT BI — reglas estándar de Gitleaks"
+
+[extend]
+useDefault = true

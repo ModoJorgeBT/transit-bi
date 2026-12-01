@@ -1,0 +1,53 @@
+{
+  "verified_at_utc": "2026-12-01T21:26:46.672028+00:00",
+  "task": "T-001",
+  "objective": "OB-008",
+  "requirements": [
+    "SDD-001",
+    "SDD-002",
+    "SDD-003",
+    "SDD-004",
+    "SDD-005"
+  ],
+  "command": ".\\.venv\\Scripts\\python.exe docs/evidence/T-001/validate_sdd.py",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "spec_version": "5.0.0",
+  "plan_version": "5.0.2",
+  "result": "passed",
+  "known_ids": 194,
+  "task_count": 85,
+  "objectives_covered": [
+    "OB-001",
+    "OB-002",
+    "OB-003",
+    "OB-004",
+    "OB-005",
+    "OB-006",
+    "OB-007",
+    "OB-008"
+  ],
+  "dependency_graph": "acyclic",
+  "semantic_review": [
+    "Tareas se mantienen en el alcance de intent y conservan IDs",
+    "Evidencia parcial separada de requisitos/PR completos y pendientes",
+    "Desconocido -1 alineado en DW, detector, API y tareas",
+    "PR-015 aislado del pipeline; DQ-005 conserva rechazo NULL",
+    "Flyway JDBC separado de Python/ODBC; implementación posterior pendiente"
+  ],
+  "business_decisions": "Aprobación humana registrada en ADR-0008/0009",
+  "artifact_sha256": {
+    "intent.md": "ff331e8fb7877eb315d2432c44822fd79c62af5bbfe2a64576f22b35824f1193",
+    "spec.md": "73d5bbaca8368ff7d203815303e333c614860a3de34599c6bf3686c77444f252",
+    "plan.md": "7d4212b9770d7a0f1103656bb4e77592ac2b5ac99883cf1ab52f3d28ff608add",
+    "docs/evidence/template.md": "c921dbd40972e31cc189b91e5eaa5b67c8dce6df883b61f28598922477130c7b",
+    "docs/adr/0008-sdd-unknown-zone-and-semantic-oracle.md": "11f62b271c6c98d97a149cf5293b4ceeb70050466880c6cb9dcb099d5566e406",
+    "docs/adr/0009-flyway-migrations.md": "1db16a85f47c6da548eb2a6d017f11d6b292885504e2eece1e601b6364835fd2",
+    "docs/evidence/T-001/validate_sdd.py": "0c61e2dc9a65875706edf37be94decd9369a93b85bd0c768152ac474ce8ae949"
+  },
+  "not_executed": [
+    "SQL/ETL",
+    "Medidas DAX en Power BI",
+    "Detector/IA/API/CI"
+  ],
+  "scope": "Cierre de base documental T-001; no aceptación del MVP ni cierre T-085"
+}

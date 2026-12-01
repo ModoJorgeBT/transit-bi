@@ -1,6 +1,6 @@
 # Spec — Transit BI
 
-**Versión del contrato:** 4.1.0.  
+**Versión del contrato:** 5.0.0.
 **Estado:** especificación inicial para implementación; no acredita funcionalidades implementadas.  
 **Fecha:** 2026-12-01.  
 **Documentos de origen:** [intent.md](intent.md) y `docs/architecture/Arquitectura Proyecto.jpeg`.  
@@ -66,7 +66,7 @@ flowchart TD
 | ID | Requisito |
 | --- | --- |
 | ARQ-001 | Docker Compose deberá definir `sqlserver`, `migrate`, `api` y `worker`. API y worker podrán compartir imagen, con comandos distintos. No se requiere Redis, Celery ni otro motor de base de datos para el MVP. |
-| ARQ-002 | El motor será SQL Server 2022 Developer para desarrollo académico, con imagen fijada por versión y digest antes de implementar. Los servicios Python usarán Python 3.14, FastAPI, Pydantic 2, PyArrow y acceso ODBC parametrizado; las versiones exactas se fijarán en el lockfile. La versión 3.14 reemplaza 3.11 por decisión explícita del usuario; cada dependencia y la imagen Linux deberán comprobar su compatibilidad antes de incorporarse. |
+| ARQ-002 | El motor será SQL Server 2022 Developer para desarrollo académico, con imagen fijada por versión y digest antes de implementar. Los servicios Python usarán Python 3.14, FastAPI, Pydantic 2, PyArrow y acceso ODBC parametrizado; las versiones exactas se fijarán en el lockfile. La versión 3.14 reemplaza 3.11 por decisión explícita del usuario; cada dependencia y la imagen Linux deberán comprobar su compatibilidad antes de incorporarse. El servicio migrate utilizará Flyway Community 13.13.0 con JDBC y una imagen propia fijada por digest al implementarse; API y worker usarán Python/ODBC. |
 | ARQ-003 | API y worker deberán esperar la disponibilidad real de SQL Server; las migraciones deberán finalizar correctamente antes de aceptar trabajos. Se usarán healthchecks y dependencias de Compose. |
 | ARQ-004 | La base `TransitBI` contendrá los esquemas `ops`, `bronze`, `silver` y `gold`; archivos originales y datos SQL tendrán almacenamiento persistente separado del ciclo de vida de contenedores. |
 | ARQ-005 | La API solo validará, encolará y consultará. La ingesta, transformación, detección e interpretación correrán en el worker; no dependerán únicamente de tareas en memoria de FastAPI. |
@@ -86,6 +86,8 @@ La revisión 3.0.0 adopta la política Silver indicada por el usuario: rechazo p
 La revisión 4.0.0 registra la autorización posterior de construir Gold con `03_gold.sql` completo: seis dimensiones físicas, hecho por `(file_id,source_row)`, claves naturales, desconocido `-1` y reemplazo transaccional de hechos por archivo. Bronze y Silver no se borran. El núcleo local no conserva snapshots históricos de hechos ni nombres geográficos; las interfaces versionadas y hechos complementarios del contrato siguen pendientes. Ver ADR-0006.
 
 La revisión 4.1.0 incorpora las cuatro vistas iniciales de `04_views.sql` y la ejecución completa de `05_validate.sql`. Las vistas agregadas conservan importes firmados y NULL; no sustituyen los KPI filtrados ni las futuras interfaces de snapshots. La validación añadirá comparación por registro y referencias independientes para detectar inconsistencias que conteos/sumas globales puedan ocultar.
+
+La revisión 5.0.0 incorpora decisiones expresamente aprobadas por el usuario (ADR-0008/0009): -1 como zona técnica desconocida también en detector/API, PR-015 como oráculo semántico aislado sin cambiar DQ-005, y Flyway para el servicio migrate. Se incrementa la versión mayor por el cambio contractual de población del detector. No se migran ni reclasifican datos reales en esta revisión.
 
 ## 4. Contratos de datos e ingesta
 
@@ -276,7 +278,7 @@ La propina analizada se limitará a pagos con tarjeta; el total y las propinas n
 | API-018 | `GET /api/v1/alerts/{alert_id}` | UUID | 200: evidencia completa, versiones y última explicación válida o estado de fallo. |
 | API-019 | `POST /api/v1/alerts/{alert_id}/explanations` | `prompt_version`, `model_config_id` registrados | 202/200: trabajo de explicación, estado y `reused`; no cambia la detección. |
 
-**API-020 — Semántica de consulta:** `date_from` es inclusiva y `date_to` exclusiva, ambas sobre inicio local del viaje y dentro del snapshot. Por defecto se usará el mes completo. Zona no existente en el catálogo devolverá 422; zona 0 es consultable. Un resultado válido sin población devolverá 200 con conteos cero y cocientes `null`. Para el resumen de calidad completo se usará API-012; los registros sin fecha válida no se asignarán artificialmente a una fecha de viaje.
+**API-020 — Semántica de consulta:** `date_from` es inclusiva y `date_to` exclusiva, ambas sobre inicio local del viaje y dentro del snapshot. Por defecto se usará el mes completo. Zona no existente en el catálogo devolverá 422; el miembro técnico -1 es consultable para cobertura de desconocidos. Un resultado válido sin población devolverá 200 con conteos cero y cocientes `null`. Para el resumen de calidad completo se usará API-012; los registros sin fecha válida no se asignarán artificialmente a una fecha de viaje.
 
 **API-021 — Errores mínimos:** 401 por ausencia/token inválido, 403 por rol insuficiente, 404 por recurso inexistente, 409 por conflicto de idempotencia/fuente ya conocido o snapshot no publicable, 422 por contrato inválido y 503 por DB/cola no disponible. Si un conflicto de fuente se descubre al descargar o calcular el hash después del 202, el trabajo finalizará con `failed` y código `source_period_conflict`; no se intentará cambiar retroactivamente la respuesta HTTP ni publicar ese archivo. Un proveedor IA caído se reflejará en su trabajo persistido, sin convertir una consulta de alerta existente en 503.
 
@@ -430,7 +432,7 @@ Alertas altas =
 | ID | Requisito |
 | --- | --- |
 | AN-001 | El detector operará exclusivamente sobre un snapshot publicado de Gold y una configuración versionada `anomaly-v1`. No usará texto del LLM para decidir si existe anomalía. |
-| AN-002 | El bucket será una hora local de inicio y zona de origen. Se evaluarán las zonas resueltas con actividad en el mes; zona 0 quedará excluida y su cobertura se informará. Se completará la grilla de días/horas del mes con volumen cero solo después de confirmar que todo el archivo fue procesado y publicado. |
+| AN-002 | El bucket será una hora local de inicio y zona de origen. Se evaluarán las zonas resueltas con actividad en el mes; zona técnica desconocida -1 quedará excluida y su cobertura se informará. Se completará la grilla de días/horas del mes con volumen cero solo después de confirmar que todo el archivo fue procesado y publicado. |
 | AN-003 | Para cada bucket, la referencia serán las otras fechas del mismo mes, misma hora, misma zona y mismo `day_type` (`weekday`: lunes–viernes; `weekend`: sábado/domingo), excluyendo la fecha evaluada. Se exigirán al menos seis buckets de referencia válidos. No se modelarán feriados como categoría propia. |
 | AN-004 | El análisis será retrospectivo: la referencia puede incluir fechas posteriores a la evaluada. La interfaz y la evidencia indicarán `analysis_mode=retrospective`; este resultado no se presentará como alerta predictiva o en tiempo real. |
 | AN-005 | Para importe y duración se exigirá al menos 30 viajes elegibles en el bucket observado y en cada bucket de referencia utilizado. Para volumen se exigirá mediana de referencia de al menos 20 viajes, sin exigir mínimo al observado, permitiendo detectar caídas a cero. |
@@ -508,7 +510,7 @@ Las pruebas deberán verificar comportamiento y resultados, no replicar internam
 | PR-013 | Flujo completo con el archivo mensual, actualización de ambos dashboards con snapshot fijado y reinicio de Compose conservando datos. | RNF-002, RNF-008, BI-001, BI-012 a BI-015, SEG-009 |
 | PR-014 | CI en GitHub Actions: lint, validación de contratos, pruebas unitarias, integración SQL, verificación de migraciones, build de imagen y escaneo de secretos; evidencias y resultados sin datos mensuales ni tokens reales. | RNF-006, SDD-005, SEG-001 |
 
-**PR-015 — Oráculo mínimo de indicadores.** En un fixture de cuatro viajes aceptados, usar tuplas `(total_amount, distance_miles, duration_minutes)` iguales a `(10,2,10)`, `(20,0,20)`, `(-5,3,30)`, `(NULL,NULL,40)`. Deberán obtenerse: 4 viajes válidos, 2 con importe, USD 30 de importe total, USD 15 de importe promedio, `5/3` millas de distancia promedio, 25 minutos de duración y USD 5 por milla. La fila con importe negativo sigue siendo viaje válido y conserva su distancia elegible. Esto evita certificar fórmulas que usen un mismo denominador para todas las métricas.
+**PR-015 — Oráculo mínimo de indicadores.** Prueba aislada del modelo semántico: las tuplas se inyectarán directamente en tablas/modelos sintéticos de prueba, sin atravesar Bronze/Silver ni modificar datos reales. El uso de distancia NULL verifica denominadores y BLANK, no la elegibilidad del pipeline: DQ-005 continúa rechazando distancia NULL y las pruebas end-to-end usarán fixtures compatibles con Silver. En este fixture semántico de cuatro viajes aceptados, usar tuplas `(total_amount, distance_miles, duration_minutes)` iguales a `(10,2,10)`, `(20,0,20)`, `(-5,3,30)`, `(NULL,NULL,40)`. Deberán obtenerse: 4 viajes válidos, 2 con importe, USD 30 de importe total, USD 15 de importe promedio, `5/3` millas de distancia promedio, 25 minutos de duración y USD 5 por milla. La fila con importe negativo sigue siendo viaje válido y conserva su distancia elegible. Esto evita certificar fórmulas que usen un mismo denominador para todas las métricas.
 
 **PR-016 — Tolerancias de conciliación.** Los conteos y las claves deberán coincidir exactamente. Sumas monetarias SQL/API se contrastarán a seis decimales; la presentación monetaria Power BI podrá diferir como máximo USD 0,01 tras redondeo. Promedios y razones numéricos deberán diferir como máximo `1e-6` antes del formato. Porcentajes formateados a dos decimales deberán coincidir. Una diferencia superior no se justificará como redondeo sin diagnóstico.
 

@@ -1,0 +1,437 @@
+{
+  "prepared_at_utc": "2026-12-01T21:26:49.221148+00:00",
+  "intended_branch": "ci/t006-20261201",
+  "local_base_commit": "0a38849e608890339113f9795e90eb8e3b794cad",
+  "destination": "ModoJorgeBT/transit-bi (PRIVATE)",
+  "remote_published": false,
+  "main_modified_remotely": false,
+  "scope": "Cambios pendientes de T-001 a T-005 necesarios como base y configuración/validación de T-006. Publicación de rama pendiente de autorización.",
+  "files": [
+    {
+      "path": ".github/workflows/README.md",
+      "git_status": " M",
+      "bytes": 1884,
+      "sha256": "51db64ff7e5a02647873b0ebe6e10f594afa4790ca417f7d9ee49a69ea55c4a3"
+    },
+    {
+      "path": "README.md",
+      "git_status": " M",
+      "bytes": 10843,
+      "sha256": "6af9650d0bf6e74119cfeb370c40291851403356eb949f02aa6762984f08e52c"
+    },
+    {
+      "path": "docs/environment/README.md",
+      "git_status": " M",
+      "bytes": 6894,
+      "sha256": "7d061fbfb9dd2f04f33950f5742cfed94a4d73162090dec6b87e06f841d5a0a2"
+    },
+    {
+      "path": "docs/task-status.csv",
+      "git_status": " M",
+      "bytes": 58644,
+      "sha256": "1d8815578ceed7ed1350240aaf5c2e6156aa2d7d5345eddb43daa2f7c4ea2f27"
+    },
+    {
+      "path": "docs/validation.md",
+      "git_status": " M",
+      "bytes": 10784,
+      "sha256": "b8d434565124bb25d01f1c640fe4048f1e86db0c7686336d9c767a6285ed7b54"
+    },
+    {
+      "path": "plan.md",
+      "git_status": " M",
+      "bytes": 53234,
+      "sha256": "7d4212b9770d7a0f1103656bb4e77592ac2b5ac99883cf1ab52f3d28ff608add"
+    },
+    {
+      "path": "powerbi/README.md",
+      "git_status": " M",
+      "bytes": 2878,
+      "sha256": "ca7e066e9cffedc72db5db794793583bb987216b9e69459a2eee59f280205574"
+    },
+    {
+      "path": "spec.md",
+      "git_status": " M",
+      "bytes": 70686,
+      "sha256": "73d5bbaca8368ff7d203815303e333c614860a3de34599c6bf3686c77444f252"
+    },
+    {
+      "path": "src/data_quality/pipeline_audit.py",
+      "git_status": " M",
+      "bytes": 8435,
+      "sha256": "8f06d3ce9d178ef16a9a1524a2bd0f13c69d17ee488388ca595c071447ec7d44"
+    },
+    {
+      "path": "src/data_quality/view_checks.py",
+      "git_status": " M",
+      "bytes": 6343,
+      "sha256": "ac1bf9482b6929c49e04d5020bdd3477761cb86589e8f03e97b2d0911184acc5"
+    },
+    {
+      "path": "tests/data_quality/validate_gold_rules.py",
+      "git_status": " M",
+      "bytes": 12563,
+      "sha256": "f3b5067d469b73d603532fe41029a57e60278a4042212812c51bb2b901f24e7b"
+    },
+    {
+      "path": "tests/data_quality/validate_silver_rules.py",
+      "git_status": " M",
+      "bytes": 11517,
+      "sha256": "2f14cb4db3092d81c6d1d1c6a94da5c2a74fb71a0a60f353907ff9ffe019618c"
+    },
+    {
+      "path": "tests/data_quality/validate_views_controls.py",
+      "git_status": " M",
+      "bytes": 15077,
+      "sha256": "34556c425c11bc8e9d3a9607c19a4593919e890190d16378dabffff2ffd021ae"
+    },
+    {
+      "path": "tests/integration/validate_analytics_views.py",
+      "git_status": " M",
+      "bytes": 8126,
+      "sha256": "76d1c0907aa2660b74a28938dc955fb682b729be60c0f9052f04880e071abb01"
+    },
+    {
+      "path": "tests/integration/validate_bronze.py",
+      "git_status": " M",
+      "bytes": 8264,
+      "sha256": "22c78f2d0ec56ed9701e217a7e79592c1671203f9fe98cf0bfa6f0fa0aa76363"
+    },
+    {
+      "path": "tests/integration/validate_gold.py",
+      "git_status": " M",
+      "bytes": 13585,
+      "sha256": "3cf1315ee9414f17be79e621f0ff93a299161c847c8d9d6631aad54a84ae807d"
+    },
+    {
+      "path": "tests/integration/validate_silver.py",
+      "git_status": " M",
+      "bytes": 12117,
+      "sha256": "69c8124bc886a17cf46afbcbb7777a3a582552be4a8e2b6a9c628f0e028d88b4"
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "git_status": "??",
+      "bytes": 746,
+      "sha256": "2590b5c60f0ba8eec7d2be6222f2a84107efa8510e0bb63ab840ce584f51ec07"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "git_status": "??",
+      "bytes": 2166,
+      "sha256": "ff68d82fe37c2e8fc5dcdd1c2f05a6c5f1e0d03f7944358b8afe0dcdf11fac25"
+    },
+    {
+      "path": ".gitleaks.toml",
+      "git_status": "??",
+      "bytes": 82,
+      "sha256": "f2aef468c02879ff40c2f5657ccbdef2c410f7fce77aa9a200238309980116db"
+    },
+    {
+      "path": "docs/adr/0008-sdd-unknown-zone-and-semantic-oracle.md",
+      "git_status": "??",
+      "bytes": 1905,
+      "sha256": "11f62b271c6c98d97a149cf5293b4ceeb70050466880c6cb9dcb099d5566e406"
+    },
+    {
+      "path": "docs/adr/0009-flyway-migrations.md",
+      "git_status": "??",
+      "bytes": 2017,
+      "sha256": "1db16a85f47c6da548eb2a6d017f11d6b292885504e2eece1e601b6364835fd2"
+    },
+    {
+      "path": "docs/development.md",
+      "git_status": "??",
+      "bytes": 4341,
+      "sha256": "02624d00eb76deb0e291c4e1a7820ced54b81332e93d8a1537a79e9d4a230277"
+    },
+    {
+      "path": "docs/environment.md",
+      "git_status": "??",
+      "bytes": 2176,
+      "sha256": "4bb9322eb0a4beba319e2fe584c13006e833e0d98b59d75aaba77565f32da1f1"
+    },
+    {
+      "path": "docs/evidence/T-001/evidence-4.1.1.md",
+      "git_status": "??",
+      "bytes": 1758,
+      "sha256": "ee6efceb87624adee16fe82250d6e79564e8c4f8c9595a2b8751cfb397cc29fe"
+    },
+    {
+      "path": "docs/evidence/T-001/evidence.md",
+      "git_status": "??",
+      "bytes": 2280,
+      "sha256": "657945a2129a786f660e872cd4f466026ec06b8937205c19cc129f0f89ef78bb"
+    },
+    {
+      "path": "docs/evidence/T-001/validate_sdd.py",
+      "git_status": "??",
+      "bytes": 4913,
+      "sha256": "0c61e2dc9a65875706edf37be94decd9369a93b85bd0c768152ac474ce8ae949"
+    },
+    {
+      "path": "docs/evidence/T-001/validation.json",
+      "git_status": "??",
+      "bytes": 2084,
+      "sha256": "455effa53aa8a2e1ef62b13d507a5d58e8c51626cfb0944885a238f75b1c8f72"
+    },
+    {
+      "path": "docs/evidence/T-002/evidence.md",
+      "git_status": "??",
+      "bytes": 1097,
+      "sha256": "4cb3247afe8b64c94dcb787769ec43a2ecb9085cbaec20407b1a009673dab44e"
+    },
+    {
+      "path": "docs/evidence/T-002/validate_repository.py",
+      "git_status": "??",
+      "bytes": 4711,
+      "sha256": "d81c710a0d80c116e86cab1f7ebca26ac7b4484feeefa7fff3fb255d19525fc1"
+    },
+    {
+      "path": "docs/evidence/T-002/validation.json",
+      "git_status": "??",
+      "bytes": 2146,
+      "sha256": "a8e551a5f1f077ddf14f4c9337e3d295208c5303014affd48454d8f5ff3cb409"
+    },
+    {
+      "path": "docs/evidence/T-003/evidence.md",
+      "git_status": "??",
+      "bytes": 1485,
+      "sha256": "1f381fb7ca4f0733b345586e911521d71dabd4335886f84c1a2f08e2dad25186"
+    },
+    {
+      "path": "docs/evidence/T-003/validation-before-authorization.json",
+      "git_status": "??",
+      "bytes": 2060,
+      "sha256": "9f4a254c62ad7766df68b717bb54f5b0319f0ce3d24de46f39b73c50f3903628"
+    },
+    {
+      "path": "docs/evidence/T-003/validation.json",
+      "git_status": "??",
+      "bytes": 9837,
+      "sha256": "619933ffd488859e71e1344d131cee5e55772370c9e9cb97f1346b1736f95332"
+    },
+    {
+      "path": "docs/evidence/T-003/verify_environment.py",
+      "git_status": "??",
+      "bytes": 9538,
+      "sha256": "3e8c27513773892d6b4f979abbdb371e01704ab4f3262a1c43ca764205061a86"
+    },
+    {
+      "path": "docs/evidence/T-004/evidence.md",
+      "git_status": "??",
+      "bytes": 1199,
+      "sha256": "cda303b96af4a0d0b19a758f5f642a81c36e662985a9ef4f720ebe32d7fec824"
+    },
+    {
+      "path": "docs/evidence/T-004/validation-before-authorization.json",
+      "git_status": "??",
+      "bytes": 840,
+      "sha256": "a2d0803ce75a36087b680f4ec24ffa961d371e2da3b185f53bc89c51d0426183"
+    },
+    {
+      "path": "docs/evidence/T-004/validation.json",
+      "git_status": "??",
+      "bytes": 897,
+      "sha256": "309104b966b4c0cf4b9bdef7b292297f51b101fea12f1e029446e9836ea07bbd"
+    },
+    {
+      "path": "docs/evidence/T-005/evidence.md",
+      "git_status": "??",
+      "bytes": 1408,
+      "sha256": "4bae8564d3a9e1fb7073676a97c453a8b13cb268fef0150dcdef3cea7a59261b"
+    },
+    {
+      "path": "docs/evidence/T-005/validation.json",
+      "git_status": "??",
+      "bytes": 1707,
+      "sha256": "f49fe688a1fbda742bc09974b2a6ab9f1bb1789ca5f44547c420371077bda9b1"
+    },
+    {
+      "path": "docs/evidence/T-006/evidence.md",
+      "git_status": "??",
+      "bytes": 1575,
+      "sha256": "29cdd8be94ea0ffd3534e20bb82044df92da2c96aa91329633588b57a39870cc"
+    },
+    {
+      "path": "docs/evidence/T-006/legacy-equivalence.json",
+      "git_status": "??",
+      "bytes": 4105,
+      "sha256": "ad242d0b59126f1b8bd3fad01d968424870dcb29c78803d0c2045a2874f99672"
+    },
+    {
+      "path": "docs/evidence/T-006/validation.json",
+      "git_status": "??",
+      "bytes": 5753,
+      "sha256": "f2063189bffaddcf2c5813cdf92f92013708e57d4de58d141648133f234346f8"
+    },
+    {
+      "path": "docs/evidence/T-006/verify_ci_local.py",
+      "git_status": "??",
+      "bytes": 4040,
+      "sha256": "44a0f35e049f02da0d836be586b6c66bbe492a6646cfc235b9bd8275aa6354a0"
+    },
+    {
+      "path": "docs/evidence/T-006/verify_legacy_equivalence.py",
+      "git_status": "??",
+      "bytes": 3584,
+      "sha256": "9f7c45280c01ac31f97e44af2550ed203ee8e5497d9e8f2f1df63e4671e5eeec"
+    },
+    {
+      "path": "docs/evidence/reconciliation/README.md",
+      "git_status": "??",
+      "bytes": 4018,
+      "sha256": "672e1859780167eeb6a973bd5ce854114ed1a9c74a282f9d047ff815f785e038"
+    },
+    {
+      "path": "docs/evidence/reconciliation/baseline.json",
+      "git_status": "??",
+      "bytes": 791,
+      "sha256": "ad4fa54c76dbc34d015e0a2065e4b83a4790409e29bea8399184186c964c5872"
+    },
+    {
+      "path": "docs/evidence/reconciliation/reconcile.py",
+      "git_status": "??",
+      "bytes": 51532,
+      "sha256": "e15bc5f09bbd8878ca441002661d5623713cc6d4ba179e7d8e99d30902d868b0"
+    },
+    {
+      "path": "docs/evidence/reconciliation/validation-4.1.1.json",
+      "git_status": "??",
+      "bytes": 15077,
+      "sha256": "3d87e3b62eee85121004568f50a3348c148506f6e4c4d6ef84bf72d894bea8b6"
+    },
+    {
+      "path": "docs/evidence/reconciliation/validation-before-t003-completion.json",
+      "git_status": "??",
+      "bytes": 15632,
+      "sha256": "f126fdc9e032344d75a9e4b721320ce0b1a930a0627cf4ecdc2d60ec5e45626f"
+    },
+    {
+      "path": "docs/evidence/reconciliation/validation.json",
+      "git_status": "??",
+      "bytes": 15945,
+      "sha256": "7e5431ad46c2441c1fe0a547c20b5d97e0a0831fc9123b2dded2a91402470607"
+    },
+    {
+      "path": "docs/evidence/template.md",
+      "git_status": "??",
+      "bytes": 1264,
+      "sha256": "c921dbd40972e31cc189b91e5eaa5b67c8dce6df883b61f28598922477130c7b"
+    },
+    {
+      "path": "docs/repository.md",
+      "git_status": "??",
+      "bytes": 1531,
+      "sha256": "d592db784de83b510c3a1c0074237068ca1f1cae3c99b61cdf9c43f903963c5b"
+    },
+    {
+      "path": "docs/task-reconciliation.md",
+      "git_status": "??",
+      "bytes": 82010,
+      "sha256": "223983eb176ddda3029534add468aa027eb1df53074331be6fa62ca5967610b7"
+    },
+    {
+      "path": "docs/traceability.csv",
+      "git_status": "??",
+      "bytes": 258563,
+      "sha256": "54359b7222bf8e926ba401bd41ed992bb5d61e1a3cc2a1661d40237dd0823d08"
+    },
+    {
+      "path": "infra/ci/check_repository.py",
+      "git_status": "??",
+      "bytes": 1987,
+      "sha256": "f68bd364dad9ed97351de9c64e6fc7a11f354518e2b3b5d4baee39aca365f27c"
+    },
+    {
+      "path": "infra/ci/check_secrets.py",
+      "git_status": "??",
+      "bytes": 3046,
+      "sha256": "f8e7ad1847b4d0b0ec14340fb65ec92e1dddc082386ad401890c790c9589ab6f"
+    },
+    {
+      "path": "infra/ci/install_gitleaks.py",
+      "git_status": "??",
+      "bytes": 1344,
+      "sha256": "8170de1903e887452ae70bd1e9681273493e5ba0a9f5f0db288d49d88f56a879"
+    },
+    {
+      "path": "infra/ci/tool-versions.json",
+      "git_status": "??",
+      "bytes": 826,
+      "sha256": "dab3e04398260b7a87b954c3975e78e9401ee4f1f260bcef62f5d4e91c420f9f"
+    },
+    {
+      "path": "infra/docker/config/runtime-versions.json",
+      "git_status": "??",
+      "bytes": 3255,
+      "sha256": "995649120c643116f76284db5dd73fd0db0fa5a149609cd4d4932cdea2fdb669"
+    },
+    {
+      "path": "pyproject.toml",
+      "git_status": "??",
+      "bytes": 1092,
+      "sha256": "51f59c4743c9d36ca1dfc26fe3923be484e85d0c647b2508f2eb693eb9fcae4e"
+    },
+    {
+      "path": "requirements-dev.lock",
+      "git_status": "??",
+      "bytes": 29797,
+      "sha256": "ce6f00ca003210fc71de4d8f6861a6c52ff1cc19df131a00e13630f7f8bb98ca"
+    },
+    {
+      "path": "src/ingestion/__init__.py",
+      "git_status": "??",
+      "bytes": 81,
+      "sha256": "4978de8d0fecc30fd45832c5f9a516c880a08b67061ceffc1b07edf694311608"
+    },
+    {
+      "path": "src/transit_bi/__init__.py",
+      "git_status": "??",
+      "bytes": 110,
+      "sha256": "c87f2e93ba1e1cdb01043df80734f79676c0d2fa0ae030363f3a2ab84d510fa7"
+    },
+    {
+      "path": "tests/__init__.py",
+      "git_status": "??",
+      "bytes": 72,
+      "sha256": "6e92e2a456d7a6483d8330dd5e4ccdd04a673fa78ae92bc1f1a482c756030c4f"
+    },
+    {
+      "path": "tests/fixtures/README.md",
+      "git_status": "??",
+      "bytes": 3137,
+      "sha256": "e5d579768307ac1a5acd1dc21f0c9d816cd273289ec5bcb773d73f35121b0d26"
+    },
+    {
+      "path": "tests/fixtures/__init__.py",
+      "git_status": "??",
+      "bytes": 76,
+      "sha256": "dfbfb91549cc7465c23442b79e45baed2fb69441adaeefc7db25ca7fd518bb71"
+    },
+    {
+      "path": "tests/fixtures/builders.py",
+      "git_status": "??",
+      "bytes": 12910,
+      "sha256": "33c73f245eb94f016599a28ffdf4e0aebe55db375e6f068dd5cd57dd0319f6ac"
+    },
+    {
+      "path": "tests/unit/test_ci_repository_policy.py",
+      "git_status": "??",
+      "bytes": 1938,
+      "sha256": "3a8308210eb794dd9bf2eef0a208e3f56257661339c45a552c6a601c2680dfc4"
+    },
+    {
+      "path": "tests/unit/test_fixture_builders.py",
+      "git_status": "??",
+      "bytes": 8268,
+      "sha256": "1b97a8cd1ca6fde995182aa6970f7c2a5bc68b1ba3de5dcd92e75992e076dd1a"
+    },
+    {
+      "path": "tests/unit/test_package_imports.py",
+      "git_status": "??",
+      "bytes": 1221,
+      "sha256": "2c8edb9555432d463f2a5001786658e2f35b3791d692df4f533f1d2a6eff4409"
+    }
+  ]
+}

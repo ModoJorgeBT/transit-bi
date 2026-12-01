@@ -1,0 +1,313 @@
+{
+  "verified_at_utc": "2026-12-01T20:45:14.379642+00:00",
+  "date_local": "2026-12-01",
+  "command": ".\\.venv\\Scripts\\python.exe docs/evidence/reconciliation/reconcile.py",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "objective": "OB-008",
+  "tasks": [
+    "T-001",
+    "T-085"
+  ],
+  "spec_version": "4.1.0",
+  "plan_version": "4.1.1",
+  "result": "passed",
+  "inventory_count": 194,
+  "requirement_count": 188,
+  "decision_count": 6,
+  "task_count": 85,
+  "relation_count": 452,
+  "task_states": {
+    "en_curso": 39,
+    "pendiente": 46
+  },
+  "task_closures": 0,
+  "acceptance_criteria_accepted": 0,
+  "checks": [
+    "194 IDs conocidos con tarea; sin IDs inventados",
+    "85 tareas únicas y dependencias conservadas",
+    "CSV y matrices consistentes; cero cierres",
+    "Enlaces locales existentes",
+    "Reportes históricos de controles aprobados inspeccionados; no reejecutados",
+    "Código de los cuatro manifiestos coincide; diferencias documentales históricas identificadas",
+    "Power BI Desktop confirmado por usuario; PBIP aún vacío",
+    "Git ignora cuatro rutas locales y no sigue .env/Parquet/PBIX"
+  ],
+  "source_code_hash_checks": [
+    {
+      "manifest": "docs/evidence/bronze/artifacts.json",
+      "artifact": "src/dw.py",
+      "expected": "7ea3c73c4a491ce8ecf24c2c8057cd4bba2a1b26c345c4fbbe9a538518e3c003",
+      "observed": "7ea3c73c4a491ce8ecf24c2c8057cd4bba2a1b26c345c4fbbe9a538518e3c003",
+      "result": "coincide",
+      "historical_document": false
+    },
+    {
+      "manifest": "docs/evidence/bronze/artifacts.json",
+      "artifact": "sql/00_database.sql",
+      "expected": "d7d03b01204a8b6e9f806ab9ed24194c4a69794913117405f54f2a0e576c59c6",
+      "observed": "d7d03b01204a8b6e9f806ab9ed24194c4a69794913117405f54f2a0e576c59c6",
+      "result": "coincide",
+      "historical_document": false
+    },
+    {
+      "manifest": "docs/evidence/bronze/artifacts.json",
+      "artifact": "sql/01_bronze.sql",
+      "expected": "059d77b128ee5257bf4c7419df224d5fcaed1cc71057c9715c1497204b785063",
+      "observed": "059d77b128ee5257bf4c7419df224d5fcaed1cc71057c9715c1497204b785063",
+      "result": "coincide",
+      "historical_document": false
+    },
+    {
+      "manifest": "docs/evidence/bronze/artifacts.json",
+      "artifact": "infra/docker/initialize_bronze.py",
+      "expected": "f7add97c33034fe4c91254490903a9e95a60c3053537c2d0a433589a8ac4f6f0",
+      "observed": "f7add97c33034fe4c91254490903a9e95a60c3053537c2d0a433589a8ac4f6f0",
+      "result": "coincide",
+      "historical_document": false
+    },
+    {
+      "manifest": "docs/evidence/bronze/artifacts.json",
+      "artifact": "tests/integration/validate_bronze.py",
+      "expected": "49c635b2cd4767864bca1874cf6b58dbfcb2dfe053a081217bae353811cdd642",
+      "observed": "49c635b2cd4767864bca1874cf6b58dbfcb2dfe053a081217bae353811cdd642",
+      "result": "coincide",
+      "historical_document": false
+    },
+    {
+      "manifest": "docs/evidence/bronze/artifacts.json",
+      "artifact": "sql/staging/validate_bronze.sql",
+      "expected": "aa14f2da7733bca5590774b505aea1fd64c05b9d26d0293ddacb6152905cab74",
+      "observed": "aa14f2da7733bca5590774b505aea1fd64c05b9d26d0293ddacb6152905cab74",
+      "result": "coincide",
+      "historical_document": false
+    },
+    {
+      "manifest": "docs/evidence/gold/artifacts.json",
+      "artifact": "sql/03_gold.sql",
+      "expected": "c2abcdad23f18fc797b050410474037a50f3ca09f5a0cfb8c74b2a3bb9037fcd",
+      "observed": "c2abcdad23f18fc797b050410474037a50f3ca09f5a0cfb8c74b2a3bb9037fcd",
+      "result": "coincide",
+      "historical_document": false
+    },
+    {
+      "manifest": "docs/evidence/gold/artifacts.json",
+      "artifact": "infra/docker/initialize_gold.py",
+      "expected": "962281c71c8b5fc1bd30183e00b85e700579410b64db33dcef340ecea2f761a9",
+      "observed": "962281c71c8b5fc1bd30183e00b85e700579410b64db33dcef340ecea2f761a9",
+      "result": "coincide",
+      "historical_document": false
+    },
+    {
+      "manifest": "docs/evidence/gold/artifacts.json",
+      "artifact": "tests/data_quality/validate_gold_rules.py",
+      "expected": "07ca291cf960f9c066c77754d49c3ab3c487730feea75b1bed59df84bce91b9b",
+      "observed": "07ca291cf960f9c066c77754d49c3ab3c487730feea75b1bed59df84bce91b9b",
+      "result": "coincide",
+      "historical_document": false
+    },
+    {
+      "manifest": "docs/evidence/gold/artifacts.json",
+      "artifact": "tests/integration/validate_gold.py",
+      "expected": "eb14c61fa70728757552133fdc229e3d51d674f5f88e53ce3cea96d4bb9a84a7",
+      "observed": "eb14c61fa70728757552133fdc229e3d51d674f5f88e53ce3cea96d4bb9a84a7",
+      "result": "coincide",
+      "historical_document": false
+    },
+    {
+      "manifest": "docs/evidence/gold/artifacts.json",
+      "artifact": "sql/warehouse/validate_gold.sql",
+      "expected": "b33deec67c5d009cb0f525dc5ffd13e73d2d995d3b38c5feaff6ab874fbd6584",
+      "observed": "b33deec67c5d009cb0f525dc5ffd13e73d2d995d3b38c5feaff6ab874fbd6584",
+      "result": "coincide",
+      "historical_document": false
+    },
+    {
+      "manifest": "docs/evidence/gold/artifacts.json",
+      "artifact": "spec.md",
+      "expected": "bcb5233648c95cb1fed871e32e3c48628ce4441822049791bd24e3aae9538d3b",
+      "observed": "d233e6b3f304dc44613c40109b218bfc3b650db8dd446e7c0710f0ca70dda5cd",
+      "result": "difiere",
+      "historical_document": true
+    },
+    {
+      "manifest": "docs/evidence/gold/artifacts.json",
+      "artifact": "src/dw.py",
+      "expected": "7ea3c73c4a491ce8ecf24c2c8057cd4bba2a1b26c345c4fbbe9a538518e3c003",
+      "observed": "7ea3c73c4a491ce8ecf24c2c8057cd4bba2a1b26c345c4fbbe9a538518e3c003",
+      "result": "coincide",
+      "historical_document": false
+    },
+    {
+      "manifest": "docs/evidence/silver/artifacts.json",
+      "artifact": "sql/02_silver.sql",
+      "expected": "c5b7ad2d5daf39cb87c0e5c212e07a2ab8192c6a7dbac13c084cb37b3d6c5d15",
+      "observed": "c5b7ad2d5daf39cb87c0e5c212e07a2ab8192c6a7dbac13c084cb37b3d6c5d15",
+      "result": "coincide",
+      "historical_document": false
+    },
+    {
+      "manifest": "docs/evidence/silver/artifacts.json",
+      "artifact": "docs/imports/TRANSIT_BI_DataWarehouse/02_silver.original.sql",
+      "expected": "52814ec1e1af99615bde96253b639e847c7041f141bc3115513a39ccc8cfa4c5",
+      "observed": "52814ec1e1af99615bde96253b639e847c7041f141bc3115513a39ccc8cfa4c5",
+      "result": "coincide",
+      "historical_document": false
+    },
+    {
+      "manifest": "docs/evidence/silver/artifacts.json",
+      "artifact": "infra/docker/sql_support.py",
+      "expected": "f4eb50f280cd06426126e3427ff8ee4c23f4d3163045a8fecc89d25d7d74527e",
+      "observed": "f4eb50f280cd06426126e3427ff8ee4c23f4d3163045a8fecc89d25d7d74527e",
+      "result": "coincide",
+      "historical_document": false
+    },
+    {
+      "manifest": "docs/evidence/silver/artifacts.json",
+      "artifact": "infra/docker/initialize_silver.py",
+      "expected": "b524fa5003ce7cbf9664c8089e785af0ad9601a5c3c0a4b5a1b1a0004350fcc6",
+      "observed": "b524fa5003ce7cbf9664c8089e785af0ad9601a5c3c0a4b5a1b1a0004350fcc6",
+      "result": "coincide",
+      "historical_document": false
+    },
+    {
+      "manifest": "docs/evidence/silver/artifacts.json",
+      "artifact": "tests/data_quality/validate_silver_rules.py",
+      "expected": "adbae9e3ece0216b44e9dd33acb5d7eee39ec8ba3aa58f4fa1e9898cc78eef79",
+      "observed": "adbae9e3ece0216b44e9dd33acb5d7eee39ec8ba3aa58f4fa1e9898cc78eef79",
+      "result": "coincide",
+      "historical_document": false
+    },
+    {
+      "manifest": "docs/evidence/silver/artifacts.json",
+      "artifact": "tests/integration/validate_silver.py",
+      "expected": "c4a5f46fb5b00e6c497391af535d8dcf9f26b97f7104c06534f13d9ce13bf99f",
+      "observed": "c4a5f46fb5b00e6c497391af535d8dcf9f26b97f7104c06534f13d9ce13bf99f",
+      "result": "coincide",
+      "historical_document": false
+    },
+    {
+      "manifest": "docs/evidence/silver/artifacts.json",
+      "artifact": "sql/silver/validate_silver.sql",
+      "expected": "7ee1336f18c119c80d88c3784e282cd0a38e4a4065c37f515bcb353494b1fa88",
+      "observed": "7ee1336f18c119c80d88c3784e282cd0a38e4a4065c37f515bcb353494b1fa88",
+      "result": "coincide",
+      "historical_document": false
+    },
+    {
+      "manifest": "docs/evidence/silver/artifacts.json",
+      "artifact": "spec.md",
+      "expected": "9f00a3f50d787355b8161199371908ba01dee044203df72071f73e65944c3836",
+      "observed": "d233e6b3f304dc44613c40109b218bfc3b650db8dd446e7c0710f0ca70dda5cd",
+      "result": "difiere",
+      "historical_document": true
+    },
+    {
+      "manifest": "docs/evidence/views/artifacts.json",
+      "artifact": "sql/04_views.sql",
+      "expected": "89e47e276d3228779dce14e2cc33de563d72b055cd078179ca107c818ba69b93",
+      "observed": "89e47e276d3228779dce14e2cc33de563d72b055cd078179ca107c818ba69b93",
+      "result": "coincide",
+      "historical_document": false
+    },
+    {
+      "manifest": "docs/evidence/views/artifacts.json",
+      "artifact": "sql/05_validate.sql",
+      "expected": "283008a88c7159bfb8fde276f42f7ff917215a53c92979b0122d0ba68a3d0d85",
+      "observed": "283008a88c7159bfb8fde276f42f7ff917215a53c92979b0122d0ba68a3d0d85",
+      "result": "coincide",
+      "historical_document": false
+    },
+    {
+      "manifest": "docs/evidence/views/artifacts.json",
+      "artifact": "infra/docker/initialize_views.py",
+      "expected": "d29555c36623b67f07d5e0367c8d2e03320e5f8cd1f195a153df106f9885c700",
+      "observed": "d29555c36623b67f07d5e0367c8d2e03320e5f8cd1f195a153df106f9885c700",
+      "result": "coincide",
+      "historical_document": false
+    },
+    {
+      "manifest": "docs/evidence/views/artifacts.json",
+      "artifact": "src/data_quality/pipeline_audit.py",
+      "expected": "8f4c8bf4749b72a56c4d42436f9ede4ca93a156d5df1aee0c6185cae817b0e6e",
+      "observed": "8f4c8bf4749b72a56c4d42436f9ede4ca93a156d5df1aee0c6185cae817b0e6e",
+      "result": "coincide",
+      "historical_document": false
+    },
+    {
+      "manifest": "docs/evidence/views/artifacts.json",
+      "artifact": "src/data_quality/view_checks.py",
+      "expected": "c9425bc0b035051681413325b15c1dc8ab5dbe12b4bf99c21ffa612a2be16e3e",
+      "observed": "c9425bc0b035051681413325b15c1dc8ab5dbe12b4bf99c21ffa612a2be16e3e",
+      "result": "coincide",
+      "historical_document": false
+    },
+    {
+      "manifest": "docs/evidence/views/artifacts.json",
+      "artifact": "tests/data_quality/validate_views_controls.py",
+      "expected": "b01025412c46543e39e737cec62f7beca5adac4e47907038fb89061756f21d2e",
+      "observed": "b01025412c46543e39e737cec62f7beca5adac4e47907038fb89061756f21d2e",
+      "result": "coincide",
+      "historical_document": false
+    },
+    {
+      "manifest": "docs/evidence/views/artifacts.json",
+      "artifact": "tests/integration/validate_analytics_views.py",
+      "expected": "8801383922338ca81ef83acbcdcafc01db5665d9e0e07fbeb139e9fa2afe6bd7",
+      "observed": "8801383922338ca81ef83acbcdcafc01db5665d9e0e07fbeb139e9fa2afe6bd7",
+      "result": "coincide",
+      "historical_document": false
+    },
+    {
+      "manifest": "docs/evidence/views/artifacts.json",
+      "artifact": "sql/views/validate_views.sql",
+      "expected": "1403314d36468f607055f29b5d48cdb373a57d5fa9802e128f3b4b6c5ade91ec",
+      "observed": "1403314d36468f607055f29b5d48cdb373a57d5fa9802e128f3b4b6c5ade91ec",
+      "result": "coincide",
+      "historical_document": false
+    },
+    {
+      "manifest": "docs/evidence/views/artifacts.json",
+      "artifact": "spec.md",
+      "expected": "d233e6b3f304dc44613c40109b218bfc3b650db8dd446e7c0710f0ca70dda5cd",
+      "observed": "d233e6b3f304dc44613c40109b218bfc3b650db8dd446e7c0710f0ca70dda5cd",
+      "result": "coincide",
+      "historical_document": true
+    }
+  ],
+  "input_evidence_sha256": {
+    "docs/environment/powerbi-connection.json": "037b5e6acff0383a69dfc67914c950500fa2463b4c35882a7f02bd3e404e06a0",
+    "docs/environment/powerbi-tcp-diagnostic.json": "efc2b211f0df5c285f4cfe020c9655c9d421c7cc507d73bbd744d3a06f1f0be7",
+    "docs/environment/python-validation.json": "3db9abc09ad3cafb28095c464ae391351e38deb79ecef15ffe3339ea444b6123",
+    "docs/environment/sql-connection-validation.json": "46b7ed4cb339795238c23c7c78225dde447afb41f5c466235a0aa0a29b3da03e",
+    "docs/evidence/agent-profiles/validation.json": "29dd961236ca78fa38393b4f8b2168820e2a114d2fa5e5ec785336cb071dd4b8",
+    "docs/evidence/bronze/validation.json": "af7f619e738698c5b12a0789ae972028e98d5b6aa440f33b97848b96960df886",
+    "docs/evidence/gold/bootstrap.json": "450f4e7b023f3a28ab3adf32d258896b2f4fdd0d1d140b87f2367d24bd16b9c3",
+    "docs/evidence/gold/rule-tests.json": "9af46809ce2215db40c064a4ac853b7c1b008bafe5e5f05adec0d4f6778f4fa4",
+    "docs/evidence/gold/validation.json": "970f41ef707ef246725cf05d7546492982d48deec994d2dfa0a4b54a24a27a9b",
+    "docs/evidence/silver/rule-tests.json": "ef818c1664eb106c4ff7c7c3e1f671a8053b3fd15c21ee9293bc94c61cae5113",
+    "docs/evidence/silver/validation.json": "e4de4d7ffb23b3038fc387974639db4d3480b53e38519cbb2a17bb81f24ec69c",
+    "docs/evidence/views/control-tests.json": "426cb359fe83791033e12230f98adec141d4b4d55afdbb87178e4d4dd117671e",
+    "docs/evidence/views/validation.json": "945e7e2d3b5d0b56d9280339431a8a53781cf615dba8a071f8b898275f806215"
+  },
+  "output_sha256": {
+    "plan.md": "c11d8d0015caab4c958c41e29c2f11744377774b5bdd69d2f9b122ded521f64f",
+    "docs/validation.md": "dbde4899908b5cceb8fab1a7ba27c8cf86e1a060b5d416817acc3e126f833e13",
+    "docs/task-reconciliation.md": "026f81993ebb2246ffa1f4cc058211243c43fe07c1dd8f4654954ad362a1f2f3",
+    "docs/evidence/reconciliation/README.md": "588c2a2d840a5c7a7e11f5feb4c97e7171b1a381c85bf00096a9f53f4cb971ba",
+    "docs/evidence/template.md": "c921dbd40972e31cc189b91e5eaa5b67c8dce6df883b61f28598922477130c7b",
+    "docs/evidence/T-001/evidence.md": "ee6efceb87624adee16fe82250d6e79564e8c4f8c9595a2b8751cfb397cc29fe",
+    "powerbi/README.md": "ca7e066e9cffedc72db5db794793583bb987216b9e69459a2eee59f280205574",
+    "docs/environment/README.md": "06623227679b4c921eba2560196362c6af96292fa1372d7379cccbb829bf2e52",
+    "docs/task-status.csv": "2f455dfed58830fb524af506f9db532ac6ac5e0b419c9eaf60618184730b8b09",
+    "docs/traceability.csv": "c9ae69d3120ba7f748f03c23362488a19ce9fcfb537c61164826daf0128b7188",
+    "docs/evidence/reconciliation/reconcile.py": "a529e1e8765ac1010b04f24b3c0853ae8b8efd6d06a786e5799c741dc20d0ab5"
+  },
+  "not_executed": [
+    "SQL Server/ETL y suites funcionales",
+    "Copilot y Power BI Desktop",
+    "API/worker/IA/CI/benchmark",
+    "Escaneo integral de secretos e historial"
+  ],
+  "baseline": "docs/evidence/reconciliation/baseline.json"
+}

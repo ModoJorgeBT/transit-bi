@@ -1,0 +1,49 @@
+{
+  "verified_at_utc": "2026-12-01T21:26:47.456365+00:00",
+  "task": "T-002",
+  "objective": "OB-008",
+  "requirements": [
+    "ARQ-009",
+    "RNF-001",
+    "SEG-001"
+  ],
+  "command": ".\\.venv\\Scripts\\python.exe docs/evidence/T-002/validate_repository.py",
+  "result": "passed",
+  "ignored_paths": [
+    ".env",
+    ".venv/Scripts/python.exe",
+    "data/raw/yellow_tripdata_2024-01.parquet",
+    "data/raw/taxi_zone_lookup.csv",
+    "volumes/example.mdf",
+    "powerbi/example/.pbi/cache",
+    "model.gguf"
+  ],
+  "banned_tracked_files": [],
+  "tracked_text_secret_matches": [],
+  "secret_values_logged": false,
+  "remote": "https://github.com/ModoJorgeBT/transit-bi.git",
+  "visibility_confirmed_by_github_cli": "PRIVATE",
+  "default_branch_confirmed_by_github_cli": "main",
+  "github_metadata_command": "gh repo view ModoJorgeBT/transit-bi --json nameWithOwner,visibility,url,defaultBranchRef",
+  "github_metadata_source": "Consulta real previa y decisión expresa del usuario; este script no vuelve a consultar GitHub",
+  "original_source_sha256": {
+    "data/raw/yellow_tripdata_2024-01.parquet": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+    "data/raw/taxi_zone_lookup.csv": "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed"
+  },
+  "artifacts_sha256": {
+    ".gitignore": "5a6fa019b197459a4f7ed86c90be1c17f87bbbfbdd74c24e6837c914682ed110",
+    ".dockerignore": "85ae7edad63dd8898b48ee74fb2064f6416d001ee68e1868037390ae349c9e6a",
+    ".env.example": "92a0ff21d49aa3f4ac77eb90dd30ca9ebe2a34f9621b4d749ca13ed72f7e8f77",
+    ".github/pull_request_template.md": "2590b5c60f0ba8eec7d2be6222f2a84107efa8510e0bb63ab840ce584f51ec07",
+    "docs/repository.md": "d592db784de83b510c3a1c0074237068ca1f1cae3c99b61cdf9c43f903963c5b",
+    "docs/evidence/T-002/validate_repository.py": "d81c710a0d80c116e86cab1f7ebca26ac7b4484feeefa7fff3fb255d19525fc1"
+  },
+  "not_covered": [
+    "Historial completo/archivos binarios grandes",
+    "Escáner de secretos en CI",
+    "Push/merge o publicación"
+  ],
+  "python_dependencies": {
+    "python-dotenv": "1.2.4"
+  }
+}

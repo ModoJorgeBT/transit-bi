@@ -1,0 +1,105 @@
+{
+  "recorded_at_utc": "2026-12-01T20:57:00.941616+00:00",
+  "objective": "OB-008",
+  "tasks": [
+    "T-003",
+    "T-004"
+  ],
+  "host": {
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13420H",
+    "physical_cores": 8,
+    "logical_processors": 12,
+    "physical_memory_bytes": 33970917376,
+    "drive_c_used_bytes": 283452801024,
+    "drive_c_free_bytes": 227396644864
+  },
+  "docker": {
+    "desktop_version": "4.99.0",
+    "engine_version": "29.9.3",
+    "os": "linux",
+    "architecture": "x86_64",
+    "visible_memory_bytes": 16578781184,
+    "visible_logical_processors": 12,
+    "resources_changed": false
+  },
+  "current_inventory_source_commands": [
+    "Get-CimInstance Win32_Processor",
+    "Get-CimInstance Win32_ComputerSystem",
+    "Get-PSDrive -PSProvider FileSystem",
+    "docker version --format limited Server metadata",
+    "docker info --format MemTotal NCPU OSType Architecture"
+  ],
+  "python": {
+    "version": "3.14.7",
+    "executable_scope": ".venv",
+    "architecture": "AMD64",
+    "packages": {
+      "pyarrow": "23.0.1",
+      "pyodbc": "5.5.0",
+      "python-dotenv": "1.2.4"
+    }
+  },
+  "historical_sql_environment": {
+    "source": "docs/environment/sql-connection-validation.json",
+    "product_version": "16.0.4325.4",
+    "edition": "Developer Edition",
+    "image": "mcr.microsoft.com/mssql/server:2022-CU28-ubuntu-22.04@sha256:4525e3efac9f3e241cb003bb2ff2a82818b502f37e12049d788b1a9fa7e13b7f",
+    "odbc_driver": "ODBC Driver 18 for SQL Server",
+    "live_sql_rechecked": false
+  },
+  "migrations": {
+    "tool": "Flyway Community",
+    "selected_version": "13.13.0",
+    "decision": "docs/adr/0009-flyway-migrations.md",
+    "release_source": "https://github.com/flyway/flyway/releases/tag/flyway-13.13.0",
+    "selected_by_user": true,
+    "installed_or_executed": false,
+    "future_image_digest": null,
+    "future_validation_tasks": [
+      "T-011",
+      "T-013",
+      "T-022"
+    ]
+  },
+  "benchmark_completed": false,
+  "formal_closure_pending": null,
+  "development_lock": {
+    "path": "requirements-dev.lock",
+    "sha256": "ce6f00ca003210fc71de4d8f6861a6c52ff1cc19df131a00e13630f7f8bb98ca",
+    "platform": "Windows x64 / CPython 3.14",
+    "versions": {
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "build": "1.6.1",
+      "click": "8.5.1",
+      "colorama": "0.4.6",
+      "fastapi": "0.165.0",
+      "h11": "0.16.0",
+      "idna": "3.20",
+      "iniconfig": "2.3.1",
+      "opentelemetry-api": "1.45.3",
+      "packaging": "26.4",
+      "pip": "26.3",
+      "pip-tools": "7.7.0",
+      "pluggy": "1.7.0",
+      "pyarrow": "23.0.1",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pygments": "2.21.0",
+      "pyodbc": "5.5.0",
+      "pyproject-hooks": "1.3.3",
+      "pytest": "9.2.0",
+      "python-dotenv": "1.2.4",
+      "ruff": "0.17.6",
+      "setuptools": "82.0.1",
+      "starlette": "1.10.0",
+      "transit-bi": "0.1.0",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "uvicorn": "0.55.0",
+      "wheel": "0.48.0"
+    }
+  },
+  "t003_verified_at_utc": "2026-12-01T21:12:46.266704+00:00"
+}

@@ -1,21 +1,93 @@
-# Matriz inicial de trazabilidad — preparación del entorno
+# Matriz conciliada de trazabilidad — TRANSIT BI
 
-Estado: parcial. Esta matriz registra entorno, núcleo Bronze/Silver/Gold y vistas/auditoría solicitados por el usuario. No constituye la cobertura completa de los 194 requisitos ni cierra criterios de aceptación del MVP. T-001 está en curso y todavía requiere completar su matriz y plantillas según `plan.md`.
+Corte documental: 2026-12-01. Contrato **spec.md 5.0.0**; plan **5.0.2**. Inventario: **188 requisitos/criterios/pruebas + 6 decisiones = 194 IDs**, enlazados a **85 tareas**. La cobertura de relaciones es documental; no significa que los requisitos estén implementados o aceptados.
 
-| Objetivo | Requisito | Tarea | Artefacto | Verificación ejecutada | Evidencia | Estado del requisito |
-| --- | --- | --- | --- | --- | --- | --- |
-| OB-008 | ARQ-002, SDD-005, DEC-002 | T-003, T-004 | `.venv`, `requirements-windows-py314.lock` | `pip check`, importaciones de las tres dependencias y módulos estándar | `docs/environment/python-validation.json`, ADR-0004 | Parcial: faltan dependencias de la plataforma, empaquetado y herramientas del plan |
-| OB-008 | RNF-002, ARQ-001, ARQ-004 | T-012 | `docker-compose.yml`, imagen fijada por digest | Arranque de SQL Server Docker y consulta de versión | `docs/environment/sql-connection-validation.json` | Parcial: no se aplicaron migraciones ni se probaron backup/restauración |
-| OB-008 | SEG-002, SEG-004 | T-014 | `.env` local y `infra/docker/bootstrap_local_login.py` | Cuenta transit_app conectada por ODBC 18, sin sysadmin ni CREATE ANY DATABASE | `docs/environment/sql-connection-validation.json` | Parcial: faltan roles migrador/worker/API/Power BI y permisos sobre warehouse |
-| OB-002 | RNF-004 | T-003, T-004 | PyArrow en el entorno | Lectura de un lote de 1 024 filas y metadatos del Parquet original | `docs/environment/python-validation.json` | Comprobación preliminar; no acredita el procesamiento mensual ni el pipeline |
-| OB-001, OB-002 | RF-002, RF-008, RNF-004 | T-016, T-033 | `src/dw.py`, `sql/00_database.sql`, `sql/01_bronze.sql` | Carga completa de 2 964 624 filas por bloques de 10 000; conteos y hash originales conservados | `docs/evidence/bronze/load-metrics.json`, `docs/evidence/bronze/validation.json`, EV-T-033 | Capacidad local verificada; pendiente catálogo, checkpoints/worker y adaptación al contrato completo |
-| OB-001, OB-002 | DAT-004, DW-002, DW-003, DW-018 | T-011, T-016, T-077 | Scripts originales y `tests/integration/validate_bronze.py` | PK compuesta, FK habilitada/confiable, posiciones continuas y muestras de 19 campos sin diferencias | `docs/evidence/bronze/bootstrap.json`, `docs/evidence/bronze/validation.json`, EV-T-016 | Parcial: esquema `audit` e IDs del paquete difieren de `ops`/UUID y migraciones de spec.md; catálogo aún vacío |
-| OB-001 | RF-003, DAT-005, PR-002 | T-032, T-078 | CLI original y validación local | Repetición secuencial reutiliza file_id=1, sin nuevas filas ni otra ejecución auditada | `docs/evidence/bronze/replay-output.txt`, `docs/evidence/bronze/validation.json`, EV-T-078 | Reingesta secuencial verificada; concurrencia, conflictos y recuperación pendientes |
-| OB-002, OB-004 | DAT-010, DAT-013, DAT-015, DW-004, DQ-001 a DQ-005, DQ-011, DQ-015 | T-017, T-035 a T-037, T-039, T-040 | `sql/02_silver.sql`, `tests/data_quality/validate_silver_rules.py` | 34 casos sintéticos: causas, límites, advertencias, redondeo y reproceso sin DELETE | `docs/evidence/silver/rule-tests.json`, EV-T-036, EV-T-040 | Políticas Silver verificadas; incidencias adicionales y resto de plataforma pendientes |
-| OB-002 | RF-008, DAT-018, DW-004, DQ-014 | T-040, T-041, T-077 | `src/dw.py silver`, `tests/integration/validate_silver.py` | 2 964 624 filas preservadas = 2 963 720 elegibles + 904 rechazadas; 19 comprobaciones reales y cero diferencias de mapeo | `docs/evidence/silver/validation.json`, EV-T-040 | Conciliación Silver y tasa de rechazo verificadas; gate de publicación Gold aún no ejecutado |
-| OB-003 | RF-004, DW-006 a DW-010, DW-014, DW-015, DW-018 | T-018, T-019, T-020, T-042, T-044, T-077 | `sql/03_gold.sql` original completo, `infra/docker/initialize_gold.py` | Seis dimensiones; 2 963 720 hechos; nueve FKs dimensionales más FK Bronze; calendario, medidas y flags verificados | `docs/evidence/gold/bootstrap.json`, `docs/evidence/gold/validation.json`, EV-T-044 | Núcleo estrella verificado; metadatos históricos, vistas y demás plataforma pendientes |
-| OB-001, OB-003 | RF-003, RNF-003, DAT-019 | T-045, T-078 | `tests/data_quality/validate_gold_rules.py`, CLI Gold | Dos construcciones reales sin duplicados ni diferencias agregadas; fallo sintético después del DELETE restaura hechos/dimensiones y no registra éxito | `docs/evidence/gold/rule-tests.json`, `docs/evidence/gold/before-replay.json`, `docs/evidence/gold/validation.json`, EV-T-045 | Reemplazo local transaccional verificado; snapshots históricos/concurrencia de plataforma pendientes |
-| OB-003, OB-004, OB-006 | RF-005, DW-016, DW-017, SEG-002 | T-046, T-047, T-077 | `sql/04_views.sql`, `sql/05_validate.sql`, `src/data_quality/view_checks.py` | Cuatro vistas originales, grano/columnas y SELECT comprobados; 31 grupos diarios, 77 504 hora/zona y 26 308 rutas concilian con Gold | `docs/evidence/views/validation.json`, EV-T-046 | Vistas iniciales y promedios verificados; modelos/consumidores y vistas enriquecidas pendientes |
-| OB-002, OB-008 | DAT-018, DW-018, PR-004, PR-007 | T-046, T-077 | `src/data_quality/pipeline_audit.py`, verificadores de integración | 05 completo: tres batches y diez resultados, conciliación OK; cero diferencias por registro; controles negativos con 42 registros sintéticos detectan errores compensados y operativos | `docs/evidence/views/control-tests.json`, `docs/evidence/views/validation.json`, EV-T-077 | 25 comprobaciones reales y 21 sintéticas; no acredita toda la suite CI ni el MVP |
+Estado de tareas: **35 en curso, 45 pendientes, 0 bloqueada, 5 terminadas**. Ningún CA se declara aceptado. Se preservan IDs, dependencias y evidencias históricas; las decisiones contractuales aprobadas constan en ADR.
 
-Las primeras comprobaciones son smoke checks del entorno; las posteriores verifican la carga Bronze sobre SQL Server real y la reingesta secuencial. No sustituyen todas las suites PR-001 a PR-016. Los manifiestos EV-T-NNN identifican avances parciales y solo podrán convertirse en cierre cuando se verifique todo el alcance de su tarea.
+- [Desglose por las 85 tareas](task-reconciliation.md): verificado, faltante, dependencias y criterio de salida.
+- [Registro estructurado](task-status.csv): una fila por tarea, con alcances y tipo de evidencia.
+- [Matriz detallada](traceability.csv): una fila por relación requisito–tarea; objetivo, artefactos previstos/reales, prueba prevista, evidencia y límites.
+- [Conciliación y verificaciones](evidence/reconciliation/README.md): comando, versiones, hashes y limitaciones.
+
+Las pruebas PR de la matriz son **previstas**; su asociación no acredita su ejecución completa. La evidencia puede respaldar una parte del requisito aunque otra parte de la misma tarea siga pendiente. `parcial` nunca equivale a requisito aceptado. `sin_evidencia_funcional` permite que exista diseño o un placeholder sin considerarlo implementación.
+
+## Estado verificable de la solución
+
+| Componente | Evidencia disponible | Falta para el alcance contractual |
+| --- | --- | --- |
+| Python / SQL Docker | Entorno Windows, ODBC, SQL 2022 y tres dependencias CLI verificados | Windows: lock completo, wheel e imports comprobados; Linux, imagen Python y migraciones pendientes |
+| Bronze | 2964624 filas y reingesta secuencial sin duplicados; catálogo posterior de 265 zonas | Manifiesto UUID/versionado, record_hash, checkpoints/concurrencia y adquisición oficial |
+| Silver | 2964624 conservadas; 2963720 elegibles + 904 rechazadas; políticas implementadas probadas | QualityIssue, reglas adicionales, predicados KPI y compuerta 5 %/>5 % |
+| Gold | Seis dimensiones y 2963720 hechos; idempotencia local y rollback comprobados | Publicaciones históricas, FactQualityRow, migraciones y catálogos históricos validados |
+| Vistas / auditoría | 04 y 05 completos; 25 controles reales y 21 sintéticos; comparaciones por fila/grupo | Vistas enriquecidas, snapshots y consumidores completos |
+| Power BI | Cuenta SELECT y conexión nativa confirmadas por usuario | PBIP real, Import, relaciones, medidas contractuales y dos dashboards/refresh |
+| Agentes de desarrollo | Ocho perfiles comprobados estáticamente | Prueba de selección/comportamiento en Copilot; no son el agente analítico del producto |
+| API / worker / detector / IA / CI | Contratos y tareas definidos | Implementación y pruebas funcionales; proveedor real y aceptación integral |
+
+## Correcciones documentales y límites
+
+- El catálogo estuvo vacío al validar Bronze; después se cargaron 265 zonas y se contrastaron en Gold. La carga ya no está pendiente en la implementación local.
+- Los informes iniciales de Silver/Gold no ejecutaban fases posteriores: son registros históricos, no el estado vigente. Vistas y 05 sí se ejecutaron en la fase posterior.
+- Desktop ya abrió el Navegador y mostró tablas según confirmación del usuario. Esto resuelve la conectividad; no demuestra refresh, importación ni relaciones.
+- La tasa observada 0,030493 % no prueba los casos exactos 5 %/>5 % de la compuerta de publicación.
+- Los importes firmados de vistas/medidas iniciales no acreditan los KPI económicos filtrados ni PR-015.
+- Los hashes históricos se conservan. Cuando T-006 reformatea nueve archivos o explicita imports, legacy-equivalence.json vincula hashes antes/después y AST normalizado con el commit baseline; no se afirma que esos bytes fueron revalidados sobre SQL. Las diferencias históricas de spec.md son versiones documentales distintas.
+
+## Discrepancias resueltas por decisión humana
+
+| Referencia | Diferencia observada | Tratamiento en esta conciliación |
+| --- | --- | --- |
+| T-043 frente a DW-011/DW-014 | La tarea decía miembro 0 para fecha inválida; el contrato actual exige fecha/hora ausente y zona -1 | Se corrige la tarea para reflejar el contrato vigente, sin alterar reglas ni crear miembros |
+| AN-002 frente a T-054/DW-008 | AN-002 excluye zona 0; T-054 y el núcleo dimensional usan desconocida -1 | ADR-0008 aprobado: -1 técnico se excluye del detector y se puede consultar su cobertura; conservar LocationID del CSV |
+| PR-015 frente a DQ-005 | Oráculo incluye una tupla aceptada con distancia NULL; Silver rechaza esa distancia | ADR-0008 aprobado: fixture semántico aislado, sin pasar por Silver; DQ-005 continúa rechazando distancia NULL |
+
+## Catálogo de evidencias
+
+Comandos históricos y entradas constan en los informes enlazados; no fueron ejecutados de nuevo. `R` es la validación documental de esta conciliación.
+
+| Clave | Tipo | Alcance limitado | Resultado / comando y contexto |
+| --- | --- | --- | --- |
+| ENV | histórica local | Importaciones, pip check y lectura de 1024 filas; Python 3.14.7 y tres dependencias Windows | [Resultado](environment/python-validation.json); [pasos/contexto](environment/README.md) |
+| SQL | histórica SQL real | Versión SQL Server Docker y conexión cifrada ODBC con transit_app; sin sysadmin | [Resultado](environment/sql-connection-validation.json); [pasos/contexto](environment/README.md) |
+| B | histórica SQL real | 18 controles; 2964624 filas, PK/FK, fuente/hash y 8 posiciones por 19 campos; reingesta secuencial sin nuevas filas | [Resultado](evidence/bronze/validation.json); [pasos/contexto](evidence/bronze/README.md) |
+| S | histórica SQL real | 19 controles; 2964624 filas = 2963720 elegibles + 904 rechazadas; conversiones, flags y trazabilidad sin diferencias | [Resultado](evidence/silver/validation.json); [pasos/contexto](evidence/silver/README.md) |
+| ST | histórica SQL sintética | 34 casos de políticas Silver, límites, multicausa, signo/overflow y conservación/reproceso sin DELETE | [Resultado](evidence/silver/rule-tests.json); [pasos/contexto](evidence/silver/README.md) |
+| G | histórica SQL real | 23 controles; 2963720 hechos, seis dimensiones, nueve FKs dimensionales y FK Bronze; reproceso con mismas medidas/claves | [Resultado](evidence/gold/validation.json); [pasos/contexto](evidence/gold/README.md) |
+| GT | histórica SQL sintética | 20 controles sobre 38 filas: 26 elegibles, códigos desconocidos, DATEFIRST/idioma, reproceso y rollback tras fallo | [Resultado](evidence/gold/rule-tests.json); [pasos/contexto](evidence/gold/README.md) |
+| Z | histórica SQL real | CSV de 265 zonas incorporado por INSERT sin pérdidas; hash de fuente y catálogo contrastados después en G | [Resultado](evidence/gold/bootstrap.json); [pasos/contexto](evidence/gold/README.md) |
+| V | histórica SQL real | 25 controles; 04/05 completos, cuatro vistas, nueve comparaciones por fila sin diferencias y grupos/rollups/promedios conciliados | [Resultado](evidence/views/validation.json); [pasos/contexto](evidence/views/README.md) |
+| VT | histórica SQL sintética | 21 controles con 42 filas, dos archivos: pipeline vacío/incompleto, auditoría obsoleta, errores compensados y agregación | [Resultado](evidence/views/control-tests.json); [pasos/contexto](evidence/views/README.md) |
+| P | histórica SQL real | transit_powerbi con SELECT en hecho, seis dimensiones y cuatro vistas; sin DML/DDL/administración/ejecución ETL | [Resultado](environment/powerbi-connection.json); [pasos/contexto](../powerbi/README.md) |
+| PU | confirmación humana y diagnóstico TCP | Usuario confirmó Navegador abierto y tablas visibles en Desktop con tcp:127.0.0.1,14330; no prueba importación/refresh | [Resultado](environment/powerbi-tcp-diagnostic.json); [pasos/contexto](../powerbi/README.md) |
+| A | histórica estática | Ocho perfiles, cabeceras y enlaces comprobados; selección/ejecución en Copilot pendiente | [Resultado](evidence/agent-profiles/validation.json); [pasos/contexto](../.github/agents/README.md) |
+| R | actual estática documental | Inventarios, trazabilidad, enlaces, hashes y coherencia de estados; sin ejecución funcional nueva | [Resultado](evidence/reconciliation/validation.json); [pasos/contexto](evidence/reconciliation/README.md) |
+| C1 | actual documental | Base SDD revisada, 194 IDs y 85 tareas, ocho objetivos y grafo sin ciclos; decisiones humanas aplicadas | [Resultado](evidence/T-001/validation.json); [pasos/contexto](evidence/T-001/evidence.md) |
+| C2 | actual local y metadatos GitHub confirmados | Estructura, plantilla PR, remoto privado, exclusiones y auditoría acotada; originales intactos | [Resultado](evidence/T-002/validation.json); [pasos/contexto](evidence/T-002/evidence.md) |
+| C3 | actual Windows/entorno limpio | Lock con hashes, instalación offline, wheel e imports aislados; lint nuevo y 70 unitarias aprobadas; deuda legacy separada | [Resultado](evidence/T-003/validation.json); [pasos/contexto](evidence/T-003/evidence.md) |
+| C4 | hardware/Docker y selección documentada | Inventario y Flyway 13.13.0 registrados; dependencia T-003 verificada y versiones ampliadas fijadas | [Resultado](evidence/T-004/validation.json); [pasos/contexto](evidence/T-004/evidence.md) |
+| C5 | actual sintética unitaria | Fixtures de esquema/calidad/oráculo/anomalías/IA verificados; no ejecuta SQL ni detector/DAX/IA reales | [Resultado](evidence/T-005/validation.json); [pasos/contexto](evidence/T-005/evidence.md) |
+| C6 | actual local; GitHub pendiente | 36 incidencias resueltas, 95 unitarias, actionlint y Gitleaks/control positivo aprobados; sin run remoto | [Resultado](evidence/T-006/validation.json); [pasos/contexto](evidence/T-006/evidence.md) |
+
+## Cobertura del inventario
+
+| Familia | IDs inventariados | IDs con tarea | Con evidencia de alcance parcial | Sin evidencia funcional específica |
+| --- | --- | --- | --- | --- |
+| SDD | 5 | 5 | 5 | 0 |
+| RF | 11 | 11 | 6 | 5 |
+| RNF | 8 | 8 | 7 | 1 |
+| ARQ | 9 | 9 | 6 | 3 |
+| DAT | 21 | 21 | 17 | 4 |
+| DW | 18 | 18 | 14 | 4 |
+| DQ | 16 | 16 | 14 | 2 |
+| API | 22 | 22 | 0 | 22 |
+| BI | 15 | 15 | 0 | 15 |
+| AN | 14 | 14 | 0 | 14 |
+| IA | 12 | 12 | 0 | 12 |
+| SEG | 10 | 10 | 5 | 5 |
+| PR | 16 | 16 | 13 | 3 |
+| CA | 11 | 11 | 8 | 3 |
+| DEC | 6 | 6 | 5 | 1 |
+
+## Aceptación del MVP
+
+CA-001 a CA-011 permanecen sin aceptar. Los resultados locales contribuyen parcialmente a algunos criterios; API, detector, IA real, dashboards, CI, reconstrucción/restauración y recorrido integral mantienen sus verificaciones pendientes.

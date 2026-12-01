@@ -26,6 +26,8 @@ mcr.microsoft.com/mssql/server:2022-CU28-ubuntu-22.04@sha256:4525e3efac9f3e241cb
 
 `requirements.txt` conserva los rangos del paquete original. El archivo lock de esta preparación fija únicamente sus tres librerías para Windows/Python 3.14; no acredita todavía el conjunto futuro FastAPI/Pydantic ni la imagen Python Linux de la arquitectura.
 
+Actualización T-003/T-004: el lock inicial anterior se conserva como baseline. `requirements-dev.lock` fija además las herramientas y dependencias de plataforma Windows; su instalación con hashes, wheel e imports de FastAPI/Pydantic/ODBC fueron verificados en un entorno limpio dentro de `.venv`. [Evidencia actual](../evidence/T-003/validation.json) y [reproducción](../development.md). No acredita aún imagen Linux, servidor API, migrador ejecutado ni CI.
+
 ## Uso desde PowerShell / Visual Studio Code
 
 En VS Code seleccionar `.venv\Scripts\python.exe` mediante **Python: Select Interpreter**. Cada terminal conserva su propio entorno; la activación efectuada por otra terminal no se propaga a VS Code.
@@ -59,7 +61,9 @@ El uso local de `SQL_TRUST_CERT=yes` mantiene cifrado pero omite la validación 
 - [Evidencia Silver](../evidence/silver/README.md): políticas `silver-mvp-v2`, 34 casos sintéticos y 19 comprobaciones sobre el mes real; no se ejecutó Gold.
 - [Evidencia posterior Gold](../evidence/gold/README.md): 03 completo, seis dimensiones, carga real/reproceso y rollback en prueba aislada. Los informes anteriores conservan su estado histórico al ejecutarse cada fase.
 - [Vistas y auditoría](../evidence/views/README.md): cuatro vistas creadas, 05 completo y controles adicionales por registros y grupos; 25 comprobaciones reales y 21 sintéticas aprobadas, sin DML sobre los datos reales.
-- T-003, T-004, T-012 y T-014 tienen avances parciales. Empaquetado, lint/CI, migraciones, resto de identidades SQL y verificaciones completas siguen pendientes. No se declara completo ninguno de esos requisitos por esta preparación.
+- [Permisos de Power BI](powerbi-connection.json) y [confirmación posterior Desktop](powerbi-tcp-diagnostic.json): cuenta dedicada SELECT y Navegador/tablas visibles confirmados por el usuario. Modelo, importación y refresh no están acreditados.
+- [Estado conciliado por tarea](../task-reconciliation.md): separa resultados históricos, confirmación humana, inspección actual y pendientes. Los informes anteriores que indican “no se ejecutó Gold” describen la fase Silver de aquel momento, no el estado actual del proyecto.
+- T-003/T-004 tienen evidencia posterior de cierre de herramientas/inventario; T-012/T-014 mantienen avances parciales. Linux/CI, migraciones, resto de identidades SQL y verificaciones completas siguen pendientes. T-006 resolvió posteriormente las 36 incidencias de lint con evidencia de equivalencia; la ejecución remota de CI y el resto del MVP siguen pendientes.
 - La instancia `MSSQLSERVER` instalada en Windows permanece sin cambios. El contenedor usa otro puerto para separarlo de esa instalación.
 
 Comandos de operación desde la raíz:

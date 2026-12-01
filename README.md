@@ -6,6 +6,10 @@ El MVP contempla taxis amarillos de enero de 2024, SQL Server, procesamiento his
 
 ## Estado y metodología
 
+Seguimiento conciliado: [alcance verificado y faltante de cada tarea](docs/task-reconciliation.md), [matriz de trazabilidad](docs/validation.md) y [registro estructurado](docs/task-status.csv). La conciliación documental no sustituye pruebas funcionales nuevas ni cierra tareas incompletas.
+
+T-001 a T-005 verificadas: entorno de desarrollo Windows fijado con hashes e instalación limpia, wheel/imports aislados, inventario/Flyway seleccionados y generadores sintéticos con 70 unitarias aprobadas. Ver [desarrollo](docs/development.md) y [fixtures](tests/fixtures/README.md). T-006 resolvió las 36 incidencias legacy y valida localmente 95 unitarias, Ruff completo de src/tests/infra, actionlint y Gitleaks con control positivo. Workflow inicial preparado; falta su ejecución verde real en GitHub.
+
 El repositorio contiene un núcleo Data Warehouse local ejecutado y validado. Bronze/Silver conservan **2 964 624 filas**; Gold contiene **2 963 720 elegibles** con seis dimensiones. Las cuatro vistas iniciales están creadas y `05_validate.sql` se ejecutó completo: conciliación **OK**, 25 comprobaciones reales y 21 controles sintéticos aprobados. Ver evidencias de [Bronze](docs/evidence/bronze/README.md), [Silver](docs/evidence/silver/README.md), [Gold](docs/evidence/gold/README.md) y [vistas/auditoría](docs/evidence/views/README.md). Migraciones versionadas, vistas semánticas adicionales, API, worker, agente y dashboards siguen pendientes; no se declara completo el MVP.
 
 El entorno de desarrollo tiene Python 3.14.7 y SQL Server Docker con conexión ODBC verificada. La cuenta `transit_app` no tiene permisos administrativos; usa roles acotados para Bronze, Silver y Gold. Ver [estado del entorno](docs/environment/README.md). Se cargaron las 265 zonas del CSV sin borrar registros existentes; Gold incluye además el miembro desconocido -1. El calendario tiene 32 días, del 1 de enero al 1 de febrero de 2024, para cubrir destinos del mes siguiente.

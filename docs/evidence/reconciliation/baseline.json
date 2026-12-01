@@ -1,0 +1,13 @@
+{
+  "recorded_at_utc": "2026-12-01T20:38:33.578432+00:00",
+  "git_head": "0a38849e608890339113f9795e90eb8e3b794cad",
+  "input_sha256": {
+    "intent.md": "ff331e8fb7877eb315d2432c44822fd79c62af5bbfe2a64576f22b35824f1193",
+    "spec.md": "d233e6b3f304dc44613c40109b218bfc3b650db8dd446e7c0710f0ca70dda5cd",
+    "plan.md": "ff482cf3ca75ed81ae562224233576a212680f9b3990a7a2bb0160f2cf549dff",
+    "docs/validation.md": "51b20b978a6e03d8d247c9a06a1cb4d29d74eff2df2a4096887e621007be7e3b",
+    "docs/task-status.csv": "7fb7e4089b23440b99f44e7a2f935f6432fd2cef50c2a14cc4c00d3c3dcedf0a",
+    "powerbi/README.md": "1c57354eb3c90bf76375644ee937c9da31e5a8801655d141d783ed60c80a2bfe",
+    "docs/environment/README.md": "a5ff98b8031e09f1ba082973e4251e8597c9fc56c0ee6d9b89f1cafe87a62279"
+  }
+}

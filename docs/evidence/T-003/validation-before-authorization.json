@@ -1,0 +1,55 @@
+{
+  "verified_at_utc": "2026-12-01T20:57:00.941616+00:00",
+  "task": "T-003",
+  "objective": "OB-008",
+  "result": "partial_blocked",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "toml_parse": "passed",
+  "checks": [
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/unit",
+        "-p",
+        "test_package_imports.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output": "test_imports_do_not_read_env_or_open_network (test_package_imports.PackageImportTests.test_imports_do_not_read_env_or_open_network) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.147s\n\nOK"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "output": "No broken requirements found."
+    }
+  ],
+  "tools_available": {
+    "piptools": false,
+    "pytest": false,
+    "ruff": false,
+    "build": false,
+    "setuptools": false
+  },
+  "packages_installed_during_task": false,
+  "dependency_installation": "rejected by user at execution permission control",
+  "clean_install_build_lint_pytest": "not_executed",
+  "full_hash_lockfile": "not_generated",
+  "artifact_sha256": {
+    "pyproject.toml": "51f59c4743c9d36ca1dfc26fe3923be484e85d0c647b2508f2eb693eb9fcae4e",
+    "src/transit_bi/__init__.py": "c87f2e93ba1e1cdb01043df80734f79676c0d2fa0ae030363f3a2ab84d510fa7",
+    "src/ingestion/__init__.py": "4978de8d0fecc30fd45832c5f9a516c880a08b67061ceffc1b07edf694311608",
+    "tests/unit/test_package_imports.py": "2c8edb9555432d463f2a5001786658e2f35b3791d692df4f533f1d2a6eff4409",
+    "docs/development.md": "dad9970e0dced297264aef3677c4fc5b01c797408cbc60e7a4a406ebc5620682",
+    "requirements-windows-py314.lock": "3026f3b7fad387e7f90a3c3b0a320468a0f7da1d33ea58fa185c00006d7525df"
+  }
+}

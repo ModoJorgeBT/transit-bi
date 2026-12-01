@@ -8,7 +8,6 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
-import sys
 
 import pyarrow.parquet as pq
 
@@ -30,10 +29,10 @@ def main():
         if not condition:
             raise AssertionError(name)
 
-    check("exact_19_column_parquet_contract", set(parquet.schema_arrow.names) == set(dw.COLUMNS) and len(dw.COLUMNS) == 19)
-    manifest = json.loads(
-        (ROOT / "docs/imports/TRANSIT_BI_DataWarehouse/manifest.json").read_text(encoding="utf-8")
+    check(
+        "exact_19_column_parquet_contract", set(parquet.schema_arrow.names) == set(dw.COLUMNS) and len(dw.COLUMNS) == 19
     )
+    manifest = json.loads((ROOT / "docs/imports/TRANSIT_BI_DataWarehouse/manifest.json").read_text(encoding="utf-8"))
     check("original_parquet_sha256_unchanged", fingerprint == manifest["preserved_parquet_sha256"])
 
     connection = dw.connect(autocommit=True)
@@ -41,7 +40,8 @@ def main():
         cursor = connection.cursor()
         registry = cursor.execute(
             "SELECT file_id, file_name, source_month, expected_rows, loaded_rows "
-            "FROM audit.ingestion_file WHERE sha256 = ?", fingerprint
+            "FROM audit.ingestion_file WHERE sha256 = ?",
+            fingerprint,
         ).fetchall()
         check("one_registry_record_for_source_hash", len(registry) == 1)
         file = registry[0]
@@ -51,33 +51,44 @@ def main():
         check("registry_expected_and_loaded_match_parquet", file.expected_rows == file.loaded_rows == expected_rows)
 
         aggregate = cursor.execute(
-            "SELECT COUNT_BIG(*), MIN(source_row), MAX(source_row) "
-            "FROM bronze.yellow_trip_raw WHERE file_id = ?", file_id
+            "SELECT COUNT_BIG(*), MIN(source_row), MAX(source_row) FROM bronze.yellow_trip_raw WHERE file_id = ?",
+            file_id,
         ).fetchone()
         check("bronze_count_matches_parquet", aggregate[0] == expected_rows)
         check("source_row_bounds", aggregate[1] == 1 and aggregate[2] == expected_rows)
-        keys = [row[0] for row in cursor.execute(
-            "SELECT c.name FROM sys.indexes i "
-            "JOIN sys.index_columns ic ON i.object_id=ic.object_id AND i.index_id=ic.index_id "
-            "JOIN sys.columns c ON ic.object_id=c.object_id AND ic.column_id=c.column_id "
-            "WHERE i.object_id=OBJECT_ID(N'bronze.yellow_trip_raw') "
-            "AND i.is_primary_key=1 AND i.is_unique=1 AND i.is_disabled=0 "
-            "AND ic.key_ordinal>0 ORDER BY ic.key_ordinal"
-        ).fetchall()]
+        keys = [
+            row[0]
+            for row in cursor.execute(
+                "SELECT c.name FROM sys.indexes i "
+                "JOIN sys.index_columns ic ON i.object_id=ic.object_id AND i.index_id=ic.index_id "
+                "JOIN sys.columns c ON ic.object_id=c.object_id AND ic.column_id=c.column_id "
+                "WHERE i.object_id=OBJECT_ID(N'bronze.yellow_trip_raw') "
+                "AND i.is_primary_key=1 AND i.is_unique=1 AND i.is_disabled=0 "
+                "AND ic.key_ordinal>0 ORDER BY ic.key_ordinal"
+            ).fetchall()
+        ]
         check("unique_composite_primary_key", keys == ["file_id", "source_row"])
         # The unique integer PK, count N and interval [1,N] jointly prove continuity.
-        check("source_positions_contiguous_without_duplicates", keys == ["file_id", "source_row"] and aggregate[0] == aggregate[2] and aggregate[1] == 1)
-        raw_columns = [row[0] for row in cursor.execute(
-            "SELECT name FROM sys.columns WHERE object_id=OBJECT_ID(N'bronze.yellow_trip_raw') "
-            "ORDER BY column_id"
-        ).fetchall()]
+        check(
+            "source_positions_contiguous_without_duplicates",
+            keys == ["file_id", "source_row"] and aggregate[0] == aggregate[2] and aggregate[1] == 1,
+        )
+        raw_columns = [
+            row[0]
+            for row in cursor.execute(
+                "SELECT name FROM sys.columns WHERE object_id=OBJECT_ID(N'bronze.yellow_trip_raw') ORDER BY column_id"
+            ).fetchall()
+        ]
         check("bronze_retains_all_original_columns", raw_columns == ["file_id", "source_row", *dw.COLUMNS])
         foreign_keys = cursor.execute(
             "SELECT is_disabled, is_not_trusted FROM sys.foreign_keys "
             "WHERE parent_object_id=OBJECT_ID(N'bronze.yellow_trip_raw') "
             "AND referenced_object_id=OBJECT_ID(N'audit.ingestion_file')"
         ).fetchall()
-        check("enabled_and_trusted_file_foreign_key", len(foreign_keys) == 1 and not foreign_keys[0][0] and not foreign_keys[0][1])
+        check(
+            "enabled_and_trusted_file_foreign_key",
+            len(foreign_keys) == 1 and not foreign_keys[0][0] and not foreign_keys[0][1],
+        )
         orphan_count = cursor.execute(
             "SELECT COUNT_BIG(*) FROM bronze.yellow_trip_raw b "
             "LEFT JOIN audit.ingestion_file a ON b.file_id=a.file_id WHERE a.file_id IS NULL"
@@ -92,7 +103,9 @@ def main():
             "SELECT IS_SRVROLEMEMBER('sysadmin'), IS_ROLEMEMBER('db_owner'), "
             "HAS_PERMS_BY_NAME(NULL,NULL,'CREATE ANY DATABASE'), ORIGINAL_LOGIN()"
         ).fetchone()
-        check("loader_is_not_admin_or_database_owner", permissions[0] == 0 and permissions[1] == 0 and permissions[2] == 0)
+        check(
+            "loader_is_not_admin_or_database_owner", permissions[0] == 0 and permissions[1] == 0 and permissions[2] == 0
+        )
 
         positions = {1, min(10000, expected_rows), min(10001, expected_rows), expected_rows}
         start = 1
@@ -114,7 +127,8 @@ def main():
         samples = cursor.execute(
             f"SELECT source_row,{columns_sql} FROM bronze.yellow_trip_raw "
             f"WHERE file_id=? AND source_row IN ({placeholders}) ORDER BY source_row",
-            file_id, *positions,
+            file_id,
+            *positions,
         ).fetchall()
         check("all_requested_source_positions_present", [row[0] for row in samples] == positions)
         mismatches = []

@@ -1,0 +1,24 @@
+{
+  "verified_date": "2026-12-01",
+  "checkout": {
+    "repository": "actions/checkout",
+    "version": "v6.0.2",
+    "commit": "de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+  },
+  "setup_python": {
+    "repository": "actions/setup-python",
+    "version": "v6.3.0",
+    "commit": "ece7cb06caefa5fff74198d8649806c4678c61a1"
+  },
+  "upload_artifact": {
+    "repository": "actions/upload-artifact",
+    "version": "v4.6.2",
+    "commit": "ea165f8d65b6e75b540449e92b4886f43607fa02"
+  },
+  "gitleaks": {
+    "version": "8.30.1",
+    "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_windows_x64.zip",
+    "sha256": "d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e"
+  },
+  "source": "GitHub REST: refs de tags y digest del asset del release oficial, consultados en esta sesión"
+}

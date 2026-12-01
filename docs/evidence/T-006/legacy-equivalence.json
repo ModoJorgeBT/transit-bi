@@ -1,0 +1,75 @@
+{
+  "verified_at_utc": "2026-12-01T21:26:03.235703+00:00",
+  "result": "passed",
+  "task": "T-006",
+  "baseline_commit": "0a38849e608890339113f9795e90eb8e3b794cad",
+  "files": [
+    {
+      "path": "src/data_quality/pipeline_audit.py",
+      "before_sha256": "8f4c8bf4749b72a56c4d42436f9ede4ca93a156d5df1aee0c6185cae817b0e6e",
+      "after_sha256": "8f06d3ce9d178ef16a9a1524a2bd0f13c69d17ee488388ca595c071447ec7d44",
+      "canonical_ast_sha256": "f547ca8333f8e602c663ab5e28c4f62c54a537279a9cd28bf091ff5fee897eb1",
+      "equivalent": true
+    },
+    {
+      "path": "src/data_quality/view_checks.py",
+      "before_sha256": "c9425bc0b035051681413325b15c1dc8ab5dbe12b4bf99c21ffa612a2be16e3e",
+      "after_sha256": "ac1bf9482b6929c49e04d5020bdd3477761cb86589e8f03e97b2d0911184acc5",
+      "canonical_ast_sha256": "cb209b251d936ed9cdad201f819d67b844d3a8e2bfea44fce3c1f5e61f1e223a",
+      "equivalent": true
+    },
+    {
+      "path": "tests/data_quality/validate_gold_rules.py",
+      "before_sha256": "07ca291cf960f9c066c77754d49c3ab3c487730feea75b1bed59df84bce91b9b",
+      "after_sha256": "f3b5067d469b73d603532fe41029a57e60278a4042212812c51bb2b901f24e7b",
+      "canonical_ast_sha256": "974336e559fb1b156c0cb5ae974b243e271b58febb72317d9c34d788b4ecaf0a",
+      "equivalent": true
+    },
+    {
+      "path": "tests/data_quality/validate_silver_rules.py",
+      "before_sha256": "adbae9e3ece0216b44e9dd33acb5d7eee39ec8ba3aa58f4fa1e9898cc78eef79",
+      "after_sha256": "2f14cb4db3092d81c6d1d1c6a94da5c2a74fb71a0a60f353907ff9ffe019618c",
+      "canonical_ast_sha256": "807f67918f3aac73f2498dc843f07061dd801a2b2fb721e978971fa29dd9b622",
+      "equivalent": true
+    },
+    {
+      "path": "tests/data_quality/validate_views_controls.py",
+      "before_sha256": "b01025412c46543e39e737cec62f7beca5adac4e47907038fb89061756f21d2e",
+      "after_sha256": "34556c425c11bc8e9d3a9607c19a4593919e890190d16378dabffff2ffd021ae",
+      "canonical_ast_sha256": "8830b2657e7b3536a71f90a42fda1a3e61d3b2703e56c918ccfd31d8a03d41a5",
+      "equivalent": true
+    },
+    {
+      "path": "tests/integration/validate_analytics_views.py",
+      "before_sha256": "8801383922338ca81ef83acbcdcafc01db5665d9e0e07fbeb139e9fa2afe6bd7",
+      "after_sha256": "76d1c0907aa2660b74a28938dc955fb682b729be60c0f9052f04880e071abb01",
+      "canonical_ast_sha256": "9a1cfe640530159a1556cc0ddbaf759802ff9107288fde1ca503c2f749138133",
+      "equivalent": true
+    },
+    {
+      "path": "tests/integration/validate_bronze.py",
+      "before_sha256": "49c635b2cd4767864bca1874cf6b58dbfcb2dfe053a081217bae353811cdd642",
+      "after_sha256": "22c78f2d0ec56ed9701e217a7e79592c1671203f9fe98cf0bfa6f0fa0aa76363",
+      "canonical_ast_sha256": "32c789704869276d5fa7bbc2e4daf43c00902cb11250795fce903b9b1a724788",
+      "equivalent": true
+    },
+    {
+      "path": "tests/integration/validate_gold.py",
+      "before_sha256": "eb14c61fa70728757552133fdc229e3d51d674f5f88e53ce3cea96d4bb9a84a7",
+      "after_sha256": "3cf1315ee9414f17be79e621f0ff93a299161c847c8d9d6631aad54a84ae807d",
+      "canonical_ast_sha256": "c2c651dafcfe914c39eef0f719e5c5a6403f2e102be4662db5c5320eb77c46f1",
+      "equivalent": true
+    },
+    {
+      "path": "tests/integration/validate_silver.py",
+      "before_sha256": "c4a5f46fb5b00e6c497391af535d8dcf9f26b97f7104c06534f13d9ce13bf99f",
+      "after_sha256": "69c8124bc886a17cf46afbcbb7777a3a582552be4a8e2b6a9c628f0e028d88b4",
+      "canonical_ast_sha256": "394eff2e87241d21725c32b62a6b5e5a9c6a06c2e27ad5c42f18f64d32caf97e",
+      "equivalent": true
+    }
+  ],
+  "verifier_sha256": "9f7c45280c01ac31f97e44af2550ed203ee8e5497d9e8f2f1df63e4671e5eeec",
+  "normalization": "Whitespace no altera AST; ImportFrom de helpers equivale a importlib.import_module/atributo; se omite nuevo import importlib y sys no usado en Bronze",
+  "limits": "No reejecuta SQL ni acredita integraci\u00f3n nueva; conserva el comportamiento/consultas y el orden de carga de helpers",
+  "command": ".venv/Scripts/python.exe docs/evidence/T-006/verify_legacy_equivalence.py"
+}
