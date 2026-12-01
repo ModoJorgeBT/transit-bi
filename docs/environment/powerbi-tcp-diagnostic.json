@@ -1,0 +1,18 @@
+{
+  "verified_at_utc": "2026-12-01T19:57:45.094346+00:00",
+  "server": "tcp:127.0.0.1,14330",
+  "database": "TransitBI",
+  "login": "transit_powerbi",
+  "tcp_socket_reachable": true,
+  "system_data_sqlclient_connected": true,
+  "gold_rows_visible": 2963720,
+  "encrypt": true,
+  "trust_server_certificate_for_local_test": true,
+  "powerbi_desktop_connection_confirmed_by_user": true,
+  "client_reported_error": "Named Pipes Provider, error 40",
+  "suggested_client_action": "Use explicit TCP server address in a new SQL Server connection",
+  "server_or_firewall_settings_changed": false,
+  "user_confirmation": "Navigator opens and tables are visible",
+  "confirmed_at_utc": "2026-12-01T19:59:11.698007+00:00",
+  "resolution": "Explicit TCP address tcp:127.0.0.1,14330"
+}

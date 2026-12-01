@@ -1,0 +1,22 @@
+{
+  "python": "3.14.7",
+  "packages": {
+    "pyarrow": "23.0.1",
+    "pyodbc": "5.5.0",
+    "python-dotenv": "1.2.4"
+  },
+  "odbc_drivers": [
+    "SQL Server",
+    "ODBC Driver 18 for SQL Server",
+    "ODBC Driver 17 for SQL Server",
+    "Microsoft Access Driver (*.mdb, *.accdb)",
+    "Microsoft Excel Driver (*.xls, *.xlsx, *.xlsm, *.xlsb)",
+    "Microsoft Access Text Driver (*.txt, *.csv)",
+    "Microsoft Access dBASE Driver (*.dbf, *.ndx, *.mdx)"
+  ],
+  "parquet_rows": 2964624,
+  "parquet_columns": 19,
+  "batch_read_rows": 1024,
+  "dw_syntax": "valid",
+  "stdlib_hashlib_csv": "available"
+}

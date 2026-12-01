@@ -1,0 +1,26 @@
+{
+  "verified_at_utc": "2026-12-01T19:48:46.602652+00:00",
+  "server": "127.0.0.1,14330",
+  "database": "TransitBI",
+  "login": "transit_powerbi",
+  "authentication": "SQL Server / Database",
+  "role": "transit_powerbi_reader",
+  "readable_objects": [
+    "gold.fact_trip",
+    "gold.dim_date",
+    "gold.dim_time",
+    "gold.dim_zone",
+    "gold.dim_vendor",
+    "gold.dim_payment",
+    "gold.dim_rate",
+    "gold.v_daily_kpi",
+    "gold.v_hourly_zone",
+    "gold.v_routes",
+    "audit.v_reconciliation"
+  ],
+  "gold_rows_visible": 2963720,
+  "write_admin_and_etl_permissions": false,
+  "credential_saved_to": ".env:SQLSERVER_POWERBI_PASSWORD",
+  "password_printed": false,
+  "powerbi_desktop_native_connector_tested": false
+}

@@ -1,0 +1,99 @@
+{
+    "archive":  "TRANSIT_BI_DataWarehouse.zip",
+    "archive_sha256":  "24df34026ee943d7477c0c39d7ac93d13c2ade7f6cded4db64c710fb5eac0eb6",
+    "imported_at_utc":  "2026-12-01T17:13:59.7529364Z",
+    "imported_files":  [
+                           "requirements.txt",
+                           "src/dw.py",
+                           "sql/00_database.sql",
+                           "sql/01_bronze.sql",
+                           "sql/02_silver.sql",
+                           "sql/03_gold.sql",
+                           "sql/04_views.sql",
+                           "sql/05_validate.sql",
+                           "powerbi/medidas.dax"
+                       ],
+    "archive_entries":  [
+                            {
+                                "entry":  "powerbi/medidas.dax",
+                                "bytes":  918,
+                                "sha256":  "bc8153dd35e26cbf364f9ad477f79ae5832c5c6c12ab7a7c2cb13bae03b6083b"
+                            },
+                            {
+                                "entry":  "README.md",
+                                "bytes":  5972,
+                                "sha256":  "894143fdcced662ec2e784d6daa5e238736d565d6ffcb8a2c6c9c5c91ba0ee6b"
+                            },
+                            {
+                                "entry":  ".env.example",
+                                "bytes":  261,
+                                "sha256":  "dcf673e9acc589e24e77e7cdae21e3cd5a56f4840d14dad024e03361db03bdb1"
+                            },
+                            {
+                                "entry":  "requirements.txt",
+                                "bytes":  49,
+                                "sha256":  "fecc37e1cc98baf39cc17eef019ba48996682bb4553ad8b25df6a61b8259788a"
+                            },
+                            {
+                                "entry":  "sql/04_views.sql",
+                                "bytes":  2830,
+                                "sha256":  "89e47e276d3228779dce14e2cc33de563d72b055cd078179ca107c818ba69b93"
+                            },
+                            {
+                                "entry":  "sql/02_silver.sql",
+                                "bytes":  6396,
+                                "sha256":  "52814ec1e1af99615bde96253b639e847c7041f141bc3115513a39ccc8cfa4c5"
+                            },
+                            {
+                                "entry":  "sql/03_gold.sql",
+                                "bytes":  9539,
+                                "sha256":  "c2abcdad23f18fc797b050410474037a50f3ca09f5a0cfb8c74b2a3bb9037fcd"
+                            },
+                            {
+                                "entry":  "sql/00_database.sql",
+                                "bytes":  483,
+                                "sha256":  "d7d03b01204a8b6e9f806ab9ed24194c4a69794913117405f54f2a0e576c59c6"
+                            },
+                            {
+                                "entry":  "sql/05_validate.sql",
+                                "bytes":  1772,
+                                "sha256":  "283008a88c7159bfb8fde276f42f7ff917215a53c92979b0122d0ba68a3d0d85"
+                            },
+                            {
+                                "entry":  "sql/01_bronze.sql",
+                                "bytes":  2426,
+                                "sha256":  "059d77b128ee5257bf4c7419df224d5fcaed1cc71057c9715c1497204b785063"
+                            },
+                            {
+                                "entry":  "data/raw/.gitkeep",
+                                "bytes":  0,
+                                "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                            },
+                            {
+                                "entry":  ".gitignore",
+                                "bytes":  78,
+                                "sha256":  "2dd10265e82340458837c75839180e2946319d10beb53dd63bde56a697152e33"
+                            },
+                            {
+                                "entry":  "src/dw.py",
+                                "bytes":  9939,
+                                "sha256":  "7ea3c73c4a491ce8ecf24c2c8057cd4bba2a1b26c345c4fbbe9a538518e3c003"
+                            }
+                        ],
+    "preserved_sdd_sha256":  {
+                                 "intent.md":  "FF331E8FB7877EB315D2432C44822FD79C62AF5BBFE2A64576F22B35824F1193",
+                                 "spec.md":  "E0D33E0410FF042216696D45F19E0424F8C0D574E7AC08CEB48D05D4D7440AD6",
+                                 "plan.md":  "0D5A25C7F6D72F7F8308F58D503F3850BAD7438F1F1A038A7CFA08DEEE590819"
+                             },
+    "preserved_parquet_sha256":  "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+    "env_created_without_credentials":  true,
+    "execution_performed":  false,
+    "additional_catalog":  {
+                               "path":  "data/raw/taxi_zone_lookup.csv",
+                               "source_url":  "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv",
+                               "acquired_at_utc":  "2026-12-01T17:21:52.0878774Z",
+                               "rows":  265,
+                               "sha256":  "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed",
+                               "validation":  "Required CSV headers and unique LocationID; not loaded into SQL Server"
+                           }
+}

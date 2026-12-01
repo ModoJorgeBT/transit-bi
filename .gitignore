@@ -1,0 +1,82 @@
+# Credenciales y configuración local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+.secrets/
+.aws/
+
+# Python: entornos, compilación y cachés
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+
+# Datos originales y derivados locales; conservar solo marcadores/documentación
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/README.md
+data/processed/*
+!data/processed/.gitkeep
+!data/processed/README.md
+*.parquet
+*.arrow
+*.feather
+*.bak
+*.mdf
+*.ldf
+*.ndf
+
+# Modelos/pesos y archivos binarios grandes
+*.pkl
+*.pickle
+*.joblib
+*.onnx
+*.pt
+*.pth
+*.h5
+*.hdf5
+*.safetensors
+*.gguf
+*.bin
+
+# Power BI: versionar definiciones PBIP, excluir datos/cachés locales
+**/.pbi/
+*.pbix
+*.pbit
+*.abf
+
+# Infraestructura y estado local
+volumes/
+logs/
+*.log
+infra/terraform/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+crash.log
+
+# Editor y sistema operativo
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp
+*.part

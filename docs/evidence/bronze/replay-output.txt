@@ -1,0 +1,2 @@
+yellow_tripdata_2024-01.parquet: 2,964,624 registros; SHA-256=c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510
+Ya cargado: file_id=1. No se insert� nada.

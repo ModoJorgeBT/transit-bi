@@ -1,0 +1,25 @@
+{
+  "applied_at_utc": "2026-12-01T19:09:11.412735+00:00",
+  "script": "sql/03_gold.sql",
+  "script_sha256": "c2abcdad23f18fc797b050410474037a50f3ca09f5a0cfb8c74b2a3bb9037fcd",
+  "original_zip_script_unchanged": true,
+  "batches_executed": 5,
+  "physical_dimensions": [
+    "dim_date",
+    "dim_time",
+    "dim_zone",
+    "dim_vendor",
+    "dim_payment",
+    "dim_rate"
+  ],
+  "unknown_key": -1,
+  "catalog_sha256": "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed",
+  "csv_rows": 265,
+  "inserted_rows": 265,
+  "existing_rows_preserved": 0,
+  "bronze_rows_preserved": 2964624,
+  "silver_rows_preserved": 2964624,
+  "role": "transit_gold_builder",
+  "application_admin_rights_granted": false,
+  "views_04_or_validation_05_executed": false
+}

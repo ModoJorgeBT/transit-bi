@@ -1,0 +1,11 @@
+{
+  "recorded_at_utc": "2026-12-01T18:39:04.588288+00:00",
+  "files_sha256": {
+    "src/dw.py": "7ea3c73c4a491ce8ecf24c2c8057cd4bba2a1b26c345c4fbbe9a538518e3c003",
+    "sql/00_database.sql": "d7d03b01204a8b6e9f806ab9ed24194c4a69794913117405f54f2a0e576c59c6",
+    "sql/01_bronze.sql": "059d77b128ee5257bf4c7419df224d5fcaed1cc71057c9715c1497204b785063",
+    "infra/docker/initialize_bronze.py": "f7add97c33034fe4c91254490903a9e95a60c3053537c2d0a433589a8ac4f6f0",
+    "tests/integration/validate_bronze.py": "49c635b2cd4767864bca1874cf6b58dbfcb2dfe053a081217bae353811cdd642",
+    "sql/staging/validate_bronze.sql": "aa14f2da7733bca5590774b505aea1fd64c05b9d26d0293ddacb6152905cab74"
+  }
+}

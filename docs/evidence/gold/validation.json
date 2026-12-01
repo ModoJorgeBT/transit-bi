@@ -1,0 +1,172 @@
+{
+  "verified_at_utc": "2026-12-01T19:13:24.826139+00:00",
+  "spec_version": "4.0.0",
+  "file_id": 1,
+  "state": {
+    "gold": {
+      "rows": 2963720,
+      "sum_fare_amount": "53841465.0200",
+      "count_fare_amount": 2963720,
+      "sum_extra": "4301630.3000",
+      "count_extra": 2963720,
+      "sum_mta_tax": "1432704.6000",
+      "count_mta_tax": 2963720,
+      "sum_tip_amount": "9888728.0000",
+      "count_tip_amount": 2963720,
+      "sum_tolls_amount": "1561943.5800",
+      "count_tolls_amount": 2963720,
+      "sum_improvement_surcharge": "2891699.0000",
+      "count_improvement_surcharge": 2963720,
+      "sum_total_amount": "79411248.8500",
+      "count_total_amount": 2963720,
+      "sum_congestion_surcharge": "6371203.5000",
+      "count_congestion_surcharge": 2823669,
+      "sum_airport_fee": "398587.0000",
+      "count_airport_fee": 2823669,
+      "sum_distance_miles": "10826428.5500",
+      "count_distance_miles": 2963720,
+      "sum_duration_seconds": 2774556832,
+      "count_duration_seconds": 2963720
+    },
+    "silver_eligible": {
+      "rows": 2963720,
+      "sum_fare_amount": "53841465.0200",
+      "count_fare_amount": 2963720,
+      "sum_extra": "4301630.3000",
+      "count_extra": 2963720,
+      "sum_mta_tax": "1432704.6000",
+      "count_mta_tax": 2963720,
+      "sum_tip_amount": "9888728.0000",
+      "count_tip_amount": 2963720,
+      "sum_tolls_amount": "1561943.5800",
+      "count_tolls_amount": 2963720,
+      "sum_improvement_surcharge": "2891699.0000",
+      "count_improvement_surcharge": 2963720,
+      "sum_total_amount": "79411248.8500",
+      "count_total_amount": 2963720,
+      "sum_congestion_surcharge": "6371203.5000",
+      "count_congestion_surcharge": 2823669,
+      "sum_airport_fee": "398587.0000",
+      "count_airport_fee": 2823669,
+      "sum_distance_miles": "10826428.5500",
+      "count_distance_miles": 2963720,
+      "sum_duration_seconds": 2774556832,
+      "count_duration_seconds": 2963720
+    },
+    "bronze_rows": 2964624,
+    "silver_rows": 2964624,
+    "gold_successful_audit_runs": 2,
+    "dimension_counts": {
+      "dim_date": 32,
+      "dim_time": 24,
+      "dim_zone": 266,
+      "dim_vendor": 4,
+      "dim_payment": 8,
+      "dim_rate": 8
+    },
+    "calendar_start": "2024-01-01",
+    "calendar_end": "2024-02-01",
+    "calendar_days": 32
+  },
+  "mapping_mismatch_rows": 0,
+  "unknown_pickup_rows": 0,
+  "unknown_dropoff_rows": 0,
+  "latest_gold_audit_run_id": 4,
+  "loader_login": "transit_app",
+  "checks": [
+    {
+      "name": "gold_counts_and_all_signed_aggregates_equal_silver_eligible",
+      "passed": true
+    },
+    {
+      "name": "replay_preserves_fact_count_and_all_signed_totals",
+      "passed": true
+    },
+    {
+      "name": "replay_preserves_dimension_counts_and_calendar",
+      "passed": true
+    },
+    {
+      "name": "replay_has_exactly_one_additional_success_audit",
+      "passed": true
+    },
+    {
+      "name": "all_bronze_and_silver_rows_preserved",
+      "passed": true
+    },
+    {
+      "name": "gold_equals_the_verified_silver_eligible_count",
+      "passed": true
+    },
+    {
+      "name": "every_eligible_source_position_is_in_gold",
+      "passed": true
+    },
+    {
+      "name": "no_rejected_or_unmatched_source_position_in_gold",
+      "passed": true
+    },
+    {
+      "name": "unique_primary_key_is_file_id_and_source_row",
+      "passed": true
+    },
+    {
+      "name": "nine_dimensional_and_one_bronze_foreign_keys",
+      "passed": true
+    },
+    {
+      "name": "all_fact_foreign_keys_enabled_and_trusted",
+      "passed": true
+    },
+    {
+      "name": "exactly_the_six_requested_physical_dimensions",
+      "passed": true
+    },
+    {
+      "name": "twenty_four_hour_rows",
+      "passed": true
+    },
+    {
+      "name": "weekday_and_weekend_attributes_correct",
+      "passed": true
+    },
+    {
+      "name": "calendar_continuous",
+      "passed": true
+    },
+    {
+      "name": "origin_and_destination_dates_covered",
+      "passed": true
+    },
+    {
+      "name": "bronze_zone_catalog_matches_the_original_csv",
+      "passed": true
+    },
+    {
+      "name": "all_catalog_zones_and_unknown_member_present",
+      "passed": true
+    },
+    {
+      "name": "every_fact_measure_flag_and_dimension_assignment_matches_silver",
+      "passed": true
+    },
+    {
+      "name": "latest_successful_gold_audit_matches_fact_count",
+      "passed": true
+    },
+    {
+      "name": "demand_index_present_and_enabled",
+      "passed": true
+    },
+    {
+      "name": "caller_has_no_admin_or_direct_delete_rights",
+      "passed": true
+    },
+    {
+      "name": "original_parquet_hash_unchanged",
+      "passed": true
+    }
+  ],
+  "all_checks_passed": true,
+  "views_04_or_validation_05_executed": false
+}

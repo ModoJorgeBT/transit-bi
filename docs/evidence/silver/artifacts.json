@@ -1,0 +1,13 @@
+{
+  "recorded_at_utc": "2026-12-01T18:58:19.398516+00:00",
+  "files_sha256": {
+    "sql/02_silver.sql": "c5b7ad2d5daf39cb87c0e5c212e07a2ab8192c6a7dbac13c084cb37b3d6c5d15",
+    "docs/imports/TRANSIT_BI_DataWarehouse/02_silver.original.sql": "52814ec1e1af99615bde96253b639e847c7041f141bc3115513a39ccc8cfa4c5",
+    "infra/docker/sql_support.py": "f4eb50f280cd06426126e3427ff8ee4c23f4d3163045a8fecc89d25d7d74527e",
+    "infra/docker/initialize_silver.py": "b524fa5003ce7cbf9664c8089e785af0ad9601a5c3c0a4b5a1b1a0004350fcc6",
+    "tests/data_quality/validate_silver_rules.py": "adbae9e3ece0216b44e9dd33acb5d7eee39ec8ba3aa58f4fa1e9898cc78eef79",
+    "tests/integration/validate_silver.py": "c4a5f46fb5b00e6c497391af535d8dcf9f26b97f7104c06534f13d9ce13bf99f",
+    "sql/silver/validate_silver.sql": "7ee1336f18c119c80d88c3784e282cd0a38e4a4065c37f515bcb353494b1fa88",
+    "spec.md": "9f00a3f50d787355b8161199371908ba01dee044203df72071f73e65944c3836"
+  }
+}

@@ -1,0 +1,911 @@
+{
+  "verified_at_utc": "2026-12-01T19:35:48.224636+00:00",
+  "spec_version": "4.1.0",
+  "original_scripts_sha256": {
+    "sql/04_views.sql": "89e47e276d3228779dce14e2cc33de563d72b055cd078179ca107c818ba69b93",
+    "sql/05_validate.sql": "283008a88c7159bfb8fde276f42f7ff917215a53c92979b0122d0ba68a3d0d85"
+  },
+  "original_05_execution": {
+    "batches_executed": 3,
+    "result_sets": [
+      {
+        "columns": [
+          "file_id",
+          "file_name",
+          "source_month",
+          "expected_rows",
+          "bronze_rows",
+          "silver_rows",
+          "silver_eligible",
+          "silver_rejected",
+          "gold_rows",
+          "status"
+        ],
+        "row_count": 1,
+        "preview": [
+          [
+            1,
+            "yellow_tripdata_2024-01.parquet",
+            "2024-01-01",
+            2964624,
+            2964624,
+            2964624,
+            2963720,
+            904,
+            2963720,
+            "OK"
+          ]
+        ],
+        "trip_row_values_omitted": false
+      },
+      {
+        "columns": [
+          "run_id",
+          "file_id",
+          "layer",
+          "processed_rows",
+          "eligible_rows",
+          "finished_at_utc"
+        ],
+        "row_count": 4,
+        "preview": [
+          [
+            1,
+            1,
+            "bronze",
+            2964624,
+            null,
+            "2026-12-01 17:56:56.387000"
+          ],
+          [
+            2,
+            1,
+            "silver",
+            2964624,
+            2963720,
+            "2026-12-01 18:52:37.977000"
+          ],
+          [
+            3,
+            1,
+            "gold",
+            2963720,
+            2963720,
+            "2026-12-01 19:10:01.031000"
+          ],
+          [
+            4,
+            1,
+            "gold",
+            2963720,
+            2963720,
+            "2026-12-01 19:13:01.194000"
+          ]
+        ],
+        "trip_row_values_omitted": false
+      },
+      {
+        "columns": [
+          "file_id",
+          "dq_reason",
+          "records"
+        ],
+        "row_count": 4,
+        "preview": [
+          [
+            1,
+            "",
+            2963720
+          ],
+          [
+            1,
+            "NONPOSITIVE_DURATION;",
+            870
+          ],
+          [
+            1,
+            "OUTSIDE_SOURCE_MONTH;",
+            18
+          ],
+          [
+            1,
+            "DURATION_GT_24H;",
+            16
+          ]
+        ],
+        "trip_row_values_omitted": false
+      },
+      {
+        "columns": [
+          "file_id",
+          "source_row",
+          "vendor_id",
+          "pickup_at",
+          "dropoff_at",
+          "passenger_count",
+          "distance_miles",
+          "rate_code",
+          "store_and_fwd_flag",
+          "pickup_zone_id",
+          "dropoff_zone_id",
+          "payment_type",
+          "fare_amount",
+          "extra",
+          "mta_tax",
+          "tip_amount",
+          "tolls_amount",
+          "improvement_surcharge",
+          "total_amount",
+          "congestion_surcharge",
+          "airport_fee",
+          "duration_seconds",
+          "dq_reason",
+          "is_eligible",
+          "has_negative_amount",
+          "has_missing_total",
+          "has_passenger_issue",
+          "has_zero_distance"
+        ],
+        "row_count": 20,
+        "preview": [],
+        "trip_row_values_omitted": true
+      },
+      {
+        "columns": [
+          "calendar_date",
+          "trip_records",
+          "records_with_amount",
+          "signed_total_amount_usd",
+          "avg_total_amount_usd",
+          "avg_duration_minutes",
+          "avg_distance_miles",
+          "negative_records"
+        ],
+        "row_count": 31,
+        "preview": [
+          [
+            "2024-01-01",
+            80983,
+            80983,
+            "2442028.2200",
+            "30.154825",
+            "16.374397",
+            "4.398256",
+            1310
+          ],
+          [
+            "2024-01-02",
+            75497,
+            75497,
+            "2280611.3800",
+            "30.207973",
+            "16.816110",
+            "4.119909",
+            1098
+          ],
+          [
+            "2024-01-03",
+            82400,
+            82400,
+            "2357162.0500",
+            "28.606335",
+            "16.480915",
+            "3.879445",
+            1133
+          ],
+          [
+            "2024-01-04",
+            102876,
+            102876,
+            "2799606.1900",
+            "27.213404",
+            "16.046581",
+            "3.311484",
+            1295
+          ],
+          [
+            "2024-01-05",
+            103144,
+            103144,
+            "2727887.4600",
+            "26.447369",
+            "15.348533",
+            "3.754495",
+            1330
+          ],
+          [
+            "2024-01-06",
+            97087,
+            97087,
+            "2435377.8600",
+            "25.084489",
+            "14.533620",
+            "3.126272",
+            1302
+          ],
+          [
+            "2024-01-07",
+            67528,
+            67528,
+            "1897251.7900",
+            "28.095779",
+            "13.874040",
+            "3.884748",
+            983
+          ],
+          [
+            "2024-01-08",
+            80009,
+            80009,
+            "2215917.9200",
+            "27.695858",
+            "15.579105",
+            "3.511685",
+            1059
+          ],
+          [
+            "2024-01-09",
+            93940,
+            93940,
+            "2363257.1200",
+            "25.157090",
+            "15.015555",
+            "3.832802",
+            1144
+          ],
+          [
+            "2024-01-10",
+            94970,
+            94970,
+            "2549377.5500",
+            "26.844030",
+            "15.175647",
+            "3.350867",
+            1028
+          ],
+          [
+            "2024-01-11",
+            104988,
+            104988,
+            "2904598.0500",
+            "27.666000",
+            "16.396449",
+            "3.589095",
+            1219
+          ],
+          [
+            "2024-01-12",
+            103628,
+            103628,
+            "2861864.9000",
+            "27.616714",
+            "16.389284",
+            "4.230767",
+            1235
+          ],
+          [
+            "2024-01-13",
+            104726,
+            104726,
+            "2649289.4500",
+            "25.297342",
+            "15.051608",
+            "3.771127",
+            1347
+          ],
+          [
+            "2024-01-14",
+            94393,
+            94393,
+            "2456943.7400",
+            "26.028876",
+            "14.313922",
+            "3.313033",
+            1273
+          ],
+          [
+            "2024-01-15",
+            77005,
+            77005,
+            "2163726.3400",
+            "28.098517",
+            "14.868773",
+            "3.732622",
+            934
+          ],
+          [
+            "2024-01-16",
+            93029,
+            93029,
+            "2634331.9400",
+            "28.317319",
+            "16.559761",
+            "3.716060",
+            1049
+          ],
+          [
+            "2024-01-17",
+            110340,
+            110340,
+            "2979339.1700",
+            "27.001442",
+            "16.281556",
+            "3.834075",
+            1295
+          ],
+          [
+            "2024-01-18",
+            110321,
+            110321,
+            "2942411.2600",
+            "26.671361",
+            "16.016315",
+            "3.012671",
+            1267
+          ],
+          [
+            "2024-01-19",
+            95925,
+            95925,
+            "2479243.0200",
+            "25.845640",
+            "15.094080",
+            "3.011959",
+            1216
+          ],
+          [
+            "2024-01-20",
+            108735,
+            108735,
+            "2600832.7200",
+            "23.919002",
+            "14.210675",
+            "3.537472",
+            1419
+          ],
+          [
+            "2024-01-21",
+            84471,
+            84471,
+            "2264594.6000",
+            "26.809136",
+            "14.007400",
+            "4.817489",
+            1183
+          ],
+          [
+            "2024-01-22",
+            85623,
+            85623,
+            "2358925.5100",
+            "27.550138",
+            "15.806924",
+            "3.398224",
+            1121
+          ],
+          [
+            "2024-01-23",
+            99858,
+            99858,
+            "2635564.9200",
+            "26.393127",
+            "16.223587",
+            "2.973849",
+            1208
+          ],
+          [
+            "2024-01-24",
+            105088,
+            105088,
+            "2788112.6800",
+            "26.531218",
+            "16.479198",
+            "3.513198",
+            1213
+          ],
+          [
+            "2024-01-25",
+            110294,
+            110294,
+            "3002392.1000",
+            "27.221717",
+            "16.706016",
+            "3.979969",
+            1293
+          ],
+          [
+            "2024-01-26",
+            105774,
+            105774,
+            "2811631.9800",
+            "26.581503",
+            "16.254165",
+            "3.381607",
+            1388
+          ],
+          [
+            "2024-01-27",
+            110473,
+            110473,
+            "2711515.0900",
+            "24.544595",
+            "15.232756",
+            "2.825899",
+            1472
+          ],
+          [
+            "2024-01-28",
+            92801,
+            92801,
+            "2433853.5000",
+            "26.226586",
+            "14.359367",
+            "3.331532",
+            1365
+          ],
+          [
+            "2024-01-29",
+            84523,
+            84523,
+            "2337915.2000",
+            "27.660106",
+            "15.702289",
+            "3.396764",
+            1054
+          ],
+          [
+            "2024-01-30",
+            101196,
+            101196,
+            "2640277.8800",
+            "26.090733",
+            "15.703824",
+            "6.028807",
+            1151
+          ],
+          [
+            "2024-01-31",
+            102095,
+            102095,
+            "2685407.2600",
+            "26.303024",
+            "16.039252",
+            "3.156175",
+            1188
+          ]
+        ],
+        "trip_row_values_omitted": false
+      },
+      {
+        "columns": [
+          "pickup_zone_key",
+          "pickup_zone",
+          "dropoff_zone_key",
+          "dropoff_zone",
+          "trip_records",
+          "signed_total_amount_usd"
+        ],
+        "row_count": 20,
+        "preview": [
+          [
+            237,
+            "Upper East Side South",
+            236,
+            "Upper East Side North",
+            21883,
+            "339380.7600"
+          ],
+          [
+            236,
+            "Upper East Side North",
+            237,
+            "Upper East Side South",
+            19402,
+            "308079.9200"
+          ],
+          [
+            236,
+            "Upper East Side North",
+            236,
+            "Upper East Side North",
+            15950,
+            "208082.1300"
+          ],
+          [
+            237,
+            "Upper East Side South",
+            237,
+            "Upper East Side South",
+            14934,
+            "202056.8700"
+          ],
+          [
+            161,
+            "Midtown Center",
+            237,
+            "Upper East Side South",
+            10275,
+            "171958.4400"
+          ],
+          [
+            142,
+            "Lincoln Square East",
+            239,
+            "Upper West Side South",
+            8980,
+            "131928.0100"
+          ],
+          [
+            237,
+            "Upper East Side South",
+            161,
+            "Midtown Center",
+            8834,
+            "143087.4700"
+          ],
+          [
+            161,
+            "Midtown Center",
+            236,
+            "Upper East Side North",
+            8766,
+            "189242.0900"
+          ],
+          [
+            239,
+            "Upper West Side South",
+            142,
+            "Lincoln Square East",
+            8675,
+            "124318.8800"
+          ],
+          [
+            239,
+            "Upper West Side South",
+            238,
+            "Upper West Side North",
+            8445,
+            "114872.8600"
+          ],
+          [
+            141,
+            "Lenox Hill West",
+            236,
+            "Upper East Side North",
+            7803,
+            "122660.6300"
+          ],
+          [
+            237,
+            "Upper East Side South",
+            162,
+            "Midtown East",
+            7604,
+            "120541.0500"
+          ],
+          [
+            264,
+            "N/A",
+            264,
+            "N/A",
+            7290,
+            "191751.4100"
+          ],
+          [
+            132,
+            "JFK Airport",
+            132,
+            "JFK Airport",
+            7250,
+            "236652.6900"
+          ],
+          [
+            236,
+            "Upper East Side North",
+            161,
+            "Midtown Center",
+            7115,
+            "151100.7100"
+          ],
+          [
+            186,
+            "Penn Station/Madison Sq West",
+            230,
+            "Times Sq/Theatre District",
+            7085,
+            "130160.4700"
+          ],
+          [
+            142,
+            "Lincoln Square East",
+            238,
+            "Upper West Side North",
+            7073,
+            "121643.8900"
+          ],
+          [
+            238,
+            "Upper West Side North",
+            239,
+            "Upper West Side South",
+            7007,
+            "94240.2300"
+          ],
+          [
+            236,
+            "Upper East Side North",
+            141,
+            "Lenox Hill West",
+            6930,
+            "113293.9200"
+          ],
+          [
+            236,
+            "Upper East Side North",
+            239,
+            "Upper West Side South",
+            6808,
+            "116598.7900"
+          ]
+        ],
+        "trip_row_values_omitted": false
+      },
+      {
+        "columns": [
+          "layer",
+          "rows",
+          "signed_total"
+        ],
+        "row_count": 2,
+        "preview": [
+          [
+            "gold",
+            2963720,
+            "79411248.8500"
+          ],
+          [
+            "silver",
+            2963720,
+            "79411248.8500"
+          ]
+        ],
+        "trip_row_values_omitted": false
+      },
+      {
+        "columns": [
+          "unknown_pickup"
+        ],
+        "row_count": 1,
+        "preview": [
+          [
+            0
+          ]
+        ],
+        "trip_row_values_omitted": false
+      },
+      {
+        "columns": [
+          "unknown_dropoff"
+        ],
+        "row_count": 1,
+        "preview": [
+          [
+            0
+          ]
+        ],
+        "trip_row_values_omitted": false
+      },
+      {
+        "columns": [
+          "file_id",
+          "source_row",
+          "pickup_date_key",
+          "pickup_time_key",
+          "dropoff_date_key",
+          "dropoff_time_key",
+          "pickup_zone_key",
+          "dropoff_zone_key",
+          "vendor_key",
+          "payment_key",
+          "rate_key",
+          "pickup_at",
+          "dropoff_at",
+          "passenger_count",
+          "distance_miles",
+          "duration_seconds",
+          "store_and_fwd_flag",
+          "fare_amount",
+          "extra",
+          "mta_tax",
+          "tip_amount",
+          "tolls_amount",
+          "improvement_surcharge",
+          "total_amount",
+          "congestion_surcharge",
+          "airport_fee",
+          "has_negative_amount",
+          "has_missing_total",
+          "has_passenger_issue",
+          "has_zero_distance"
+        ],
+        "row_count": 0,
+        "preview": [],
+        "trip_row_values_omitted": true
+      }
+    ],
+    "messages": [
+      "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Changed database context to 'TransitBI'.",
+      "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation.",
+      "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Validaciones de reconciliacion correctas."
+    ],
+    "automatic_sql_guards_passed": true,
+    "invalid_gold_rows": 0
+  },
+  "reconciliation": [
+    {
+      "file_id": 1,
+      "file_name": "yellow_tripdata_2024-01.parquet",
+      "source_month": "2024-01-01",
+      "expected_rows": 2964624,
+      "bronze_rows": 2964624,
+      "silver_rows": 2964624,
+      "silver_eligible": 2963720,
+      "silver_rejected": 904,
+      "gold_rows": 2963720,
+      "status": "OK"
+    }
+  ],
+  "lineage_violations": {
+    "bronze_orphan_file_rows": 0,
+    "bronze_positions_missing_in_silver": 0,
+    "silver_positions_without_bronze": 0,
+    "eligible_positions_missing_in_gold": 0,
+    "gold_positions_without_eligible_silver": 0,
+    "silver_payload_mismatch_rows": 0,
+    "silver_eligibility_mismatch_rows": 0,
+    "silver_warning_mismatch_rows": 0,
+    "gold_payload_mismatch_rows": 0
+  },
+  "analytical_views": {
+    "gold.v_daily_kpi": {
+      "groups_checked": 31,
+      "trip_records_rollup": 2963720,
+      "signed_total_rollup_usd": "79411248.8500",
+      "max_average_absolute_error": "9.97984935507160483184448443443497376105861E-7",
+      "average_tolerance": "0.000001",
+      "all_groups_and_rollups_match": true
+    },
+    "gold.v_hourly_zone": {
+      "groups_checked": 77504,
+      "trip_records_rollup": 2963720,
+      "signed_total_rollup_usd": "79411248.8500",
+      "max_average_absolute_error": "9.98341625207296849087893864013266998341625E-7",
+      "average_tolerance": "0.000001",
+      "all_groups_and_rollups_match": true
+    },
+    "gold.v_routes": {
+      "groups_checked": 26308,
+      "trip_records_rollup": 2963720,
+      "signed_total_rollup_usd": "79411248.8500",
+      "max_average_absolute_error": "0",
+      "average_tolerance": "0.000001",
+      "all_groups_and_rollups_match": true
+    }
+  },
+  "counts_before_and_after": [
+    2964624,
+    2964624,
+    2963720,
+    4,
+    4
+  ],
+  "loader_login": "transit_app",
+  "source_files_sha256": {
+    "data/raw/yellow_tripdata_2024-01.parquet": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+    "data/raw/taxi_zone_lookup.csv": "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed"
+  },
+  "checks": [
+    {
+      "name": "complete_original_05_runs_without_sql_errors",
+      "passed": true
+    },
+    {
+      "name": "invalid_gold_diagnostic_has_zero_records",
+      "passed": true
+    },
+    {
+      "name": "every_registered_file_is_in_reconciliation",
+      "passed": true
+    },
+    {
+      "name": "every_file_has_ok_reconciliation",
+      "passed": true
+    },
+    {
+      "name": "every_file_conserves_counts_across_layers",
+      "passed": true
+    },
+    {
+      "name": "zero_bronze_orphan_file_rows",
+      "passed": true
+    },
+    {
+      "name": "zero_bronze_positions_missing_in_silver",
+      "passed": true
+    },
+    {
+      "name": "zero_silver_positions_without_bronze",
+      "passed": true
+    },
+    {
+      "name": "zero_eligible_positions_missing_in_gold",
+      "passed": true
+    },
+    {
+      "name": "zero_gold_positions_without_eligible_silver",
+      "passed": true
+    },
+    {
+      "name": "zero_silver_payload_mismatch_rows",
+      "passed": true
+    },
+    {
+      "name": "zero_silver_eligibility_mismatch_rows",
+      "passed": true
+    },
+    {
+      "name": "zero_silver_warning_mismatch_rows",
+      "passed": true
+    },
+    {
+      "name": "zero_gold_payload_mismatch_rows",
+      "passed": true
+    },
+    {
+      "name": "gold.v_daily_kpi_all_groups_and_rollups_match",
+      "passed": true
+    },
+    {
+      "name": "gold.v_hourly_zone_all_groups_and_rollups_match",
+      "passed": true
+    },
+    {
+      "name": "gold.v_routes_all_groups_and_rollups_match",
+      "passed": true
+    },
+    {
+      "name": "gold.v_daily_kpi_column_contract",
+      "passed": true
+    },
+    {
+      "name": "gold.v_hourly_zone_column_contract",
+      "passed": true
+    },
+    {
+      "name": "gold.v_routes_column_contract",
+      "passed": true
+    },
+    {
+      "name": "audit.v_reconciliation_column_contract",
+      "passed": true
+    },
+    {
+      "name": "analytics_role_only_grants_select_on_the_four_views",
+      "passed": true
+    },
+    {
+      "name": "validation_executed_without_admin_rights",
+      "passed": true
+    },
+    {
+      "name": "validation_does_not_change_rows_or_etl_audit_watermark",
+      "passed": true
+    },
+    {
+      "name": "original_source_files_unchanged",
+      "passed": true
+    }
+  ],
+  "all_checks_passed": true,
+  "powerbi_api_or_agent_created": false
+}

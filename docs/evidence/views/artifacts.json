@@ -1,0 +1,14 @@
+{
+  "recorded_at_utc": "2026-12-01T19:40:03.513309+00:00",
+  "files_sha256": {
+    "sql/04_views.sql": "89e47e276d3228779dce14e2cc33de563d72b055cd078179ca107c818ba69b93",
+    "sql/05_validate.sql": "283008a88c7159bfb8fde276f42f7ff917215a53c92979b0122d0ba68a3d0d85",
+    "infra/docker/initialize_views.py": "d29555c36623b67f07d5e0367c8d2e03320e5f8cd1f195a153df106f9885c700",
+    "src/data_quality/pipeline_audit.py": "8f4c8bf4749b72a56c4d42436f9ede4ca93a156d5df1aee0c6185cae817b0e6e",
+    "src/data_quality/view_checks.py": "c9425bc0b035051681413325b15c1dc8ab5dbe12b4bf99c21ffa612a2be16e3e",
+    "tests/data_quality/validate_views_controls.py": "b01025412c46543e39e737cec62f7beca5adac4e47907038fb89061756f21d2e",
+    "tests/integration/validate_analytics_views.py": "8801383922338ca81ef83acbcdcafc01db5665d9e0e07fbeb139e9fa2afe6bd7",
+    "sql/views/validate_views.sql": "1403314d36468f607055f29b5d48cdb373a57d5fa9802e128f3b4b6c5ade91ec",
+    "spec.md": "d233e6b3f304dc44613c40109b218bfc3b650db8dd446e7c0710f0ca70dda5cd"
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "verified_at_utc": "2026-12-01T18:54:49.313024+00:00",
+  "file_id": 1,
+  "ruleset": "silver-mvp-v2",
+  "spec_version": "3.0.0",
+  "source_sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+  "source_month": "2024-01-01",
+  "bronze_rows": 2964624,
+  "total_silver": 2964624,
+  "eligible_records": 2963720,
+  "rejected_records": 904,
+  "first_source_row": 1,
+  "last_source_row": 2964624,
+  "negative_amount_rows": 37578,
+  "missing_total_rows": 0,
+  "irregular_passenger_rows": 171687,
+  "zero_distance_rows": 60371,
+  "distinct_warning_rows": 240537,
+  "multiple_rejection_reason_rows": 0,
+  "rejected_percent": 0.030493,
+  "quality_gate_for_future_gold_passed": true,
+  "mapping_mismatch_rows": 0,
+  "eligibility_mismatch_rows": 0,
+  "warning_flag_mismatch_rows": 0,
+  "rule_counts_non_exclusive": {
+    "DQ-01": 0,
+    "DQ-02": 18,
+    "DQ-03": 870,
+    "DQ-04": 16,
+    "DQ-05": 0,
+    "DQ-06": 37578,
+    "DQ-07": 171687,
+    "DQ-08": 0,
+    "DQ-09": 60371
+  },
+  "rejection_combinations": [
+    {
+      "dq_reason": "",
+      "records": 2963720
+    },
+    {
+      "dq_reason": "NONPOSITIVE_DURATION;",
+      "records": 870
+    },
+    {
+      "dq_reason": "OUTSIDE_SOURCE_MONTH;",
+      "records": 18
+    },
+    {
+      "dq_reason": "DURATION_GT_24H;",
+      "records": 16
+    }
+  ],
+  "audit_run_id": 2,
+  "loader_login": "transit_app",
+  "dq10_status": "deferred to Gold; original zone IDs preserved in every Silver row",
+  "gold_executed": false,
+  "checks": [
+    {
+      "name": "source_registered_and_fully_loaded",
+      "passed": true
+    },
+    {
+      "name": "original_parquet_hash_preserved",
+      "passed": true
+    },
+    {
+      "name": "bronze_row_count_unchanged",
+      "passed": true
+    },
+    {
+      "name": "silver_preserves_every_bronze_row",
+      "passed": true
+    },
+    {
+      "name": "eligible_plus_rejected_equals_total",
+      "passed": true
+    },
+    {
+      "name": "source_positions_span_the_complete_file",
+      "passed": true
+    },
+    {
+      "name": "composite_primary_key_enabled_and_unique",
+      "passed": true
+    },
+    {
+      "name": "trusted_foreign_key_to_bronze",
+      "passed": true
+    },
+    {
+      "name": "no_bronze_positions_missing_from_silver",
+      "passed": true
+    },
+    {
+      "name": "all_rows_match_the_19_field_mapping_and_duration",
+      "passed": true
+    },
+    {
+      "name": "decimal_types_have_precision_19_scale_4",
+      "passed": true
+    },
+    {
+      "name": "every_eligibility_decision_matches_the_critical_rules",
+      "passed": true
+    },
+    {
+      "name": "all_warning_flags_match_their_rules",
+      "passed": true
+    },
+    {
+      "name": "rejected_view_matches_rejected_count",
+      "passed": true
+    },
+    {
+      "name": "quality_summary_accounts_for_every_row",
+      "passed": true
+    },
+    {
+      "name": "nine_silver_policies_exposed",
+      "passed": true
+    },
+    {
+      "name": "warning_view_counts_match_flags",
+      "passed": true
+    },
+    {
+      "name": "successful_silver_run_audited",
+      "passed": true
+    },
+    {
+      "name": "application_has_no_admin_or_direct_delete_rights",
+      "passed": true
+    }
+  ],
+  "all_checks_passed": true
+}

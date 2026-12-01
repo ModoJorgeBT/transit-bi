@@ -1,0 +1,8 @@
+{
+  "started_at_utc": "2026-12-01T19:09:11.4360564Z",
+  "finished_at_utc": "2026-12-01T19:10:01.1106831Z",
+  "elapsed_seconds": 49.67,
+  "exit_code": 0,
+  "file_id": 1,
+  "command": ".venv/Scripts/python.exe -u src/dw.py gold --file-id 1"
+}

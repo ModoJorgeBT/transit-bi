@@ -1,0 +1,107 @@
+{
+  "verified_at_utc": "2026-12-01T18:35:42.484242+00:00",
+  "database": "TransitBI",
+  "file_id": 1,
+  "source_month": "2024-01-01",
+  "source_sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+  "expected_rows": 2964624,
+  "bronze_rows": 2964624,
+  "min_source_row": 1,
+  "max_source_row": 2964624,
+  "primary_key": [
+    "file_id",
+    "source_row"
+  ],
+  "successful_bronze_audit_runs": 1,
+  "sampled_source_positions": [
+    1,
+    10000,
+    10001,
+    1048576,
+    1048577,
+    2097152,
+    2097153,
+    2964624
+  ],
+  "sampled_fields_per_row": 19,
+  "sample_value_mismatches": 0,
+  "loader_login": "transit_app",
+  "zone_rows": 0,
+  "silver_gold_executed": false,
+  "checks": [
+    {
+      "name": "exact_19_column_parquet_contract",
+      "passed": true
+    },
+    {
+      "name": "original_parquet_sha256_unchanged",
+      "passed": true
+    },
+    {
+      "name": "one_registry_record_for_source_hash",
+      "passed": true
+    },
+    {
+      "name": "registered_source_month",
+      "passed": true
+    },
+    {
+      "name": "registered_filename",
+      "passed": true
+    },
+    {
+      "name": "registry_expected_and_loaded_match_parquet",
+      "passed": true
+    },
+    {
+      "name": "bronze_count_matches_parquet",
+      "passed": true
+    },
+    {
+      "name": "source_row_bounds",
+      "passed": true
+    },
+    {
+      "name": "unique_composite_primary_key",
+      "passed": true
+    },
+    {
+      "name": "source_positions_contiguous_without_duplicates",
+      "passed": true
+    },
+    {
+      "name": "bronze_retains_all_original_columns",
+      "passed": true
+    },
+    {
+      "name": "enabled_and_trusted_file_foreign_key",
+      "passed": true
+    },
+    {
+      "name": "no_orphan_file_references",
+      "passed": true
+    },
+    {
+      "name": "one_successful_bronze_run_after_cli_replay",
+      "passed": true
+    },
+    {
+      "name": "loader_is_not_admin_or_database_owner",
+      "passed": true
+    },
+    {
+      "name": "all_requested_source_positions_present",
+      "passed": true
+    },
+    {
+      "name": "sampled_19_field_values_match_original",
+      "passed": true
+    },
+    {
+      "name": "source_file_hash_still_unchanged_after_validation",
+      "passed": true
+    }
+  ],
+  "all_checks_passed": true,
+  "validation_script_sha256": "49c635b2cd4767864bca1874cf6b58dbfcb2dfe053a081217bae353811cdd642"
+}

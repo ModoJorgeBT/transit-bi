@@ -1,0 +1,15 @@
+{
+  "verified_at_utc": "2026-12-01T17:31:39.624687+00:00",
+  "server": "127.0.0.1,14330",
+  "driver": "ODBC Driver 18 for SQL Server",
+  "login": "transit_app",
+  "product_version": "16.0.4325.4",
+  "edition": "Developer Edition (64-bit)",
+  "is_sysadmin": false,
+  "can_create_database": false,
+  "database_checked": "master",
+  "encrypt": true,
+  "trust_server_certificate_local_only": true,
+  "dw_initialized": false,
+  "trip_data_loaded": false
+}

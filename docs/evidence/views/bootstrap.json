@@ -1,0 +1,17 @@
+{
+  "applied_at_utc": "2026-12-01T19:34:57.697713+00:00",
+  "script": "sql/04_views.sql",
+  "script_sha256": "89e47e276d3228779dce14e2cc33de563d72b055cd078179ca107c818ba69b93",
+  "original_zip_script_unchanged": true,
+  "batches_executed": 5,
+  "views": [
+    "gold.v_daily_kpi",
+    "gold.v_hourly_zone",
+    "gold.v_routes",
+    "audit.v_reconciliation"
+  ],
+  "role": "transit_analytics_reader",
+  "role_permissions": "SELECT on the four views only",
+  "existing_login_retains_other_etl_roles": true,
+  "data_mutated": false
+}

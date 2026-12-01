@@ -1,0 +1,12 @@
+{
+  "recorded_at_utc": "2026-12-01T19:17:08.138132+00:00",
+  "files_sha256": {
+    "sql/03_gold.sql": "c2abcdad23f18fc797b050410474037a50f3ca09f5a0cfb8c74b2a3bb9037fcd",
+    "infra/docker/initialize_gold.py": "962281c71c8b5fc1bd30183e00b85e700579410b64db33dcef340ecea2f761a9",
+    "tests/data_quality/validate_gold_rules.py": "07ca291cf960f9c066c77754d49c3ab3c487730feea75b1bed59df84bce91b9b",
+    "tests/integration/validate_gold.py": "eb14c61fa70728757552133fdc229e3d51d674f5f88e53ce3cea96d4bb9a84a7",
+    "sql/warehouse/validate_gold.sql": "b33deec67c5d009cb0f525dc5ffd13e73d2d995d3b38c5feaff6ab874fbd6584",
+    "spec.md": "bcb5233648c95cb1fed871e32e3c48628ce4441822049791bd24e3aae9538d3b",
+    "src/dw.py": "7ea3c73c4a491ce8ecf24c2c8057cd4bba2a1b26c345c4fbbe9a538518e3c003"
+  }
+}

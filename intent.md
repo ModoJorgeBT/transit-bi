@@ -2,8 +2,8 @@
 
 **Estado:** propuesta inicial para validación académica y de negocio.  
 **Metodología:** Spec-Driven Development (SDD).  
-**Referencia:** `Arquitectura Proyecto.jpeg`.  
-**Fuente inicial disponible:** `yellow_tripdata_2024-01.parquet`.
+**Referencia:** `docs/architecture/Arquitectura Proyecto.jpeg`.  
+**Fuente inicial disponible:** `data/raw/yellow_tripdata_2024-01.parquet`.
 
 ## 1. Contexto y justificación del proyecto
 

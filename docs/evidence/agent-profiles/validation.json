@@ -1,0 +1,57 @@
+{
+  "configured_date_local": "2026-12-01",
+  "validated_at_utc": "2026-12-01T20:23:46.421165+00:00",
+  "objective": "OB-008",
+  "requirements": [
+    "SDD-001",
+    "SDD-002",
+    "SDD-003",
+    "SDD-004",
+    "SDD-005",
+    "ARQ-009"
+  ],
+  "related_tasks": [
+    "T-001",
+    "T-002",
+    "T-085"
+  ],
+  "task_closure": false,
+  "validation_type": "static_configuration",
+  "result": "passed",
+  "command": "PowerShell UTF-8 here-string Python via .\\.venv\\Scripts\\python.exe -",
+  "input": "8 perfiles solicitados, instrucciones compartidas, guia, plan y evidencia",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "checks": [
+    "architect.agent.md: cabecera, nombre, herramientas y seleccion manual OK",
+    "data-engineer.agent.md: cabecera, nombre, herramientas y seleccion manual OK",
+    "database-engineer.agent.md: cabecera, nombre, herramientas y seleccion manual OK",
+    "bi-engineer.agent.md: cabecera, nombre, herramientas y seleccion manual OK",
+    "ai-engineer.agent.md: cabecera, nombre, herramientas y seleccion manual OK",
+    "devops.agent.md: cabecera, nombre, herramientas y seleccion manual OK",
+    "qa-engineer.agent.md: cabecera, nombre, herramientas y seleccion manual OK",
+    "reviewer.agent.md: cabecera, nombre, herramientas y seleccion manual OK",
+    "Revisor unico: diez puntos, informe previo y restricciones preservados",
+    "Enlaces Markdown relativos existentes; manifiesto generado en esta comprobacion"
+  ],
+  "checks_description": "Inventario exacto; cabeceras clave: valor; nombres; herramientas; activacion manual; longitud; diez puntos y limites del revisor; enlaces locales.",
+  "artifacts_sha256": {
+    ".github/agents/ai-engineer.agent.md": "515359e1832d905039fcee45b915d202a216c7fda7c58ffa1f9006b816cc2eea",
+    ".github/agents/architect.agent.md": "858c5f6db477667ff751d36b0b312ec12ad0b2f2234912404b8430b83f555fa8",
+    ".github/agents/bi-engineer.agent.md": "2601159a01c3002266ac5cc77df6c34aad0fac9e145e206bc68d368bd37dc701",
+    ".github/agents/data-engineer.agent.md": "bc926985cf5613f1137cc5355f45c69bd8a5d544cc6a57d7c8b8d5f6a5ea1c4a",
+    ".github/agents/database-engineer.agent.md": "ebcb471f8656125d82325b21458edb4f3d41cb340432fdbe2664ea36470fa924",
+    ".github/agents/devops.agent.md": "40dbcf40547b659a7f9ec6f02c692816706b60df8ead552fe7a71661c5a8e7e0",
+    ".github/agents/qa-engineer.agent.md": "9cc1491c35869589df1b6ef4147c910234c072c1f25d1317a4436d5e43604f77",
+    ".github/agents/reviewer.agent.md": "37e827b1425a01c827d2927fe4812852df5f9b163b0ada114c24bb64ff07dd51",
+    ".github/agents/README.md": "cc0d354b069145f96c584f62f756057810c5cd9cabf5d6a8c2dc6958e823d3c6",
+    ".github/copilot-instructions.md": "8455e3dc14fac70a297a8c83d21a45a1af7c156a99b130dd2c5222c4a45962f5",
+    "plan.md": "ff482cf3ca75ed81ae562224233576a212680f9b3990a7a2bb0160f2cf549dff",
+    "docs/evidence/agent-profiles/README.md": "8cb662ed3e46718c13de7e5c9d79da5675d1af3dba9a60ff7b9848c4b4f73357"
+  },
+  "not_executed": [
+    "Seleccion/ejecucion en Copilot VS Code",
+    "Pruebas funcionales warehouse/Power BI/API/IA",
+    "Servicios, despliegues o tareas de implementacion"
+  ]
+}

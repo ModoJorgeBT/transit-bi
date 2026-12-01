@@ -1,0 +1,13 @@
+{
+  "applied_at_utc": "2026-12-01T18:52:20.079439+00:00",
+  "script": "sql/02_silver.sql",
+  "sha256": "c5b7ad2d5daf39cb87c0e5c212e07a2ab8192c6a7dbac13c084cb37b3d6c5d15",
+  "ruleset": "silver-mvp-v2",
+  "spec_version": "3.0.0",
+  "batches_executed": 6,
+  "bronze_rows_before": 2964624,
+  "bronze_rows_after": 2964624,
+  "role": "transit_silver_transformer",
+  "application_access": "EXECUTE procedure and SELECT Silver table/views",
+  "gold_executed": false
+}

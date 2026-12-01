@@ -1,9 +1,9 @@
 # Spec — Transit BI
 
-**Versión del contrato:** 1.0.0.  
+**Versión del contrato:** 4.1.0.  
 **Estado:** especificación inicial para implementación; no acredita funcionalidades implementadas.  
 **Fecha:** 2026-12-01.  
-**Documentos de origen:** [intent.md](intent.md) y `Arquitectura Proyecto.jpeg`.  
+**Documentos de origen:** [intent.md](intent.md) y `docs/architecture/Arquitectura Proyecto.jpeg`.  
 **MVP:** taxis amarillos, período nominal `2024-01`, procesamiento histórico por lotes.
 
 ## 1. Convenciones y autoridad del contrato
@@ -35,7 +35,7 @@ Los identificadores RF, RNF, ARQ, DAT, DW, DQ, API, BI, AN, IA, SEG, PR y CA cor
 | RF-011 | Responder las ocho preguntas de negocio de `intent.md`, señalando cobertura y limitaciones de datos. |
 | RNF-001 | No almacenar credenciales, tokens ni archivos `.env` con valores reales en GitHub, imágenes o logs. |
 | RNF-002 | Permitir un despliegue local reproducible de los servicios mediante Docker Compose y migraciones versionadas. |
-| RNF-003 | Mantener disponibles la API y la última publicación válida mientras se ejecuta una nueva carga; un error no deberá exponer Gold parcial. |
+| RNF-003 | Mantener integridad transaccional de Gold: un error deberá restaurar el estado anterior, sin hechos parcialmente confirmados. En el modelo local el reemplazo por archivo puede bloquear lectores hasta commit; no usar NOLOCK/READ UNCOMMITTED para eludirlo. La disponibilidad de API y las futuras publicaciones versionadas deberán verificarse al implementar esas capacidades, sin prometer lecturas no bloqueantes en esta etapa. |
 | RNF-004 | Procesar Parquet por grupos de filas o bloques de hasta 50 000 registros; no materializar el mes completo en memoria de aplicación. El tamaño será configurable y registrado. |
 | RNF-005 | Emitir logs estructurados y métricas de duración, filas por etapa, memoria máxima y fallos, sin secretos. |
 | RNF-006 | Ejecutar las pruebas automatizadas en CI con datos sintéticos y sin credenciales de desarrollo ni consumo real del proveedor IA. |
@@ -66,16 +66,26 @@ flowchart TD
 | ID | Requisito |
 | --- | --- |
 | ARQ-001 | Docker Compose deberá definir `sqlserver`, `migrate`, `api` y `worker`. API y worker podrán compartir imagen, con comandos distintos. No se requiere Redis, Celery ni otro motor de base de datos para el MVP. |
-| ARQ-002 | El motor será SQL Server 2022 Developer para desarrollo académico, con imagen fijada por versión y digest antes de implementar. Los servicios Python usarán Python 3.11, FastAPI, Pydantic 2, PyArrow y acceso ODBC parametrizado; las versiones exactas se fijarán en el lockfile. |
+| ARQ-002 | El motor será SQL Server 2022 Developer para desarrollo académico, con imagen fijada por versión y digest antes de implementar. Los servicios Python usarán Python 3.14, FastAPI, Pydantic 2, PyArrow y acceso ODBC parametrizado; las versiones exactas se fijarán en el lockfile. La versión 3.14 reemplaza 3.11 por decisión explícita del usuario; cada dependencia y la imagen Linux deberán comprobar su compatibilidad antes de incorporarse. |
 | ARQ-003 | API y worker deberán esperar la disponibilidad real de SQL Server; las migraciones deberán finalizar correctamente antes de aceptar trabajos. Se usarán healthchecks y dependencias de Compose. |
 | ARQ-004 | La base `TransitBI` contendrá los esquemas `ops`, `bronze`, `silver` y `gold`; archivos originales y datos SQL tendrán almacenamiento persistente separado del ciclo de vida de contenedores. |
 | ARQ-005 | La API solo validará, encolará y consultará. La ingesta, transformación, detección e interpretación correrán en el worker; no dependerán únicamente de tareas en memoria de FastAPI. |
 | ARQ-006 | El worker reclamará trabajos mediante una operación SQL atómica, con propietario, lease de 120 segundos y heartbeat cada 30 segundos. Un trabajo interrumpido se recuperará tras expirar el lease sin duplicar efectos. |
 | ARQ-007 | El MVP ejecutará un trabajo de datos o análisis a la vez. Cada fase tendrá checkpoints o limpieza transaccional de su staging para reinicios seguros. Los reintentos automáticos tendrán un máximo de tres intentos totales. |
 | ARQ-008 | Power BI Desktop se ejecutará fuera de Compose y consumirá SQL Server en modo Import. La actualización será manual y posterior a una publicación válida; Power BI Service y gateway quedan fuera del MVP. |
-| ARQ-009 | La estructura lógica del repositorio deberá separar `src/transit_bi/{api,ingestion,quality,warehouse,anomalies,agent}`, `sql/migrations`, `contracts`, `config`, `tests`, `powerbi`, `docs` y `data/{raw,manifests}`. Los datos voluminosos no se incorporarán a Git. |
+| ARQ-009 | La estructura del repositorio deberá separar `src/{ingestion,transformation,data_quality,api,monitoring,ai_agent}`, `sql/{staging,silver,warehouse,views,migrations}`, `data/{raw,processed,samples}`, `tests/{unit,integration,data_quality}`, `powerbi/{model,measures}`, `infra/{docker,terraform}` y `docs/{architecture,data_dictionary,adr}`. Los contratos se ubicarán bajo `docs/data_dictionary/contracts/` y la configuración técnica versionada bajo `infra/docker/config/` cuando se implementen. La raíz tendrá `docker-compose.yml`; Power BI usará `powerbi/transit-bi.pbip`. `monitoring` contendrá worker, cola, observabilidad y anomalías; `transformation` contendrá normalización y carga/publicación del warehouse. Los datos voluminosos no se incorporarán a Git. |
 
 Las dependencias de arranque se fundamentan en [Docker Compose: control de inicio](https://docs.docker.com/compose/how-tos/startup-order/). La separación del trabajo pesado sigue la consideración de [FastAPI sobre tareas de fondo](https://fastapi.tiangolo.com/tutorial/background-tasks/). El entorno de referencia deberá comprobar compatibilidad x86-64 y persistencia conforme a [SQL Server en contenedores Linux](https://learn.microsoft.com/en-us/sql/linux/quickstart-install-connect-docker).
+
+La revisión 1.1.0 adapta las rutas a la estructura solicitada por el usuario sin cambiar IDs, endpoints, granos, fórmulas ni reglas de negocio. `sql/staging/` organiza las definiciones de Bronze y `sql/warehouse/` las de Gold; los esquemas SQL siguen llamándose `bronze` y `gold`. El Compose inicial solo declara el motor SQL y el descriptor PBIP aún no tiene artefactos; los cuatro servicios de ARQ-001 y los dashboards siguen siendo requisitos pendientes del producto final. Terraform queda reservado para una evolución y no es requisito de despliegue del MVP.
+
+La revisión 2.0.0 cambia el runtime a Python 3.14 por decisión del usuario, documentada en ADR-0004. Se verificó el entorno Windows con las tres dependencias del CLI y conexión a SQL Server Docker; esto no acredita FastAPI, worker, migraciones ni ejecución del warehouse. Evidencias y versiones en `docs/environment/` y `requirements-windows-py314.lock`. El contrato de datos y los IDs permanecen iguales.
+
+La revisión 3.0.0 adopta la política Silver indicada por el usuario: rechazo por más de 24 horas o distancia inválida, tipos DECIMAL(19,4), duración en segundos, rango de pasajeros 1–6 y persistencia sin DELETE. La sección 6.1 mapea sus IDs a los existentes. Esta revisión no autoriza ejecutar Gold ni sustituye sus requisitos de publicación versionada.
+
+La revisión 4.0.0 registra la autorización posterior de construir Gold con `03_gold.sql` completo: seis dimensiones físicas, hecho por `(file_id,source_row)`, claves naturales, desconocido `-1` y reemplazo transaccional de hechos por archivo. Bronze y Silver no se borran. El núcleo local no conserva snapshots históricos de hechos ni nombres geográficos; las interfaces versionadas y hechos complementarios del contrato siguen pendientes. Ver ADR-0006.
+
+La revisión 4.1.0 incorpora las cuatro vistas iniciales de `04_views.sql` y la ejecución completa de `05_validate.sql`. Las vistas agregadas conservan importes firmados y NULL; no sustituyen los KPI filtrados ni las futuras interfaces de snapshots. La validación añadirá comparación por registro y referencias independientes para detectar inconsistencias que conteos/sumas globales puedan ocultar.
 
 ## 4. Contratos de datos e ingesta
 
@@ -99,35 +109,37 @@ Fuentes de referencia: [portal oficial TLC](https://www.nyc.gov/site/tlc/about/t
 
 **DAT-010.** Todas las columnas de la siguiente tabla serán obligatorias a nivel de esquema, salvo las indicadas como opcionales. Que exista una columna no implica que su valor pueda ser nulo para todos los indicadores. Bronze conservará el valor original; los tipos indicados corresponden a Silver. Una incompatibilidad individual se tratará según DQ, sin convertir silenciosamente un dato inválido en cero.
 
+La revisión 3.0.0 adopta la tabla física `silver.yellow_trip` y los nombres/precisión solicitados por el usuario. `file_id` y `source_row` conservan la referencia al Bronze del paquete. Los alias del modelo Gold/API podrán mantenerse mediante vistas explícitas; no deberán confundir elegibilidad del registro con elegibilidad de cada KPI.
+
 | Campo de origen | Campo Silver | Tipo SQL canónico | Unidad o dominio |
 | --- | --- | --- | --- |
-| `VendorID` | `vendor_code` | `smallint NULL` | Código de origen |
-| `tpep_pickup_datetime` | `pickup_at_local` | `datetime2(6)` | Hora local de Nueva York |
-| `tpep_dropoff_datetime` | `dropoff_at_local` | `datetime2(6)` | Hora local de Nueva York |
-| `passenger_count` | `passenger_count` | `smallint NULL` | Entero |
-| `trip_distance` | `distance_miles` | `decimal(19,6) NULL` | Millas |
-| `RatecodeID` | `rate_code` | `smallint NULL` | Código de origen |
-| `store_and_fwd_flag` | `store_forward_flag` | `char(1) NULL` | `Y`, `N`, desconocido |
-| `PULocationID` | `pickup_location_id` | `int NULL` | Referencia de zona |
-| `DOLocationID` | `dropoff_location_id` | `int NULL` | Referencia de zona |
-| `payment_type` | `payment_code` | `smallint NULL` | Código de origen |
-| `fare_amount` | `fare_amount` | `decimal(19,6) NULL` | USD |
-| `extra` | `extra_amount` | `decimal(19,6) NULL` | USD |
-| `mta_tax` | `mta_tax` | `decimal(19,6) NULL` | USD |
-| `tip_amount` | `tip_amount` | `decimal(19,6) NULL` | USD |
-| `tolls_amount` | `tolls_amount` | `decimal(19,6) NULL` | USD |
-| `improvement_surcharge` | `improvement_surcharge` | `decimal(19,6) NULL` | USD |
-| `total_amount` | `total_amount` | `decimal(19,6) NULL` | USD |
-| `congestion_surcharge` | `congestion_surcharge` | `decimal(19,6) NULL` | USD; columna opcional |
-| `airport_fee` | `airport_fee` | `decimal(19,6) NULL` | USD; columna opcional |
+| `VendorID` | `vendor_id` | `int NULL` | Código de origen |
+| `tpep_pickup_datetime` | `pickup_at` | `datetime2(6) NULL` | Hora local de Nueva York; nulo conservado como rechazo |
+| `tpep_dropoff_datetime` | `dropoff_at` | `datetime2(6) NULL` | Hora local de Nueva York; nulo conservado como rechazo |
+| `passenger_count` | `passenger_count` | `bigint NULL` | Entero |
+| `trip_distance` | `distance_miles` | `decimal(19,4) NULL` | Millas |
+| `RatecodeID` | `rate_code` | `bigint NULL` | Código de origen |
+| `store_and_fwd_flag` | `store_and_fwd_flag` | `nvarchar(20) NULL` | Mayúsculas y espacios extremos eliminados |
+| `PULocationID` | `pickup_zone_id` | `int NULL` | Código original de zona |
+| `DOLocationID` | `dropoff_zone_id` | `int NULL` | Código original de zona |
+| `payment_type` | `payment_type` | `bigint NULL` | Código de origen |
+| `fare_amount` | `fare_amount` | `decimal(19,4) NULL` | USD |
+| `extra` | `extra` | `decimal(19,4) NULL` | USD |
+| `mta_tax` | `mta_tax` | `decimal(19,4) NULL` | USD |
+| `tip_amount` | `tip_amount` | `decimal(19,4) NULL` | USD |
+| `tolls_amount` | `tolls_amount` | `decimal(19,4) NULL` | USD |
+| `improvement_surcharge` | `improvement_surcharge` | `decimal(19,4) NULL` | USD |
+| `total_amount` | `total_amount` | `decimal(19,4) NULL` | USD |
+| `congestion_surcharge` | `congestion_surcharge` | `decimal(19,4) NULL` | USD; columna opcional del contrato general |
+| `Airport_fee` | `airport_fee` | `decimal(19,4) NULL` | USD; columna opcional del contrato general |
 
 | ID | Requisito |
 | --- | --- |
 | DAT-011 | Los timestamps operativos de ejecuciones y alertas serán UTC con sufijo `Z` en JSON. Los de viaje conservarán hora local sin offset, interpretada como `America/New_York`; nunca se usarán la zona de Costa Rica o la del host para agrupar viajes. |
 | DAT-012 | El mes analítico se asignará por inicio del viaje. Los registros fuera del período nominal se conservarán en Bronze, se rechazarán para la publicación del MVP y se contabilizarán. Un viaje iniciado en enero y terminado en febrero podrá aceptarse. |
-| DAT-013 | `duration_minutes` será la diferencia entre fin e inicio en microsegundos dividida por 60 000 000, convertida a `decimal(19,6)`. El MVP no generalizará esta resta local a períodos con cambio horario sin ampliar el contrato. |
+| DAT-013 | Silver almacenará `duration_seconds bigint NULL = DATEDIFF_BIG(SECOND,pickup_at,dropoff_at)`. El umbral de elegibilidad se aplica a ese valor en segundos: 86 400 pasa, más de 86 400 rechaza. `duration_minutes` para análisis se derivará como segundos / 60.0, con al menos seis decimales para cocientes. DATEDIFF cuenta límites de segundo; no se afirmará precisión subsegundo de la duración. El MVP no generalizará la resta local a períodos con cambio horario sin ampliar el contrato. |
 | DAT-014 | Códigos integrales representados como flotantes podrán convertirse si no tienen parte fraccionaria y caben en el tipo destino. NaN, infinitos, desbordamientos y fracciones en códigos generarán una observación y un valor canónico nulo. No se redondearán para inventar códigos. |
-| DAT-015 | Se conservarán seis decimales en almacenamiento canónico, con redondeo decimal explícito a mitad alejándose de cero. Las sumas usarán precisión SQL ampliada; se redondeará para presentación después de agregar. |
+| DAT-015 | Distancia e importes Silver usarán `TRY_CONVERT(DECIMAL(19,4), valor_bronze)`. Conversión no representable produce NULL, nunca cero imputado; Bronze conserva el valor fuente. La detección de negativos considerará también el signo original antes de redondear, para no ocultar negativos de magnitud menor a cuatro decimales. Las sumas ampliarán precisión y los cocientes podrán usar seis decimales; el formato se aplicará después de agregar. |
 
 ### 4.3 Contrato de ejecución y publicación
 
@@ -136,7 +148,7 @@ Fuentes de referencia: [portal oficial TLC](https://www.nyc.gov/site/tlc/about/t
 | DAT-016 | `ops.Job` tendrá `job_id`, tipo, estado, parámetros, hash de parámetros, clave de idempotencia, intentos, lease, timestamps y error tipificado. Estados: `queued → running → succeeded`, `running → retry_wait → queued`, o `failed` al agotar intentos; las transiciones serán persistentes. |
 | DAT-017 | Cada ejecución de ingesta tendrá `run_id`, archivo, versión de transformación, versión de calidad, commit de código y conteos. Una publicación completa tendrá `snapshot_id`, `run_id`, período, versión del catálogo y fecha de publicación. |
 | DAT-018 | Se cumplirá `received_rows = accepted_rows + rejected_rows`, `silver_rows = received_rows` y `gold_trip_rows = accepted_rows` por ejecución terminada. `observed_rows` contará filas distintas con al menos una observación y podrá intersectar aceptados y rechazados. |
-| DAT-019 | Silver y Gold se construirán bajo una ejecución/snapshot aislado. Solo después de verificar conciliación, claves e indicadores se activará `ops.Publication` en una transacción corta. Una ejecución fallida conservará la publicación anterior. |
+| DAT-019 | El núcleo Gold local se construirá por archivo dentro de una transacción: dimensiones, reemplazo de hechos, conciliación y auditoría se confirmarán juntos; cualquier error revertirá todos esos cambios. Silver conservará sus filas sin DELETE. El sistema futuro de snapshots/ops.Publication será una ampliación verificable antes de publicar versiones históricas mediante la API; no se considerará implementado por este reemplazo local. |
 | DAT-020 | Solo habrá un snapshot activo por servicio y período, protegido por restricción única. Repetir archivo y versiones de transformación/calidad reutilizará el resultado completo existente; una versión nueva podrá crear otro snapshot, sin sumar ambos en las vistas activas. |
 | DAT-021 | La indisponibilidad IA o una detección sin referencia suficiente no invalidarán una publicación de datos correcta. Sus estados se informarán por separado; una falla técnica de análisis sí dejará su propio trabajo en `failed`. |
 
@@ -149,31 +161,44 @@ Fuentes de referencia: [portal oficial TLC](https://www.nyc.gov/site/tlc/about/t
 | DW-001 | `ops.SourceFile`, `ops.Job`, `ops.IngestionRun`, `ops.Publication` | Un archivo, trabajo, ejecución y snapshot respectivamente; contratos DAT-002 y DAT-016 a DAT-020. |
 | DW-002 | `bronze.YellowTripRaw` | Una fila física por archivo; PK `(source_file_id, source_row_number)`. Columnas originales, `record_hash`, `loaded_at_utc`; el raw Parquet seguirá siendo la referencia sin pérdida. |
 | DW-003 | `bronze.ZoneRaw` | Una fila por versión de catálogo y `LocationID`; conserva los textos originales. |
-| DW-004 | `silver.Trip` | Una fila por `(run_id, source_file_id, source_row_number)`, aceptada o rechazada; campos canónicos, `record_status`, flags de elegibilidad, duración y `has_quality_issue`. |
+| DW-004 | `silver.yellow_trip` | Una fila por `(file_id,source_row)`, con FK compuesta a Bronze; conserva aceptados y rechazados. Campos DAT-010, `duration_seconds`, `dq_reason`, `is_eligible` y flags `has_negative_amount`, `has_missing_total`, `has_passenger_issue`, `has_zero_distance`. `silver.usp_build` deberá actualizar/insertar transaccionalmente sin DELETE de Bronze ni Silver. Si ya existe Gold de ese archivo, deberá impedir el reprocesamiento hasta disponer de publicación versionada, sin borrar Gold. |
 | DW-005 | `silver.QualityIssue` | Una ocurrencia por fila, regla y versión; almacena campo, severidad, razón y acción. Unicidad `(run_id, source_row_number, rule_id)`, dado que cada run procesa un archivo. |
 
 ### 5.2 Dimensiones y hechos Gold
 
 | ID | Objeto | Claves y atributos mínimos |
 | --- | --- | --- |
-| DW-006 | `gold.DimDate` | `date_key int` PK `YYYYMMDD`, `calendar_date date`, año, mes, día, `iso_weekday` 1–7, `day_type` (`weekday` o `weekend`). Miembro 0 para fecha inválida; incluir fecha de fin si cruza a febrero. |
-| DW-007 | `gold.DimHour` | `hour_key tinyint` PK 0–23 y etiqueta de hora. Clave 255 para hora desconocida en calidad. |
-| DW-008 | `gold.DimZone` | `zone_key int` PK, `location_id int`, `catalog_sha256 char(64)`, `borough`, `zone_name`, `service_zone`; unicidad de catálogo y LocationID. Miembro 0 `Sin correspondencia`, distinto de las zonas desconocidas presentes en el catálogo. |
-| DW-009 | `gold.DimPayment`, `gold.DimVendor`, `gold.DimRate` | Claves `int`, código de origen y descripción versionada. Miembro 0 para código nulo/no reconocido; conservar el código original en Silver. No reinterpretar códigos históricos con un catálogo posterior sin validación. |
-| DW-010 | `gold.FactTrip` | Una fila por viaje aceptado y snapshot. `trip_key bigint` PK, `snapshot_id`, archivo y fila, claves de fecha/hora de inicio y fin, zonas de origen/destino, pago, proveedor y tarifa; medidas y flags según el detalle siguiente. Unicidad `(snapshot_id, source_file_id, source_row_number)`. |
-| DW-011 | `gold.FactQualityRow` | Una fila recibida por snapshot, incluidos rechazos. Claves de fecha/hora de inicio si son válidas, zonas resueltas o 0, `is_accepted`, `has_quality_issue`, archivo/fila. No se unirá directamente con `FactTrip` en Power BI. |
+| DW-006 | `gold.dim_date` | Un día: `date_key int` PK YYYYMMDD, `calendar_date date NOT NULL UNIQUE`, `calendar_year smallint`, mes/día/`iso_weekday` tinyint e `is_weekend bit`. Calendario continuo desde el primer mes registrado hasta el fin del último mes o el último destino elegible, el mayor. Lunes=1; sin dependencia de idioma/DATEFIRST. No requiere fecha desconocida: el hecho solo contiene fechas elegibles. |
+| DW-007 | `gold.dim_time` | Una hora: `time_key tinyint` PK 0–23, `hour_label char(5)` y `day_part varchar(20)`. Exactamente 24 filas: 00–05 Madrugada, 06–11 Manana, 12–17 Tarde y 18–23 Noche. Misma dimensión física para inicio y fin. |
+| DW-008 | `gold.dim_zone` | Una zona: `zone_key int` PK natural LocationID, `borough`, `zone_name`, `service_zone` NOT NULL. Miembro -1 para códigos sin correspondencia o NULL; distinto de los códigos desconocidos que sí estén en el CSV oficial. El hash del catálogo queda en manifiesto externo; la dimensión actualiza etiquetas como tipo 1, sin historia de nombres. |
+| DW-009 | `gold.dim_vendor`, `gold.dim_payment`, `gold.dim_rate` | Un proveedor, método de pago y código tarifario; claves respectivas INT, BIGINT y BIGINT y descripción NOT NULL. NULL se representa con -1. Códigos no nulos nuevos se conservan con etiqueta genérica Codigo N. Las descripciones iniciales proceden del paquete; su validación histórica continúa en DEC-005. |
+| DW-010 | `gold.fact_trip` | Un registro Silver elegible procedente del archivo original. PK clustered `(file_id,source_row)` y FK compuesta a Bronze; nueve FKs dimensionales: fechas, horas y zonas de origen/destino, proveedor, pago y tarifa. Índice `IX_fact_demand` por fecha/hora/zona de origen. Solo se reemplazan transaccionalmente los hechos del archivo solicitado; la granularidad no afirma viajes TLC únicos. |
+| DW-011 | `gold.FactQualityRow` (complemento pendiente) | Una fila recibida por publicación, incluidos rechazos. Fecha/hora inválida deberá conservarse como ausente en el modelo de calidad, sin inventar un día/hora en las seis dimensiones del núcleo. Zonas sin correspondencia usarán -1. No se unirá directamente con el hecho de viajes en Power BI; no forma parte de 03_gold.sql. |
 | DW-012 | `gold.FactAnomalyEvaluation` | Una evaluación por `(analysis_id, rule_id, bucket_start_local, pickup_zone_key)` con estado, soportes, observado, referencia, MAD, score, desvío, umbral y razón de no evaluación. |
 | DW-013 | `ops.AnalysisRun`, `ops.Alert`, `ops.AlertExplanation` | Un análisis por snapshot y versión/configuración de reglas; una alerta por evaluación anómala y una explicación por alerta, versión de prompt y modelo. No habrá relación directa de alertas con cada viaje. |
 
-**Detalle vinculante de DW-010:** las medidas serán `passenger_count`, `distance_miles`, `duration_minutes`, `fare_amount`, `extra_amount`, `mta_tax`, `tip_amount`, `tolls_amount`, `improvement_surcharge`, `congestion_surcharge`, `airport_fee`, `total_amount`, con tipos DAT-010. Se incluirán `pickup_at_local`, `dropoff_at_local`, `is_amount_eligible`, `is_distance_eligible`, `is_duration_eligible`, `is_amount_distance_eligible`, `is_tip_eligible` y `has_quality_issue` como `bit NOT NULL`. Los flags se calcularán en Silver y se trasladarán sin reinterpretación.
+**Detalle vinculante de DW-010:** conservar `pickup_at`, `dropoff_at` DATETIME2(6), pasajeros BIGINT NULL, distancia DECIMAL(19,4) NOT NULL, duración BIGINT en segundos NOT NULL y store_and_fwd_flag. Medidas monetarias DECIMAL(19,4) NULL: fare_amount, extra, mta_tax, tip_amount, tolls_amount, improvement_surcharge, total_amount, congestion_surcharge, airport_fee. Conservar sin reinterpretar los cuatro flags Silver. Las futuras vistas/modelo semántico derivarán minutos, aliases y predicados por KPI de DQ-016. El núcleo físico conserva importes negativos y NULL de registros elegibles; las sumas de conciliación son firmadas, no utilidad ni ingreso neto.
 
 | ID | Requisito |
 | --- | --- |
 | DW-014 | Todas las claves foráneas de Gold deberán resolver a una dimensión, incluido el miembro desconocido. Una ausencia de catálogo de zona en una fila no eliminará el viaje. |
-| DW-015 | DimDate y DimHour serán deterministas; las zonas conservarán la versión del catálogo. Las descripciones de códigos se mantendrán mediante migraciones/catálogos versionados. No se requiere SCD tipo 2 para este MVP. |
-| DW-016 | Se expondrán `gold.vw_fact_trip`, `vw_fact_quality_row`, `vw_fact_alert`, `vw_dim_date`, `vw_dim_hour`, `vw_dim_zone`, `vw_dim_payment`, `vw_dim_vendor`, `vw_dim_rate`. Las vistas de hechos incluirán snapshots publicados e identificadores para filtrar uno solo; nunca devolverán staging incompleto. |
-| DW-017 | Se expondrá `gold.vw_hourly_pickup_zone` con snapshot, fecha, hora, zona origen, conteo de viajes y sumas/conteos elegibles separados para importe y duración. Los promedios se obtendrán dividiendo esas sumas entre sus propios conteos. |
+| DW-015 | Las dimensiones fecha y hora serán deterministas; el catálogo fuente y su hash se conservarán en archivos/manifiestos. La dimensión geográfica se actualizará como tipo 1 con claves estables, sin historia de nombres. El cargador local no borrará/sobrescribirá filas Bronze del catálogo. Las descripciones de códigos conservarán procedencia documentada; no se requiere SCD tipo 2 para el MVP. |
+| DW-016 | Exponer inicialmente `gold.v_daily_kpi`, `gold.v_hourly_zone`, `gold.v_routes` y `audit.v_reconciliation` mediante `04_views.sql` completo. Sus contratos son los de la sección 5.3 y el acceso será SELECT. Ejecutar `05_validate.sql` completo y comprobar también trazabilidad de valores entre capas. Las vistas semánticas `vw_fact_trip`, `vw_fact_quality_row`, `vw_fact_alert` y `vw_dim_*` con versiones/publicaciones siguen previstas para consumidores posteriores y no se consideran implementadas por estas cuatro vistas. |
+| DW-017 | `gold.v_hourly_zone` tendrá grano fecha/hora/zona de origen, conteo de registros, total firmado y duración promedio. No completará horas sin filas ni incluirá snapshot o denominador monetario no nulo. Antes de implementar las tres reglas AN se deberá enriquecer el extractor o agregar la vista `vw_hourly_pickup_zone` prevista con sumas/conteos elegibles por métrica; no inferir importe promedio con trip_records si hay totales NULL ni promediar promedios sin ponderación. |
 | DW-018 | Las restricciones de integridad y unicidad se implementarán en SQL además de las validaciones Python. Las cargas de Gold incluirán índices por snapshot, fecha y zona; su ajuste se sustentará en el benchmark. |
+
+### 5.3 Vistas iniciales y contrato de auditoría — DW-016/DW-017
+
+| Vista | Grano y columnas | Semántica y límites |
+| --- | --- | --- |
+| `gold.v_daily_kpi` | Un día de inicio: calendar_date, trip_records, records_with_amount, signed_total_amount_usd, avg_total_amount_usd, avg_duration_minutes, avg_distance_miles, negative_records | Sobre todos los hechos Gold disponibles; SUM/AVG ignoran NULL y no los imputan. negative_records cuenta has_negative_amount, no solo total negativo. Los promedios se calculan desde registros, no desde promedios agregados. |
+| `gold.v_hourly_zone` | Fecha de inicio, hora y zona de origen: calendar_date, pickup_hour, zone_key, borough, zone_name, trip_records, signed_total_amount_usd, avg_duration_minutes | Solo grupos con registros; una fila ausente no constituye por sí sola una observación cero. No aporta método de pago, zona destino ni contador monetario no nulo. |
+| `gold.v_routes` | Par de zonas origen/destino: pickup_zone_key, pickup_zone, dropoff_zone_key, dropoff_zone, trip_records, signed_total_amount_usd | Agrega todo Gold; no permite segmentar por fecha/hora a partir de esta vista sola. Para esos filtros usar el hecho dimensional u otra extracción al implementarlos. |
+| `audit.v_reconciliation` | Un archivo registrado: file_id, file_name, source_month, expected_rows, bronze_rows, silver_rows, silver_eligible, silver_rejected, gold_rows, status | OK exige conteos conciliados y ejecución Gold posterior a la última Silver; de otro modo PENDING_OR_MISMATCH. Controla integridad operacional, no es un reporte de viajes. |
+
+Los totales firmados de estas vistas no son utilidad ni sustituyen BI-005/BI-008, que aplican poblaciones específicas. La validación deberá verificar conservación de registros/importes por vista, claves de agrupación y promedios con referencia a hechos (tolerancia 1e-6 según PR-016). No se sumarán promedios ni se tratarán como registros independientes las tres vistas agregadas junto con el hecho.
+
+`05_validate.sql` se ejecutará sin omitir batches ni resultados. Sus guardas de archivos, conciliación y sumas se complementarán con comparación de posiciones, conversiones, elegibilidad, flags y valores Gold/Silver. Dos errores opuestos pueden cancelar una suma; su detección deberá probarse con datos sintéticos aislados, sin modificar el conjunto real.
 
 ## 6. Reglas de calidad y elegibilidad
 
@@ -181,23 +206,42 @@ Las reglas se ejecutarán en el orden de la tabla. `REJECT` excluye de FactTrip,
 
 | ID | Condición | Acción obligatoria |
 | --- | --- | --- |
-| DQ-001 | Inicio o fin nulo, no interpretable o fuera del rango SQL | `REJECT`; razón `invalid_timestamp`. |
-| DQ-002 | Fin menor o igual que inicio | `REJECT`; razón `non_positive_duration`. |
-| DQ-003 | Inicio fuera de `[2024-01-01 00:00:00, 2024-02-01 00:00:00)` | `REJECT`; razón `outside_nominal_period`. |
-| DQ-004 | Duración mayor de 1 440 minutos | `WARN`; conservar y mantener elegibilidad de duración si es positiva. |
-| DQ-005 | Distancia nula, no finita, negativa o no convertible | `WARN`; distancia canónica nula para conversión inválida; flag de distancia falso. Un negativo convertible se conserva para auditoría, sin elegibilidad. |
+| DQ-001 | Inicio o fin nulo, no interpretable o fuera del rango SQL | `REJECT`; en la tabla física tipificada la ausencia se registra como `MISSING_DATETIME;`. |
+| DQ-002 | Duración calculada en segundos menor o igual que cero | `REJECT`; razón `NONPOSITIVE_DURATION;`. |
+| DQ-003 | Inicio fuera de `[2024-01-01 00:00:00, 2024-02-01 00:00:00)` | `REJECT`; razón `OUTSIDE_SOURCE_MONTH;`. |
+| DQ-004 | `duration_seconds > 86400` | `REJECT` de Gold, conservando Bronze y Silver; razón `DURATION_GT_24H;`. Es una decisión del MVP, no una regla oficial TLC. |
+| DQ-005 | Distancia NULL/no convertible o negativa, incluido signo negativo original antes de redondear | `REJECT` de Gold; razón `INVALID_DISTANCE;`. NULL no significa cero: cero se conserva según DQ-006. |
 | DQ-006 | Distancia igual a cero o mayor de 200 millas | `WARN`; cero es elegible para promedio de distancia, pero no para importe por milla. Más de 200 permanece elegible. |
 | DQ-007 | Total nulo, no finito, negativo o no convertible | `WARN`; importe no elegible. Un negativo convertible se conserva como dato de origen, sin sumarlo a los KPI económicos del MVP. |
 | DQ-008 | Algún componente monetario nulo, inválido o negativo | `WARN`; conservar valores convertibles y marcar el campo. La elegibilidad del total depende de DQ-007, no de una suma reconstruida. |
-| DQ-009 | Zona ausente del catálogo, nula o no integral | `WARN`; resolver a zona 0 y conservar el valor original. No inferir coordenadas. |
-| DQ-010 | Pago, proveedor, tarifa o store-forward nulo/no reconocido | `WARN`; resolver códigos a desconocido, sin rechazar el viaje. Los dominios se fijarán tras perfilar 2024. |
-| DQ-011 | Pasajeros nulos, fraccionarios, negativos, cero o mayores de 8 | `WARN`; no imputar pasajeros. Para valores inválidos no integrales se aplicará DAT-014. |
+| DQ-009 | Zona ausente del catálogo, nula o no integral | `WARN`; resolver a miembro -1 en Gold y conservar el código original en Silver. No inferir coordenadas ni rechazar el registro por esa sola causa. |
+| DQ-010 | Pago, proveedor, tarifa o store-forward nulo/no reconocido | `WARN`, sin rechazar el registro. En las tres dimensiones de códigos, NULL usa -1 y códigos no nulos no catalogados se preservan con etiqueta genérica. Los dominios y etiquetas históricas se validarán en DEC-005. |
+| DQ-011 | Pasajeros NULL, cero, negativos o mayores de 6 | `WARN`; `has_passenger_issue=1`, sin rechazar por esta sola causa ni imputar pasajeros. Rango 1–6 adoptado del paquete para el MVP, no regla oficial TLC; la tipificación de valores no integrales sigue DAT-014. |
 | DQ-012 | Coincidencia exacta de `record_hash` dentro del archivo | `WARN` en todas las filas del grupo; no borrar ninguna. |
 | DQ-013 | Diferencia absoluta mayor de USD 0,02 entre total y suma de componentes presentes del contrato | `WARN` solo si todos los componentes aplicables son conocidos. Si una columna opcional falta, no se inferirá cero: se registrará comprobación no disponible. No recalcular el total oficial. |
 | DQ-014 | Tasa de rechazo superior al 5 % de filas recibidas | Detener publicación, marcar ejecución `failed` con `quality_gate_failed` y conservar diagnóstico. El 5 % exacto pasa; cambiar el umbral exige una nueva versión de calidad. |
 | DQ-015 | Fila con varias observaciones | Conservar todas las causas; `has_quality_issue=1` una sola vez para el conteo de filas. |
 
-**DQ-016 — Predicados de elegibilidad:** para un viaje aceptado, `is_amount_eligible = total_amount IS NOT NULL AND total_amount >= 0`; `is_distance_eligible = distance_miles IS NOT NULL AND distance_miles >= 0`; `is_duration_eligible = duration_minutes > 0`; `is_amount_distance_eligible = is_amount_eligible AND distance_miles > 0`; `is_tip_eligible = payment_code = 1 AND tip_amount >= 0 AND fare_amount > 0`. La condición de valor canónico finito/convertible se aplica antes de estos predicados. Solo un predicado verdadero producirá flag verdadero; falso o desconocido por nulos producirá falso. Para filas rechazadas todos los flags serán falsos. Ningún outlier se excluirá únicamente por superar DQ-004 o DQ-006.
+**DQ-016 — Predicados de elegibilidad:** `is_eligible=1` si no existe ninguna causa crítica DQ-001 a DQ-005, con el orden de fechas definido por la tabla. Importe negativo/total NULL, pasajeros irregulares y distancia cero no lo vuelven falso por sí solos. Los predicados por KPI se derivarán para registros elegibles: `is_amount_eligible = total_amount IS NOT NULL AND total_amount >= 0`; `is_distance_eligible = distance_miles IS NOT NULL AND distance_miles >= 0`; `is_duration_eligible = duration_seconds > 0`; `is_amount_distance_eligible = is_amount_eligible AND distance_miles > 0`; `is_tip_eligible = payment_type = 1 AND tip_amount >= 0 AND fare_amount > 0`. Solo verdadero produce flag verdadero; NULL produce falso. Para rechazados, todos los predicados por KPI serán falsos. La advertencia de distancia extrema DQ-006 no elimina filas. Las vistas de consumo podrán exponer los alias del modelo semántico sin cambiar estos predicados.
+
+### 6.1 Políticas Silver solicitadas por el usuario — versión silver-mvp-v2
+
+Esta tabla relaciona los IDs de dos dígitos de la solicitud con los IDs históricos del contrato, que no se renumeran. `dq_reason` conserva todas las causas críticas separadas por `;`; las advertencias se conservan en sus flags y pueden coexistir con cualquier rechazo. Los conteos por regla no son excluyentes.
+
+| Política de la solicitud | ID del contrato | Implementación / tratamiento |
+| --- | --- | --- |
+| DQ-01 | DQ-001 | Fecha inicio o fin NULL: `MISSING_DATETIME;`, no elegible para Gold. |
+| DQ-02 | DQ-003 | Inicio fuera de enero de 2024: `OUTSIDE_SOURCE_MONTH;`, no elegible; el procedimiento compara con el mes registrado del archivo. |
+| DQ-03 | DQ-002 | Duración en segundos <= 0: `NONPOSITIVE_DURATION;`, no elegible. |
+| DQ-04 | DQ-004 | Más de 86 400 segundos: `DURATION_GT_24H;`, no elegible; exactamente 24 horas pasa esta regla. |
+| DQ-05 | DQ-005 | Distancia NULL/no convertible/negativa: `INVALID_DISTANCE;`, no elegible. |
+| DQ-06 | DQ-007, DQ-008 | Cualquier componente monetario negativo en origen: `has_negative_amount=1`; conservar y no rechazar solo por ese flag. |
+| DQ-07 | DQ-011 | Pasajeros fuera de 1–6 o NULL: marcar y conservar. |
+| DQ-08 | DQ-007 | Total convertido NULL: `has_missing_total=1`; conservar. |
+| DQ-09 | DQ-006 | Distancia decimal igual a cero: `has_zero_distance=1`; conservar si no existe otra causa crítica. |
+| DQ-10 | DQ-009 | Conservar códigos de zona en Silver; resolver desconocidos en Gold según DW-008/DW-014. No rechazar por falta de catálogo. Esta resolución se verificará al construir Gold. |
+
+No se elimina físicamente ningún registro persistente de Bronze ni Silver. Reprocesar actualiza o inserta su clasificación, sin reconstruir mediante DELETE. Las vistas `silver.v_trip_rejected`, `silver.v_quality_summary` y `silver.v_quality_rule_counts` permitirán inspeccionar rechazos, combinaciones y conteos de las primeras nueve políticas. Reglas adicionales del contrato que no estén materializadas en este script mantienen sus tareas pendientes y no se consideran aprobadas por estos conteos.
 
 La propina analizada se limitará a pagos con tarjeta; el total y las propinas no representan todos los pagos en efectivo ni utilidad neta. Véase la cobertura de propinas en el [diccionario oficial TLC](https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf).
 
@@ -276,7 +320,7 @@ El modelo seguirá el enfoque descrito en [Microsoft: esquema estrella para Powe
 
 Los nombres de tablas y columnas siguientes son el contrato del modelo semántico; los campos `bit` se importarán como booleanos. Cada bloque contiene medidas independientes para crear en Power BI. Los cocientes usarán `DIVIDE` sin valor alternativo y devolverán BLANK si no hay denominador, conforme a [Microsoft: DIVIDE](https://learn.microsoft.com/en-us/dax/divide-function-dax).
 
-**BI-004 — Viajes aceptados y cobertura de calidad.** `Viajes válidos` significa aceptados para el hecho, no elegibles para todas las métricas. Los conteos de calidad respetan fecha/hora y zonas cuando son resolubles; la conciliación de todo el archivo se consultará sin filtros, incluyendo el miembro de fecha desconocida.
+**BI-004 — Viajes aceptados y cobertura de calidad.** `Viajes válidos` significa aceptados para el hecho, no elegibles para todas las métricas. Los conteos de calidad respetan fecha/hora y zonas cuando son resolubles; la conciliación de todo el archivo se consultará sin filtros, incluyendo registros de calidad sin fecha v?lida, sin inventar un miembro f?sico en dim_date.
 
 ```dax
 Viajes válidos = COALESCE(COUNTROWS(FactTrip), 0)
@@ -433,7 +477,7 @@ Ejemplos contractuales: con seis referencias de volumen iguales a 100 y un obser
 | ID | Requisito |
 | --- | --- |
 | SEG-001 | `.env`, tokens, certificados privados, datos raw, volúmenes y logs se excluirán de Git. `.env.example` contendrá únicamente nombres y ejemplos ficticios. CI ejecutará un escáner de secretos sobre los cambios. |
-| SEG-002 | Se usarán credenciales SQL separadas: migrador con DDL, worker con permisos de proceso, API con permisos mínimos de cola/consulta y Power BI con SELECT de vistas Gold. API, worker y Power BI no usarán `sa`. |
+| SEG-002 | Se usarán credenciales SQL separadas: migrador con DDL, worker con permisos de proceso, API con permisos mínimos y Power BI con SELECT de vistas Gold y, cuando requiera monitoreo, audit.v_reconciliation. No se concederá DML ni acceso a originales para consumir estas vistas. API, worker y Power BI no usarán `sa`. El rol inicial transit_analytics_reader tendrá únicamente SELECT en las cuatro vistas; asignarlo al usuario ETL existente no elimina sus otros permisos, y la identidad Power BI dedicada sigue pendiente. |
 | SEG-003 | Todos los endpoints `/api/v1` exigirán bearer token de entorno. Rol `reader` para GET y `operator` para GET/POST; tokens separados, comparados en tiempo constante y sin registro en logs. Un token válido de reader en POST devolverá 403. |
 | SEG-004 | API y puerto SQL se publicarán únicamente en loopback por defecto. SQL usará conexión cifrada; una excepción de confianza de certificado local deberá ser explícita y limitada al entorno de desarrollo. Exponer fuera de localhost requerirá TLS y revisión del contrato. |
 | SEG-005 | El servidor construirá las URLs oficiales a partir del manifiesto permitido; no aceptará URLs de usuario. Los redirects de descarga deberán validar también host permitido. `local_filename` será un basename permitido, sin rutas absolutas, separadores, traversal ni enlaces que salgan de la carpeta de entrada resuelta. |

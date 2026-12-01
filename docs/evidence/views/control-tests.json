@@ -1,0 +1,94 @@
+{
+  "verified_at_utc": "2026-12-01T19:34:57.108076+00:00",
+  "synthetic_source_records": 42,
+  "checks": [
+    {
+      "name": "empty_pipeline_rejected_by_50020",
+      "passed": true
+    },
+    {
+      "name": "bronze_only_pipeline_rejected_by_50021",
+      "passed": true
+    },
+    {
+      "name": "silver_without_gold_rejected_by_50021",
+      "passed": true
+    },
+    {
+      "name": "complete_pipeline_passes_original_05",
+      "passed": true
+    },
+    {
+      "name": "complete_pipeline_has_zero_lineage_violations",
+      "passed": true
+    },
+    {
+      "name": "all_view_groups_match_fact_level_references",
+      "passed": true
+    },
+    {
+      "name": "all_null_totals_preserve_null_sum_and_average",
+      "passed": true
+    },
+    {
+      "name": "weighted_duration_is_4_75_not_average_of_averages",
+      "passed": true
+    },
+    {
+      "name": "one_dollar_mismatch_rejected_by_50022",
+      "passed": true
+    },
+    {
+      "name": "balanced_corruption_exposes_limit_of_aggregate_script",
+      "passed": true
+    },
+    {
+      "name": "lineage_check_detects_two_balanced_corruptions",
+      "passed": true
+    },
+    {
+      "name": "non_monetary_corruption_exposes_limit_of_aggregate_script",
+      "passed": true
+    },
+    {
+      "name": "lineage_detects_silver_and_gold_distance_inconsistency",
+      "passed": true
+    },
+    {
+      "name": "stale_gold_audit_rejected_by_50021",
+      "passed": true
+    },
+    {
+      "name": "missing_gold_record_rejected_by_50021",
+      "passed": true
+    },
+    {
+      "name": "completed_zero_eligible_file_reports_ok",
+      "passed": true
+    },
+    {
+      "name": "complete_pipeline_with_zero_file_passes_05",
+      "passed": true
+    },
+    {
+      "name": "duplicating_join_detected_by_view_reference",
+      "passed": true
+    },
+    {
+      "name": "average_of_averages_error_detected",
+      "passed": true
+    },
+    {
+      "name": "restored_original_views_all_pass",
+      "passed": true
+    },
+    {
+      "name": "caller_is_not_admin",
+      "passed": true
+    }
+  ],
+  "all_checks_passed": true,
+  "production_data_used_or_mutated": false,
+  "temporary_database_cleanup": true,
+  "aggregate_only_validation_limit_documented": true
+}

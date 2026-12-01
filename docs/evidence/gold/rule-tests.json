@@ -1,0 +1,92 @@
+{
+  "verified_at_utc": "2026-12-01T19:09:09.526276+00:00",
+  "spec_version": "4.0.0",
+  "synthetic_source_records": 38,
+  "synthetic_gold_records": 26,
+  "checks": [
+    {
+      "name": "all_and_only_eligible_records_loaded",
+      "passed": true
+    },
+    {
+      "name": "exactly_six_physical_dimensions",
+      "passed": true
+    },
+    {
+      "name": "twenty_four_hours",
+      "passed": true
+    },
+    {
+      "name": "hour_labels_and_day_parts",
+      "passed": true
+    },
+    {
+      "name": "continuous_calendar_including_february",
+      "passed": true
+    },
+    {
+      "name": "weekday_independent_of_language_and_datefirst",
+      "passed": true
+    },
+    {
+      "name": "unknown_zones_use_minus_one",
+      "passed": true
+    },
+    {
+      "name": "null_codes_use_minus_one",
+      "passed": true
+    },
+    {
+      "name": "new_codes_preserved",
+      "passed": true
+    },
+    {
+      "name": "new_code_labels_explicit",
+      "passed": true
+    },
+    {
+      "name": "signed_amounts_reconcile",
+      "passed": true
+    },
+    {
+      "name": "negative_and_null_totals_preserved",
+      "passed": true
+    },
+    {
+      "name": "replay_exactly_preserves_facts",
+      "passed": true
+    },
+    {
+      "name": "replay_preserves_dimension_keys_and_labels",
+      "passed": true
+    },
+    {
+      "name": "forced_failure_observed",
+      "passed": true
+    },
+    {
+      "name": "failure_restores_all_previous_facts",
+      "passed": true
+    },
+    {
+      "name": "failure_rolls_back_dimension_label_updates",
+      "passed": true
+    },
+    {
+      "name": "failed_build_has_no_success_audit",
+      "passed": true
+    },
+    {
+      "name": "bronze_and_silver_trips_unchanged",
+      "passed": true
+    },
+    {
+      "name": "caller_not_admin_and_no_direct_delete",
+      "passed": true
+    }
+  ],
+  "all_checks_passed": true,
+  "production_data_used": false,
+  "temporary_database_cleanup": true,
+  "gold_sql_sha256": "c2abcdad23f18fc797b050410474037a50f3ca09f5a0cfb8c74b2a3bb9037fcd"
+}

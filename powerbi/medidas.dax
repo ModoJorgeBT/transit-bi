@@ -1,0 +1,12 @@
+// Crear cada medida individualmente en Power BI Desktop, tabla fact_trip.
+// Los registros elegibles no equivalen necesariamente a viajes únicos verificados.
+Viajes registrados = COUNTROWS('fact_trip')
+Importe total registrado USD = SUM('fact_trip'[total_amount])
+Importe promedio USD = AVERAGE('fact_trip'[total_amount])
+Distancia promedio millas = AVERAGE('fact_trip'[distance_miles])
+Duracion promedio minutos = DIVIDE(AVERAGE('fact_trip'[duration_seconds]), 60)
+Registros con importe = COUNT('fact_trip'[total_amount])
+Registros con importe negativo = CALCULATE([Viajes registrados], 'fact_trip'[has_negative_amount] = TRUE())
+Porcentaje importe negativo = DIVIDE([Registros con importe negativo], [Viajes registrados])
+Importe por milla USD = DIVIDE([Importe total registrado USD], SUM('fact_trip'[distance_miles]))
+// Esta última razón usa todos los registros elegibles. No equivale a tarifa base por milla.
