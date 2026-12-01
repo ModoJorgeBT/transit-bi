@@ -1,0 +1,30 @@
+{
+  "recorded_at_utc": "2026-12-01T21:46:01.533701+00:00",
+  "run_id": 46750060317,
+  "head_sha": "701aeb5295ee393179ee8b1bd0bee8ef78dfcd60",
+  "url": "https://github.com/ModoJorgeBT/transit-bi/actions/runs/46750060317",
+  "conclusion": "success",
+  "unit_tests": 95,
+  "unit_failures": 0,
+  "secret_scan": {
+    "verified_at_utc": "2026-12-01T21:34:24.089218+00:00",
+    "scanner": "Gitleaks 8.30.1",
+    "result": "passed",
+    "history_findings": 0,
+    "candidate_findings": 0,
+    "positive_control_detected": true,
+    "candidate_files": 212,
+    "redaction": "100%",
+    "secret_values_logged": false
+  },
+  "artifact_sha256": [
+    {
+      "path": "secrets-summary.json",
+      "sha256": "3587769737136f9bdb46e095aa0a9edf3fc1baf7ac61f02119abecd43e63a419"
+    },
+    {
+      "path": "unit-tests.xml",
+      "sha256": "14a38d0e712ff98cba6609a85940317991f979f8c09dd2ea78966ea85e9fe7e1"
+    }
+  ]
+}

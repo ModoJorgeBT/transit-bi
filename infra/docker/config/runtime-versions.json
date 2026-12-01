@@ -65,12 +65,13 @@
   "formal_closure_pending": null,
   "development_lock": {
     "path": "requirements-dev.lock",
-    "sha256": "ce6f00ca003210fc71de4d8f6861a6c52ff1cc19df131a00e13630f7f8bb98ca",
+    "sha256": "6f79a5a00c77aef41f1a9a31a4cb3844ff8f5b90e99a0c7ce03260ad1778ccc1",
     "platform": "Windows x64 / CPython 3.14",
     "versions": {
       "annotated-doc": "0.0.7",
       "annotated-types": "0.8.0",
       "anyio": "4.16.0",
+      "attrs": "26.1.0",
       "build": "1.6.1",
       "click": "8.5.1",
       "colorama": "0.4.6",
@@ -78,6 +79,8 @@
       "h11": "0.16.0",
       "idna": "3.20",
       "iniconfig": "2.3.1",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
       "opentelemetry-api": "1.45.3",
       "packaging": "26.4",
       "pip": "26.3",
@@ -91,6 +94,8 @@
       "pyproject-hooks": "1.3.3",
       "pytest": "9.2.0",
       "python-dotenv": "1.2.4",
+      "referencing": "0.37.0",
+      "rpds-py": "2026.9.1",
       "ruff": "0.17.6",
       "setuptools": "82.0.1",
       "starlette": "1.10.0",
@@ -101,5 +106,5 @@
       "wheel": "0.48.0"
     }
   },
-  "t003_verified_at_utc": "2026-12-01T21:12:46.266704+00:00"
+  "t003_verified_at_utc": "2026-12-01T21:49:51.956879+00:00"
 }

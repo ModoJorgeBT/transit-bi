@@ -76,7 +76,10 @@ E.update({
 
 E["C5"] = ("docs/evidence/T-005/validation.json", "actual sintética unitaria", "Fixtures de esquema/calidad/oráculo/anomalías/IA verificados; no ejecuta SQL ni detector/DAX/IA reales", "docs/evidence/T-005/evidence.md", "tests/fixtures/builders.py;tests/fixtures/README.md;tests/unit/test_fixture_builders.py", "PR-001;PR-003;PR-007;PR-008;PR-010;PR-015")
 
-E["C6"] = ("docs/evidence/T-006/validation.json", "actual local; GitHub pendiente", "36 incidencias resueltas, 95 unitarias, actionlint y Gitleaks/control positivo aprobados; sin run remoto", "docs/evidence/T-006/evidence.md", ".github/workflows/ci.yml;.gitleaks.toml;infra/ci/check_repository.py;infra/ci/check_secrets.py;infra/ci/install_gitleaks.py;tests/unit/test_ci_repository_policy.py", "PR-014;PR-012")
+E["C6"] = ("docs/evidence/T-006/validation.json", "GitHub real y local", "CI inicial verde en GitHub (run 46750060317, commit 701aeb5); lint/fixtures/build/secretos reales y verificación local posterior", "docs/evidence/T-006/evidence.md", ".github/workflows/ci.yml;.gitleaks.toml;infra/ci/check_repository.py;infra/ci/check_secrets.py;infra/ci/install_gitleaks.py;tests/unit/test_ci_repository_policy.py", "PR-014;PR-012")
+
+E["C7"] = ("docs/evidence/T-007/validation.json", "perfil real local y unitarias sintéticas", "2964624 filas/19 columnas en 297 bloques; tipos, nulos, rangos y códigos completos, hash conservado; procedencia local_unverified", "docs/evidence/T-007/evidence.md", "src/ingestion/profile.py;docs/data-profile.md;docs/evidence/T-007/profile.json;tests/unit/test_data_profile.py", "PR-001")
+E["C8"] = ("docs/evidence/T-008/validation.json", "contratos reales y unitarias sintéticas", "JSON Schema/versiones/URLs materializados; esquema real compatible y casos adversos aprobados; no CSV/API/registro SQL completos", "docs/evidence/T-008/evidence.md", "src/ingestion/contracts.py;docs/data_dictionary/contracts/source-manifest.schema.json;docs/data_dictionary/contracts/yellow-2024.schema.json;infra/docker/config/sources.json;tests/unit/test_data_contracts.py", "PR-001")
 
 # Cada valoración contiene un alcance concreto y el trabajo que aún falta.
 ASSESS = {}
@@ -86,8 +89,6 @@ def assess(n, evidence, verified, remaining, status="en_curso"):
     ASSESS[f"T-{n:03d}"] = (evidence.split(), verified, remaining, status)
 
 
-assess(7, "ENV B S", "Metadatos de 19 columnas/2964624 filas y hash disponibles; controles de tipos y estadísticas de calidad del mes ejecutados.", "Perfilador reproducible completo: códigos, rangos y nulos por bloques; reporte data-profile y procedencia local_unverified frente a fuente oficial.")
-assess(8, "B", "El CLI comprueba las 19 columnas del paquete y sus metadatos antes de cargar.", "Materializar contratos JSON versionados de manifiesto, fuente y esquema; pruebas de columnas obligatorias/opcionales/extras y resolución SDD de diferencias.")
 assess(9, "Z G", "CSV local conservado: 265 IDs, hash registrado, carga append-only y contenido Bronze/Gold contrastado con el CSV.", "Contrato CSV versionado, rechazo probado de IDs duplicados/esquema inválido y adquisición/procedencia oficial permitida documentada; coincidencia con adjunto no prueba descarga oficial.")
 assess(10, "G GT", "Catálogos iniciales del paquete y conservación de códigos nuevos con etiqueta genérica verificados.", "Contrastar significados históricos de 2024, fuentes y códigos observados; congelar catálogos y justificar etiquetas. DEC-005 continúa abierta.")
 assess(11, "B", "00_database y 01_bronze aplicados completos; dependencia audit.ingestion_file antes de Bronze verificada.", "Ejecutor de migraciones con versiones/checksums y esquema ops del contrato; tests de checksum inconsistente. audit/BIGINT no sustituye ops/UUID.")
@@ -132,7 +133,10 @@ assess(2, "C2 R", "Estructura, exclusiones Git/Docker, plantilla PR, remoto priv
 assess(3, "ENV C3", "Lock completo con hashes e instalación offline en .venv y entorno limpio anidado; wheel instalado/importado aisladamente, pip check, lint de código nuevo y 70 unitarias aprobados.", "Ninguno para herramientas/empaquetado T-003 Windows. Imagen Linux se valida en T-013; T-006 resolvió después las 36 incidencias legacy y verificó Ruff global src/tests/infra; su ejecución GitHub sigue pendiente.", "terminada")
 assess(4, "ENV SQL C4", "Inventario CPU/RAM/disco/Docker, runtime/digest SQL y selección Flyway 13.13.0 documentados; T-003 verificada, lock y versiones ampliadas registrados.", "Ninguno para inventario/selección T-004. Ejecutar migrador/imagen Linux y benchmark permanece en T-011/T-013/T-022/T-082.", "terminada")
 assess(5, "C5 ST GT VT", "Generadores sintéticos reutilizables, esquemas adversos, reglas/calidad, duplicados/compuerta, cuatro tuplas PR-015, series de tres reglas y errores IA; 70 unitarias aprobadas incluyendo smoke.", "Ninguno para generación de fixtures T-005. No acredita ejecución de suites PR completas, detector, SQL, API, DAX o IA; la integración de suites futuras mantiene sus tareas.", "terminada")
-assess(6, "C6", "Workflow inicial configurado con pines SHA y lock/hash; Ruff completo src/tests/infra sin incidencias, 95 unitarias y escáner de historial/candidatos con control positivo aprobados localmente. Nueve archivos legacy tienen evidencia de equivalencia AST.", "Publicar una rama autorizada con los cambios y dependencias pendientes de commit; ejecutar GitHub Actions y registrar URL/commit de una ejecución verde real. La validación local no cierra el criterio de salida.")
+
+assess(6, "C6", "Rama publicada por autorización humana; CI real verde con checkout limpio, instalación con hashes, lint, 95 unitarias iniciales, build y escaneo/control positivo. Run 46750060317 en commit 701aeb5; validación local ampliada posterior a 141.", "Ninguno para CI inicial T-006. Integración SQL, contratos de servicios/seguridad completa y aceptación global se amplían en T-080.", "terminada")
+assess(7, "C7", "Perfil completo por bloques de 10000: 2964624 filas, 19 columnas, códigos/rangos/nulos, 297 bloques y hash sin cambios; procedencia local_unverified explícita.", "Ninguno para T-007. Comparación con descarga oficial, etiquetas históricas y benchmark completo corresponden a tareas posteriores.", "terminada")
+assess(8, "C8", "Contratos JSON Schema Draft 2020-12, manifiesto y fuentes versionados; esquema real compatible y pruebas de obligatorias/opcionales/extras, tipos y manifiestos aprobadas.", "Ninguno para T-008. Validación CSV completa T-009, registro UUID/manifiesto real T-032, carga modular T-033 y API HTTP permanecen pendientes.", "terminada")
 
 # Alcance explícito por requisito; nunca heredar evidencia de otra capacidad de
 # una tarea amplia. El texto limita qué parte respalda cada evidencia.
@@ -212,7 +216,13 @@ for key in ("PR-001", "PR-003", "PR-007", "PR-008", "PR-010", "PR-015"):
     REQ[key] = (list(dict.fromkeys([*existing, "C5"])), "Generadores y entradas verificadas por unitarias; no acredita la suite funcional completa. " + scope)
 
 
-req("PR-014 RNF-006", "C6", "CI inicial preparado y verificaciones locales con fixtures aprobadas; falta ejecución verde en GitHub y ampliación completa de T-080.")
+req("PR-014 RNF-006", "C6", "CI inicial aprobado en GitHub con fixtures y secretos; integración SQL/servicios y ampliación completa de T-080 pendientes.")
+
+
+req("DEC-001", "C7 C8", "Perfil completo y contrato compatible materializados; no se detectó incompatibilidad del esquema local. DEC-005/etiquetas históricas y procedencia oficial de bytes siguen fuera de esta decisión.")
+req("DAT-003", "C7 B", "Procedencia local_unverified y perfil completo conservan originales; entrada local segura/configurada del servicio permanece en T-030.")
+req("DAT-008 DAT-010", "C7 C8 S ST", "Perfil y contratos de esquema ejecutados, 19 columnas reales compatibles; adopción en carga modular y tipificación/campos completos por fila aún pendientes.")
+req("DAT-001 DAT-002", "C8 Z B", "URLs y esquema de manifiesto versionados; portal de referencia leído, extracción HTTP directa no verificada. Adquisición oficial/contraste de bytes y registro SQL completo pendientes.")
 
 
 def main():
@@ -255,8 +265,10 @@ def main():
     assert set(ASSESS) <= all_task_ids
     covered = set()
     done = {t["task_id"] for t in tasks if t["status"] == "terminada"}
-    assert done == {f"T-{n:03d}" for n in range(1, 6)}
-    assert all(json.loads(read(E[key][0]))["result"] == "passed" for key in ("C1", "C2", "C3", "C4", "C5"))
+    assert done == {f"T-{n:03d}" for n in range(1, 9)}
+    assert all(json.loads(read(E[key][0]))["result"] == "passed" for key in ("C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8"))
+    github = json.loads(read("docs/evidence/T-006/github-run.json"))
+    assert github["conclusion"] == "success" and github["status"] == "completed"
     for t in tasks:
         refs = set(expand(t['requirements']))
         assert refs <= inventory, (t['task_id'], refs - inventory)
@@ -363,7 +375,7 @@ def main():
             assert dest.exists() or dest.relative_to(ROOT).as_posix() in future, (path, target)
     outputs = doc_paths + ['docs/task-status.csv','docs/traceability.csv','docs/evidence/reconciliation/reconcile.py']
     evidence_inputs = sorted({v[0] for k,v in E.items() if k != 'R'})
-    report = dict(verified_at_utc=datetime.now(timezone.utc).isoformat(), date_local=DATE, command='.\\.venv\\Scripts\\python.exe docs/evidence/reconciliation/reconcile.py', python=sys.version, platform=platform.platform(), objective='OB-008', tasks=['T-001','T-085'], spec_version=spec_version, plan_version=plan_version, result='passed', inventory_count=len(inventory), requirement_count=188, decision_count=6, task_count=len(tasks), relation_count=len(matrix), task_states=counts, task_closures=len(done), acceptance_criteria_accepted=0, checks=['194 IDs conocidos con tarea; sin IDs inventados','85 tareas únicas y dependencias conservadas','CSV y matrices consistentes; T-001 a T-005 cerradas con evidencia y dependencias satisfechas','Enlaces locales existentes','Reportes históricos de controles aprobados inspeccionados; no reejecutados','Hashes históricos coinciden o tienen equivalencia AST T-006 explícita; diferencias documentales identificadas','Power BI Desktop confirmado por usuario; PBIP aún vacío','Git ignora cuatro rutas locales y no sigue .env/Parquet/PBIX'], source_code_hash_checks=hash_checks, input_evidence_sha256={p:sha(p) for p in evidence_inputs}, output_sha256={p:sha(p) for p in outputs}, not_executed=['SQL Server/ETL y suites funcionales','Copilot y Power BI Desktop','API/worker/IA/CI/benchmark','Escaneo integral de secretos e historial'], baseline='docs/evidence/reconciliation/baseline.json')
+    report = dict(verified_at_utc=datetime.now(timezone.utc).isoformat(), date_local=DATE, command='.\\.venv\\Scripts\\python.exe docs/evidence/reconciliation/reconcile.py', python=sys.version, platform=platform.platform(), objective='OB-008', tasks=['T-001','T-085'], spec_version=spec_version, plan_version=plan_version, result='passed', inventory_count=len(inventory), requirement_count=188, decision_count=6, task_count=len(tasks), relation_count=len(matrix), task_states=counts, task_closures=len(done), acceptance_criteria_accepted=0, checks=['194 IDs conocidos con tarea; sin IDs inventados','85 tareas únicas y dependencias conservadas','CSV y matrices consistentes; T-001 a T-008 cerradas con evidencia y dependencias satisfechas','Enlaces locales existentes','Reportes históricos de controles aprobados inspeccionados; no reejecutados','Hashes históricos coinciden o tienen equivalencia AST T-006 explícita; diferencias documentales identificadas','Power BI Desktop confirmado por usuario; PBIP aún vacío','Git ignora cuatro rutas locales y no sigue .env/Parquet/PBIX'], source_code_hash_checks=hash_checks, input_evidence_sha256={p:sha(p) for p in evidence_inputs}, output_sha256={p:sha(p) for p in outputs}, not_executed=['SQL Server/ETL y suites funcionales','Copilot y Power BI Desktop','API/worker/IA/CI/benchmark','Escaneo integral de secretos e historial'], baseline='docs/evidence/reconciliation/baseline.json')
     (OUT / 'validation.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(json.dumps({k:report[k] for k in ('result','inventory_count','task_count','relation_count','task_states','task_closures')}, ensure_ascii=False, indent=2))
 

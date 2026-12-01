@@ -1,0 +1,46 @@
+{
+  "verified_at_utc": "2026-12-01T21:12:46.266704+00:00",
+  "task": "T-005",
+  "objectives": [
+    "OB-002",
+    "OB-004",
+    "OB-006"
+  ],
+  "requirements": [
+    "PR-001",
+    "PR-002",
+    "PR-003",
+    "PR-007",
+    "PR-008",
+    "PR-009",
+    "PR-010",
+    "PR-015"
+  ],
+  "result": "passed",
+  "fixture_counts": {
+    "schema": 12,
+    "quality": 44,
+    "anomaly": 21,
+    "ai_failure": 7
+  },
+  "unit_tests_passed_including_package_smoke": 70,
+  "command": ".venv/verification-t003/Scripts/python.exe -m pytest tests/unit -q",
+  "pytest_stdout": "......................................................................   [100%]\n70 passed in 0.53s",
+  "data_mode": "synthetic_only",
+  "raw_writes": false,
+  "raw_rows_copied": false,
+  "semantic_oracle_scope": "PR-015 aislado del pipeline conforme ADR-0008",
+  "artifact_sha256": {
+    "tests/__init__.py": "6e92e2a456d7a6483d8330dd5e4ccdd04a673fa78ae92bc1f1a482c756030c4f",
+    "tests/fixtures/__init__.py": "dfbfb91549cc7465c23442b79e45baed2fb69441adaeefc7db25ca7fd518bb71",
+    "tests/fixtures/builders.py": "33c73f245eb94f016599a28ffdf4e0aebe55db375e6f068dd5cd57dd0319f6ac",
+    "tests/fixtures/README.md": "e5d579768307ac1a5acd1dc21f0c9d816cd273289ec5bcb773d73f35121b0d26",
+    "tests/unit/test_fixture_builders.py": "1b97a8cd1ca6fde995182aa6970f7c2a5bc68b1ba3de5dcd92e75992e076dd1a",
+    "requirements-dev.lock": "ce6f00ca003210fc71de4d8f6861a6c52ff1cc19df131a00e13630f7f8bb98ca"
+  },
+  "production_rules_or_integrations_executed": false,
+  "limits": [
+    "Valida generadores; no las suites PR completas",
+    "Detector, SQL, DAX, API y proveedor IA pendientes de implementación/prueba"
+  ]
+}

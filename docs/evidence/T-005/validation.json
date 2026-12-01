@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-12-01T21:12:46.266704+00:00",
+  "verified_at_utc": "2026-12-01T21:49:51.956879+00:00",
   "task": "T-005",
   "objectives": [
     "OB-002",
@@ -23,9 +23,9 @@
     "anomaly": 21,
     "ai_failure": 7
   },
-  "unit_tests_passed_including_package_smoke": 70,
+  "unit_tests_passed_including_package_smoke": 141,
   "command": ".venv/verification-t003/Scripts/python.exe -m pytest tests/unit -q",
-  "pytest_stdout": "......................................................................   [100%]\n70 passed in 0.53s",
+  "pytest_stdout": "........................................................................ [ 51%]\n.....................................................................    [100%]\n141 passed in 2.19s",
   "data_mode": "synthetic_only",
   "raw_writes": false,
   "raw_rows_copied": false,
@@ -36,7 +36,7 @@
     "tests/fixtures/builders.py": "33c73f245eb94f016599a28ffdf4e0aebe55db375e6f068dd5cd57dd0319f6ac",
     "tests/fixtures/README.md": "e5d579768307ac1a5acd1dc21f0c9d816cd273289ec5bcb773d73f35121b0d26",
     "tests/unit/test_fixture_builders.py": "1b97a8cd1ca6fde995182aa6970f7c2a5bc68b1ba3de5dcd92e75992e076dd1a",
-    "requirements-dev.lock": "ce6f00ca003210fc71de4d8f6861a6c52ff1cc19df131a00e13630f7f8bb98ca"
+    "requirements-dev.lock": "6f79a5a00c77aef41f1a9a31a4cb3844ff8f5b90e99a0c7ce03260ad1778ccc1"
   },
   "production_rules_or_integrations_executed": false,
   "limits": [

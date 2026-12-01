@@ -1,6 +1,6 @@
 # Desglose conciliado por tarea
 
-Corte documental: 2026-12-01. Plan 5.0.2; contrato spec.md 5.0.0. 85 tareas: 35 en curso, 45 pendientes, 0 bloqueada y 5 terminadas. No es un porcentaje de avance del MVP.
+Corte documental: 2026-12-01. Plan 5.0.3; contrato spec.md 5.0.0. 85 tareas: 32 en curso, 45 pendientes, 0 bloqueada y 8 terminadas. No es un porcentaje de avance del MVP.
 
 Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas por requisito/tarea/prueba prevista en [traceability.csv](traceability.csv). Evidencias históricas inspeccionadas; las suites SQL/Power BI/IA no se reejecutaron en esta conciliación.
 
@@ -56,35 +56,35 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Artefactos previstos:** `tests/fixtures/builders.py`, `tests/fixtures/README.md`. Su existencia aislada no prueba funcionamiento.
 - **Evidencia disponible:** [C5](evidence/T-005/validation.json) — actual sintética unitaria; [ST](evidence/silver/rule-tests.json) — histórica SQL sintética; [GT](evidence/gold/rule-tests.json) — histórica SQL sintética; [VT](evidence/views/control-tests.json) — histórica SQL sintética. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-006 — en_curso
+## T-006 — terminada
 
 - **Objetivos / requisitos:** OB-008; RNF-006, PR-014, SEG-001.
-- **Verificado o inspeccionado:** Workflow inicial configurado con pines SHA y lock/hash; Ruff completo src/tests/infra sin incidencias, 95 unitarias y escáner de historial/candidatos con control positivo aprobados localmente. Nueve archivos legacy tienen evidencia de equivalencia AST.
-- **Falta:** Publicar una rama autorizada con los cambios y dependencias pendientes de commit; ejecutar GitHub Actions y registrar URL/commit de una ejecución verde real. La validación local no cierra el criterio de salida.
+- **Verificado o inspeccionado:** Rama publicada por autorización humana; CI real verde con checkout limpio, instalación con hashes, lint, 95 unitarias iniciales, build y escaneo/control positivo. Run 46750060317 en commit 701aeb5; validación local ampliada posterior a 141.
+- **Falta:** Ninguno para CI inicial T-006. Integración SQL, contratos de servicios/seguridad completa y aceptación global se amplían en T-080.
 - **Criterio de salida contractual:** Ejecución inicial verde con fixtures; no usa datos mensuales ni credenciales reales. Se ampliará en T-080.
 - **Dependencias:** T-002, T-003, T-005. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `.github/workflows/ci.yml`, configuración de escaneo. Su existencia aislada no prueba funcionamiento.
-- **Evidencia disponible:** [C6](evidence/T-006/validation.json) — actual local; GitHub pendiente. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
+- **Evidencia disponible:** [C6](evidence/T-006/validation.json) — GitHub real y local. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-007 — en_curso
+## T-007 — terminada
 
 - **Objetivos / requisitos:** OB-001, OB-002; DAT-003, DAT-008, DAT-010, DEC-001.
-- **Verificado o inspeccionado:** Metadatos de 19 columnas/2964624 filas y hash disponibles; controles de tipos y estadísticas de calidad del mes ejecutados.
-- **Falta:** Perfilador reproducible completo: códigos, rangos y nulos por bloques; reporte data-profile y procedencia local_unverified frente a fuente oficial.
+- **Verificado o inspeccionado:** Perfil completo por bloques de 10000: 2964624 filas, 19 columnas, códigos/rangos/nulos, 297 bloques y hash sin cambios; procedencia local_unverified explícita.
+- **Falta:** Ninguno para T-007. Comparación con descarga oficial, etiquetas históricas y benchmark completo corresponden a tareas posteriores.
 - **Criterio de salida contractual:** Reporte reproducible con SHA-256 y esquema real; procedencia local no verificada explícita; sin cargar el archivo completo en memoria.
 - **Dependencias:** T-003, T-004. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `src/ingestion/profile.py`, `docs/data-profile.md`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia disponible:** [ENV](environment/python-validation.json) — histórica local; [B](evidence/bronze/validation.json) — histórica SQL real; [S](evidence/silver/validation.json) — histórica SQL real. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
+- **Evidencia disponible:** [C7](evidence/T-007/validation.json) — perfil real local y unitarias sintéticas. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-008 — en_curso
+## T-008 — terminada
 
 - **Objetivos / requisitos:** OB-001, OB-002; DAT-001 a DAT-002, DAT-008 a DAT-010, API-002.
-- **Verificado o inspeccionado:** El CLI comprueba las 19 columnas del paquete y sus metadatos antes de cargar.
-- **Falta:** Materializar contratos JSON versionados de manifiesto, fuente y esquema; pruebas de columnas obligatorias/opcionales/extras y resolución SDD de diferencias.
+- **Verificado o inspeccionado:** Contratos JSON Schema Draft 2020-12, manifiesto y fuentes versionados; esquema real compatible y pruebas de obligatorias/opcionales/extras, tipos y manifiestos aprobadas.
+- **Falta:** Ninguno para T-008. Validación CSV completa T-009, registro UUID/manifiesto real T-032, carga modular T-033 y API HTTP permanecen pendientes.
 - **Criterio de salida contractual:** PR-001 pasa para columnas obligatorias/opcionales y extras; fuentes y versión de esquema explícitas.
-- **Dependencias:** T-007. **Sin cierre:** T-007.
+- **Dependencias:** T-007. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `docs/data_dictionary/contracts/source-manifest.schema.json`, `docs/data_dictionary/contracts/yellow-2024.schema.json`, `infra/docker/config/sources.json`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia disponible:** [B](evidence/bronze/validation.json) — histórica SQL real. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
+- **Evidencia disponible:** [C8](evidence/T-008/validation.json) — contratos reales y unitarias sintéticas. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
 ## T-009 — en_curso
 
@@ -92,7 +92,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Verificado o inspeccionado:** CSV local conservado: 265 IDs, hash registrado, carga append-only y contenido Bronze/Gold contrastado con el CSV.
 - **Falta:** Contrato CSV versionado, rechazo probado de IDs duplicados/esquema inválido y adquisición/procedencia oficial permitida documentada; coincidencia con adjunto no prueba descarga oficial.
 - **Criterio de salida contractual:** CSV válido aceptado; LocationID duplicado o esquema inválido impiden uso/publicación; URL permitida registrada.
-- **Dependencias:** T-008. **Sin cierre:** T-008.
+- **Dependencias:** T-008. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `src/ingestion/zones.py`, `docs/data_dictionary/contracts/zones.schema.json`, manifiesto del catálogo. Su existencia aislada no prueba funcionamiento.
 - **Evidencia disponible:** [Z](evidence/gold/bootstrap.json) — histórica SQL real; [G](evidence/gold/validation.json) — histórica SQL real. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
@@ -102,7 +102,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Verificado o inspeccionado:** Catálogos iniciales del paquete y conservación de códigos nuevos con etiqueta genérica verificados.
 - **Falta:** Contrastar significados históricos de 2024, fuentes y códigos observados; congelar catálogos y justificar etiquetas. DEC-005 continúa abierta.
 - **Criterio de salida contractual:** Los códigos tienen significado validado o estado desconocido; no se importan interpretaciones posteriores sin justificación.
-- **Dependencias:** T-007, T-008. **Sin cierre:** T-007;T-008.
+- **Dependencias:** T-007, T-008. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `infra/docker/config/catalogs/`, `docs/catalog-decisions.md`. Su existencia aislada no prueba funcionamiento.
 - **Evidencia disponible:** [G](evidence/gold/validation.json) — histórica SQL real; [GT](evidence/gold/rule-tests.json) — histórica SQL sintética. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
@@ -152,7 +152,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
 - **Falta:** Crear tablas operativas, restricciones de archivo/hash, idempotencia, ejecución, lease y publicación activa única.
 - **Criterio de salida contractual:** SQL rechaza hash duplicado, clave incompatible y dos publicaciones activas para igual servicio/período.
-- **Dependencias:** T-011, T-008. **Sin cierre:** T-008;T-011.
+- **Dependencias:** T-011, T-008. **Sin cierre:** T-011.
 - **Artefactos previstos:** `sql/migrations/003_ops.sql`. Su existencia aislada no prueba funcionamiento.
 - **Evidencia funcional:** no disponible para acreditar la tarea.
 
@@ -162,7 +162,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Verificado o inspeccionado:** Bronze viajes cargado con PK archivo/fila y FK confiable; catálogo local de 265 zonas cargado después y conservado.
 - **Falta:** record_hash, loaded_at, UUID/manifiesto completo y catálogo por versión; migración formal y controles de integridad ampliados del contrato.
 - **Criterio de salida contractual:** Viajes y catálogo se insertan con trazabilidad; insertar la misma clave falla sin duplicar filas.
-- **Dependencias:** T-015, T-008, T-009. **Sin cierre:** T-008;T-009;T-015.
+- **Dependencias:** T-015, T-008, T-009. **Sin cierre:** T-009;T-015.
 - **Artefactos previstos:** `sql/migrations/004_bronze.sql`. Su existencia aislada no prueba funcionamiento.
 - **Evidencia disponible:** [B](evidence/bronze/validation.json) — histórica SQL real; [Z](evidence/gold/bootstrap.json) — histórica SQL real; [G](evidence/gold/validation.json) — histórica SQL real. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
@@ -232,7 +232,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
 - **Falta:** Implementar settings tipados, secretos por entorno, límites de red/tamaño y plantilla de configuración.
 - **Criterio de salida contractual:** Configuración inválida falla explícitamente; plantilla sin secretos; límites de 1 GiB y 64 KiB configurables.
-- **Dependencias:** T-008, T-013. **Sin cierre:** T-008;T-013.
+- **Dependencias:** T-008, T-013. **Sin cierre:** T-013.
 - **Artefactos previstos:** `src/api/settings.py`, `.env.example`. Su existencia aislada no prueba funcionamiento.
 - **Evidencia funcional:** no disponible para acreditar la tarea.
 
@@ -272,7 +272,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
 - **Falta:** Definir esquemas estrictos, errores uniformes, paginación estable y tratamiento de Idempotency-Key y límites HTTP.
 - **Criterio de salida contractual:** UUID/enums/campos extra inválidos producen 422 uniforme; límites/cursor validados; errores no exponen trazas.
-- **Dependencias:** T-008, T-025, T-026. **Sin cierre:** T-008;T-025;T-026.
+- **Dependencias:** T-008, T-025, T-026. **Sin cierre:** T-025;T-026.
 - **Artefactos previstos:** `src/api/schemas.py`, `api/errors.py`, `api/pagination.py`. Su existencia aislada no prueba funcionamiento.
 - **Evidencia funcional:** no disponible para acreditar la tarea.
 
@@ -302,7 +302,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Verificado o inspeccionado:** CLI cargó el archivo local sin exigir red; el original y SHA-256 se conservaron.
 - **Falta:** Resolver solo basename permitido, procedencia local_unverified y pruebas traversal/rutas absolutas/enlaces fuera de entrada; el CLI actual no acredita esa interfaz segura.
 - **Criterio de salida contractual:** Importación local funciona sin red; rutas absolutas, traversal y enlaces fuera de la carpeta resuelta se rechazan.
-- **Dependencias:** T-008, T-023. **Sin cierre:** T-008;T-023.
+- **Dependencias:** T-008, T-023. **Sin cierre:** T-023.
 - **Artefactos previstos:** `src/ingestion/local_source.py`. Su existencia aislada no prueba funcionamiento.
 - **Evidencia disponible:** [B](evidence/bronze/validation.json) — histórica SQL real. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
@@ -312,7 +312,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
 - **Falta:** Implementar descarga oficial de Parquet por streaming, temporales, redirects permitidos, timeouts y reintentos.
 - **Criterio de salida contractual:** Pruebas de red simulada pasan; adquisición oficial controlada registra procedencia; un fallo no deja archivo final truncado.
-- **Dependencias:** T-008, T-023. **Sin cierre:** T-008;T-023.
+- **Dependencias:** T-008, T-023. **Sin cierre:** T-023.
 - **Artefactos previstos:** `src/ingestion/downloader.py`. Su existencia aislada no prueba funcionamiento.
 - **Evidencia funcional:** no disponible para acreditar la tarea.
 
@@ -352,7 +352,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Verificado o inspeccionado:** Conversión SQL a DECIMAL(19,4), duración en segundos, NULL, signo, overflow y límites cubiertos por pruebas locales.
 - **Falta:** Módulo canónico y contrato completo para NaN/infinitos/fracciones de códigos y redondeo de todos los campos; la ruta Parquet/ODBC completa no queda cubierta por todos los casos SQL.
 - **Criterio de salida contractual:** Casos nulos, NaN, infinitos, fracciones y overflow verificados; mitad decimal y precisión cumplen el contrato.
-- **Dependencias:** T-008, T-017, T-033. **Sin cierre:** T-008;T-017;T-033.
+- **Dependencias:** T-008, T-017, T-033. **Sin cierre:** T-017;T-033.
 - **Artefactos previstos:** `src/transformation/canonical.py`. Su existencia aislada no prueba funcionamiento.
 - **Evidencia disponible:** [S](evidence/silver/validation.json) — histórica SQL real; [ST](evidence/silver/rule-tests.json) — histórica SQL sintética. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
@@ -532,7 +532,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
 - **Falta:** Fijar configuración `anomaly-v1`, esquema de parámetros y hash canónico de reglas.
 - **Criterio de salida contractual:** Umbrales y mínimos coinciden con spec; cambiar un parámetro modifica el hash; modo retrospectivo explícito.
-- **Dependencias:** T-008, T-005. **Sin cierre:** T-008.
+- **Dependencias:** T-008, T-005. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `infra/docker/config/anomaly-v1.json`, `docs/data_dictionary/contracts/anomaly-config.schema.json`. Su existencia aislada no prueba funcionamiento.
 - **Evidencia funcional:** no disponible para acreditar la tarea.
 
@@ -622,7 +622,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
 - **Falta:** Construir paquete mínimo de evidencia y modelo estricto de salida, con lista de referencias permitidas.
 - **Criterio de salida contractual:** Paquete sin filas completas/secretos; límites de textos y claves extra comprobados; referencia inventada rechazada.
-- **Dependencias:** T-059, T-008. **Sin cierre:** T-008;T-059.
+- **Dependencias:** T-059, T-008. **Sin cierre:** T-059.
 - **Artefactos previstos:** `src/ai_agent/evidence.py`, `ai_agent/schemas.py`. Su existencia aislada no prueba funcionamiento.
 - **Evidencia funcional:** no disponible para acreditar la tarea.
 
@@ -802,7 +802,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
 - **Falta:** Completar GitHub Actions con lint, contratos, unitarias, integración SQL, migraciones, build y secretos; publicar artefactos sanitizados.
 - **Criterio de salida contractual:** Pipeline completo verde en GitHub con proveedor simulado y datos sintéticos; IA real y Power BI manual no se declaran cubiertos por CI.
-- **Dependencias:** T-006, T-077, T-078, T-079. **Sin cierre:** T-006;T-077;T-078;T-079.
+- **Dependencias:** T-006, T-077, T-078, T-079. **Sin cierre:** T-077;T-078;T-079.
 - **Artefactos previstos:** `.github/workflows/ci.yml`, scripts de CI. Su existencia aislada no prueba funcionamiento.
 - **Evidencia funcional:** no disponible para acreditar la tarea.
 

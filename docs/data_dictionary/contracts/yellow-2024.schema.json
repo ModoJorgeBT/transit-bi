@@ -1,0 +1,1004 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:transit-bi:yellow-2024:v1",
+  "title": "Descriptor físico Arrow de Yellow Taxi 2024-01",
+  "description": "Esquema del archivo, no elegibilidad de filas. Extras se reportan y conservan en el original; FLOAT integral/no integral se inspecciona por fila antes de tipificar.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "service",
+    "period",
+    "columns"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "yellow-2024-v1"
+    },
+    "service": {
+      "const": "yellow"
+    },
+    "period": {
+      "const": "2024-01"
+    },
+    "columns": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/column"
+      },
+      "allOf": [
+        {
+          "contains": {
+            "properties": {
+              "name": {
+                "const": "VendorID"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "items": {
+            "if": {
+              "properties": {
+                "name": {
+                  "const": "VendorID"
+                }
+              },
+              "required": [
+                "name"
+              ]
+            },
+            "then": {
+              "properties": {
+                "arrow_type": {
+                  "enum": [
+                    "int8",
+                    "int16",
+                    "int32",
+                    "int64",
+                    "uint8",
+                    "uint16",
+                    "uint32",
+                    "uint64",
+                    "float",
+                    "double"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "name": {
+                "const": "passenger_count"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "items": {
+            "if": {
+              "properties": {
+                "name": {
+                  "const": "passenger_count"
+                }
+              },
+              "required": [
+                "name"
+              ]
+            },
+            "then": {
+              "properties": {
+                "arrow_type": {
+                  "enum": [
+                    "int8",
+                    "int16",
+                    "int32",
+                    "int64",
+                    "uint8",
+                    "uint16",
+                    "uint32",
+                    "uint64",
+                    "float",
+                    "double"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "name": {
+                "const": "RatecodeID"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "items": {
+            "if": {
+              "properties": {
+                "name": {
+                  "const": "RatecodeID"
+                }
+              },
+              "required": [
+                "name"
+              ]
+            },
+            "then": {
+              "properties": {
+                "arrow_type": {
+                  "enum": [
+                    "int8",
+                    "int16",
+                    "int32",
+                    "int64",
+                    "uint8",
+                    "uint16",
+                    "uint32",
+                    "uint64",
+                    "float",
+                    "double"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "name": {
+                "const": "PULocationID"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "items": {
+            "if": {
+              "properties": {
+                "name": {
+                  "const": "PULocationID"
+                }
+              },
+              "required": [
+                "name"
+              ]
+            },
+            "then": {
+              "properties": {
+                "arrow_type": {
+                  "enum": [
+                    "int8",
+                    "int16",
+                    "int32",
+                    "int64",
+                    "uint8",
+                    "uint16",
+                    "uint32",
+                    "uint64",
+                    "float",
+                    "double"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "name": {
+                "const": "DOLocationID"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "items": {
+            "if": {
+              "properties": {
+                "name": {
+                  "const": "DOLocationID"
+                }
+              },
+              "required": [
+                "name"
+              ]
+            },
+            "then": {
+              "properties": {
+                "arrow_type": {
+                  "enum": [
+                    "int8",
+                    "int16",
+                    "int32",
+                    "int64",
+                    "uint8",
+                    "uint16",
+                    "uint32",
+                    "uint64",
+                    "float",
+                    "double"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "name": {
+                "const": "payment_type"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "items": {
+            "if": {
+              "properties": {
+                "name": {
+                  "const": "payment_type"
+                }
+              },
+              "required": [
+                "name"
+              ]
+            },
+            "then": {
+              "properties": {
+                "arrow_type": {
+                  "enum": [
+                    "int8",
+                    "int16",
+                    "int32",
+                    "int64",
+                    "uint8",
+                    "uint16",
+                    "uint32",
+                    "uint64",
+                    "float",
+                    "double"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "name": {
+                "const": "tpep_pickup_datetime"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "items": {
+            "if": {
+              "properties": {
+                "name": {
+                  "const": "tpep_pickup_datetime"
+                }
+              },
+              "required": [
+                "name"
+              ]
+            },
+            "then": {
+              "properties": {
+                "arrow_type": {
+                  "enum": [
+                    "timestamp[s]",
+                    "timestamp[ms]",
+                    "timestamp[us]",
+                    "timestamp[ns]"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "name": {
+                "const": "tpep_dropoff_datetime"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "items": {
+            "if": {
+              "properties": {
+                "name": {
+                  "const": "tpep_dropoff_datetime"
+                }
+              },
+              "required": [
+                "name"
+              ]
+            },
+            "then": {
+              "properties": {
+                "arrow_type": {
+                  "enum": [
+                    "timestamp[s]",
+                    "timestamp[ms]",
+                    "timestamp[us]",
+                    "timestamp[ns]"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "name": {
+                "const": "store_and_fwd_flag"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "items": {
+            "if": {
+              "properties": {
+                "name": {
+                  "const": "store_and_fwd_flag"
+                }
+              },
+              "required": [
+                "name"
+              ]
+            },
+            "then": {
+              "properties": {
+                "arrow_type": {
+                  "enum": [
+                    "string",
+                    "large_string"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "name": {
+                "const": "trip_distance"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "items": {
+            "if": {
+              "properties": {
+                "name": {
+                  "const": "trip_distance"
+                }
+              },
+              "required": [
+                "name"
+              ]
+            },
+            "then": {
+              "properties": {
+                "arrow_type": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "int8",
+                        "int16",
+                        "int32",
+                        "int64",
+                        "uint8",
+                        "uint16",
+                        "uint32",
+                        "uint64",
+                        "float",
+                        "double"
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^decimal(128|256)\\([0-9]+,\\s*-?[0-9]+\\)$"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "name": {
+                "const": "fare_amount"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "items": {
+            "if": {
+              "properties": {
+                "name": {
+                  "const": "fare_amount"
+                }
+              },
+              "required": [
+                "name"
+              ]
+            },
+            "then": {
+              "properties": {
+                "arrow_type": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "int8",
+                        "int16",
+                        "int32",
+                        "int64",
+                        "uint8",
+                        "uint16",
+                        "uint32",
+                        "uint64",
+                        "float",
+                        "double"
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^decimal(128|256)\\([0-9]+,\\s*-?[0-9]+\\)$"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "name": {
+                "const": "extra"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "items": {
+            "if": {
+              "properties": {
+                "name": {
+                  "const": "extra"
+                }
+              },
+              "required": [
+                "name"
+              ]
+            },
+            "then": {
+              "properties": {
+                "arrow_type": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "int8",
+                        "int16",
+                        "int32",
+                        "int64",
+                        "uint8",
+                        "uint16",
+                        "uint32",
+                        "uint64",
+                        "float",
+                        "double"
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^decimal(128|256)\\([0-9]+,\\s*-?[0-9]+\\)$"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "name": {
+                "const": "mta_tax"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "items": {
+            "if": {
+              "properties": {
+                "name": {
+                  "const": "mta_tax"
+                }
+              },
+              "required": [
+                "name"
+              ]
+            },
+            "then": {
+              "properties": {
+                "arrow_type": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "int8",
+                        "int16",
+                        "int32",
+                        "int64",
+                        "uint8",
+                        "uint16",
+                        "uint32",
+                        "uint64",
+                        "float",
+                        "double"
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^decimal(128|256)\\([0-9]+,\\s*-?[0-9]+\\)$"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "name": {
+                "const": "tip_amount"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "items": {
+            "if": {
+              "properties": {
+                "name": {
+                  "const": "tip_amount"
+                }
+              },
+              "required": [
+                "name"
+              ]
+            },
+            "then": {
+              "properties": {
+                "arrow_type": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "int8",
+                        "int16",
+                        "int32",
+                        "int64",
+                        "uint8",
+                        "uint16",
+                        "uint32",
+                        "uint64",
+                        "float",
+                        "double"
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^decimal(128|256)\\([0-9]+,\\s*-?[0-9]+\\)$"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "name": {
+                "const": "tolls_amount"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "items": {
+            "if": {
+              "properties": {
+                "name": {
+                  "const": "tolls_amount"
+                }
+              },
+              "required": [
+                "name"
+              ]
+            },
+            "then": {
+              "properties": {
+                "arrow_type": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "int8",
+                        "int16",
+                        "int32",
+                        "int64",
+                        "uint8",
+                        "uint16",
+                        "uint32",
+                        "uint64",
+                        "float",
+                        "double"
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^decimal(128|256)\\([0-9]+,\\s*-?[0-9]+\\)$"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "name": {
+                "const": "improvement_surcharge"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "items": {
+            "if": {
+              "properties": {
+                "name": {
+                  "const": "improvement_surcharge"
+                }
+              },
+              "required": [
+                "name"
+              ]
+            },
+            "then": {
+              "properties": {
+                "arrow_type": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "int8",
+                        "int16",
+                        "int32",
+                        "int64",
+                        "uint8",
+                        "uint16",
+                        "uint32",
+                        "uint64",
+                        "float",
+                        "double"
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^decimal(128|256)\\([0-9]+,\\s*-?[0-9]+\\)$"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "name": {
+                "const": "total_amount"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "items": {
+            "if": {
+              "properties": {
+                "name": {
+                  "const": "total_amount"
+                }
+              },
+              "required": [
+                "name"
+              ]
+            },
+            "then": {
+              "properties": {
+                "arrow_type": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "int8",
+                        "int16",
+                        "int32",
+                        "int64",
+                        "uint8",
+                        "uint16",
+                        "uint32",
+                        "uint64",
+                        "float",
+                        "double"
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^decimal(128|256)\\([0-9]+,\\s*-?[0-9]+\\)$"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "name": {
+                "const": "congestion_surcharge"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "items": {
+            "if": {
+              "properties": {
+                "name": {
+                  "const": "congestion_surcharge"
+                }
+              },
+              "required": [
+                "name"
+              ]
+            },
+            "then": {
+              "properties": {
+                "arrow_type": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "int8",
+                        "int16",
+                        "int32",
+                        "int64",
+                        "uint8",
+                        "uint16",
+                        "uint32",
+                        "uint64",
+                        "float",
+                        "double"
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^decimal(128|256)\\([0-9]+,\\s*-?[0-9]+\\)$"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "name": {
+                "const": "Airport_fee"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "items": {
+            "if": {
+              "properties": {
+                "name": {
+                  "const": "Airport_fee"
+                }
+              },
+              "required": [
+                "name"
+              ]
+            },
+            "then": {
+              "properties": {
+                "arrow_type": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "int8",
+                        "int16",
+                        "int32",
+                        "int64",
+                        "uint8",
+                        "uint16",
+                        "uint32",
+                        "uint64",
+                        "float",
+                        "double"
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^decimal(128|256)\\([0-9]+,\\s*-?[0-9]+\\)$"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "column": {
+      "type": "object",
+      "required": [
+        "name",
+        "arrow_type",
+        "nullable"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "arrow_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nullable": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "x-optional-columns": [
+    "congestion_surcharge",
+    "Airport_fee"
+  ],
+  "x-extra-columns": "preserve_original_and_report; do not add to metrics",
+  "x-code-sql-bits": {
+    "VendorID": 32,
+    "passenger_count": 64,
+    "RatecodeID": 64,
+    "PULocationID": 32,
+    "DOLocationID": 32,
+    "payment_type": 64
+  }
+}

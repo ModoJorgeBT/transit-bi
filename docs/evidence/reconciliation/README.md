@@ -1,6 +1,6 @@
 # Conciliación de plan, matriz y evidencias
 
-Fecha local: 2026-12-01. OB-008; SDD-001 a SDD-005, ARQ-009. La conciliación inicial 4.1.1 se conserva en [validation-4.1.1.json](validation-4.1.1.json), y el estado previo a autorizar la instalación en [validation-before-t003-completion.json](validation-before-t003-completion.json). Estado actual: spec 5.0.0, plan documental 5.0.1 y T-001 a T-005 terminadas con evidencia. El usuario autorizó la descarga antes rechazada; no hay bloqueo de instalación. Ningún CA aceptado ni T-085 cerrada.
+Fecha local: 2026-12-01. OB-008; SDD-001 a SDD-005, ARQ-009. La conciliación inicial 4.1.1 se conserva en [validation-4.1.1.json](validation-4.1.1.json), y el estado previo a autorizar la instalación en [validation-before-t003-completion.json](validation-before-t003-completion.json). Estado actual: spec 5.0.0, plan documental 5.0.3 y T-001 a T-008 terminadas con evidencia por alcance. CI inicial real en GitHub, perfil local completo y contratos versionados; no se afirma que el origen local coincida con bytes oficiales. Ningún CA aceptado ni T-085 cerrada.
 
 ## Resultado y reproducción
 
@@ -28,4 +28,4 @@ Esperado y comprobado en [validation.json](validation.json): inventario de 194 I
 
 Las discrepancias iniciales se resolvieron por aprobación expresa del usuario: ADR-0008 usa -1 técnico también en detector/API y define PR-015 como fixture semántico aislado, sin cambiar el rechazo de distancia NULL en Silver. ADR-0009 selecciona Flyway para migrate. T-043 conserva fecha/hora inválida ausente y zonas sin correspondencia -1, sin crear fecha/hora ficticias. Los reportes históricos permanecen intactos.
 
-No se reejecutaron ETL, pruebas SQL, Power BI Desktop, Copilot, API, worker, IA, CI ni benchmark. T-003/T-004/T-005 tienen evidencia propia de instalación limpia Windows, wheel/imports aislados, inventario y 70 unitarias de fixtures/empaquetado. Ruff del código nuevo aprueba; se registran 36 incidencias legacy para T-006, sin declarar lint global ni CI verde. El generador se actualiza con estas valoraciones y evidencias; no cierra tareas por existencia de archivos ni declara suites PR aprobadas por preparar sus entradas.
+La preparación inicial no reejecutaba CI; posteriormente el run real de T-006 terminó verde. La suite local de T-007/T-008 suma 141 pruebas. No se reejecutaron ETL, pruebas SQL, Power BI Desktop, Copilot, API, worker, IA ni benchmark. Los reportes anteriores mantienen sus números/versiones históricas; las nuevas pruebas enlazan su evidencia propia. El generador no cierra tareas por existencia de archivos ni declara suites PR completas por preparar entradas o probar contratos de una parte del sistema.

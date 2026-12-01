@@ -1,0 +1,14 @@
+{
+  "checked_at_utc": "2026-12-01T21:44:24.083595+00:00",
+  "official_reference": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+  "portal_read_via_web_tool": true,
+  "portal_sections": "2024 January Yellow Taxi Trip Records; Taxi Zone Lookup Table",
+  "configured_urls_from_spec": [
+    "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
+    "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv"
+  ],
+  "direct_html_link_extraction": "not verified; PowerShell extraction incomplete and urllib received HTTP 403",
+  "data_files_downloaded": false,
+  "local_bytes_compared_to_official": false,
+  "provenance": "local_unverified"
+}

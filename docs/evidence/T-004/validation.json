@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-12-01T21:12:46.266704+00:00",
+  "verified_at_utc": "2026-12-01T21:49:51.956879+00:00",
   "task": "T-004",
   "objective": "OB-008",
   "result": "passed",
@@ -11,7 +11,7 @@
   "new_migration_execution": false,
   "artifact_sha256": {
     "docs/environment.md": "4bb9322eb0a4beba319e2fe584c13006e833e0d98b59d75aaba77565f32da1f1",
-    "infra/docker/config/runtime-versions.json": "995649120c643116f76284db5dd73fd0db0fa5a149609cd4d4932cdea2fdb669",
+    "infra/docker/config/runtime-versions.json": "4ac4e48ee06edecd54f8f411e710c4ca84bcc3e38482e2fdbe23b134d0a54c0b",
     "docs/adr/0009-flyway-migrations.md": "1db16a85f47c6da548eb2a6d017f11d6b292885504e2eece1e601b6364835fd2"
   },
   "limits": "Cierra inventario/selección; migrador Linux y benchmark permanecen en sus tareas futuras"

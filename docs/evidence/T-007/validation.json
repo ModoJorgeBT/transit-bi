@@ -1,0 +1,98 @@
+{
+  "verified_at_utc": "2026-12-01T21:50:05.238087+00:00",
+  "result": "passed",
+  "command": ".venv/Scripts/python.exe docs/evidence/T-008/verify_sources.py",
+  "commands": [
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "src/ingestion/profile.py",
+        "data/raw/yellow_tripdata_2024-01.parquet",
+        "--batch-size",
+        "10000"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "src",
+        "tests",
+        "infra"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pytest",
+        "tests/unit",
+        "-q",
+        "--basetemp=C:\\Users\\User\\Documents\\Maestría AD\\Cuatrimestre 4\\Tecnicas Av. de Vis. de Datos\\Proyecto Final\\Transit BI\\.cache\\pytest-sources-hsujjkep",
+        "--junitxml=C:\\Users\\User\\Documents\\Maestría AD\\Cuatrimestre 4\\Tecnicas Av. de Vis. de Datos\\Proyecto Final\\Transit BI\\.cache\\sources-unit-tests.xml"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "versions": {
+    "pyarrow": "23.0.1",
+    "pyodbc": "5.5.0",
+    "python-dotenv": "1.2.4",
+    "jsonschema": "4.26.0",
+    "pytest": "9.2.0",
+    "ruff": "0.17.6"
+  },
+  "unit_tests_passed": 141,
+  "source_sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+  "original_unchanged": true,
+  "source_provenance": "local_unverified",
+  "sql_or_data_ingestion_executed": false,
+  "official_data_downloaded": false,
+  "task": "T-007",
+  "objectives": [
+    "OB-001",
+    "OB-002"
+  ],
+  "requirements": [
+    "DAT-003",
+    "DAT-008",
+    "DAT-010",
+    "DEC-001"
+  ],
+  "profiled_rows": 2964624,
+  "columns": 19,
+  "all_category_counts_complete": true,
+  "maximum_batch_rows_observed": 10000,
+  "artifact_sha256": [
+    {
+      "path": "src/ingestion/profile.py",
+      "sha256": "3438ef2b1e8c5875d3b38573b9ffd3148033d76486b30a1dbb9206ed2f75b98d"
+    },
+    {
+      "path": "tests/unit/test_data_profile.py",
+      "sha256": "56a42a5b3221a3e10f74727d292c5d704475862c525888cfb6017e17c9194395"
+    },
+    {
+      "path": "docs/data-profile.md",
+      "sha256": "976ca9d162b30ca704276457a454b3fe3d370cc7db3bae43e91ee307cb796460"
+    },
+    {
+      "path": "docs/evidence/T-007/profile.json",
+      "sha256": "caf95e573140a04157072e5da019563bd7db15c0c2381b4e9541a2a0a36dc082"
+    }
+  ]
+}

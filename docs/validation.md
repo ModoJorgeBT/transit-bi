@@ -1,8 +1,8 @@
 # Matriz conciliada de trazabilidad — TRANSIT BI
 
-Corte documental: 2026-12-01. Contrato **spec.md 5.0.0**; plan **5.0.2**. Inventario: **188 requisitos/criterios/pruebas + 6 decisiones = 194 IDs**, enlazados a **85 tareas**. La cobertura de relaciones es documental; no significa que los requisitos estén implementados o aceptados.
+Corte documental: 2026-12-01. Contrato **spec.md 5.0.0**; plan **5.0.3**. Inventario: **188 requisitos/criterios/pruebas + 6 decisiones = 194 IDs**, enlazados a **85 tareas**. La cobertura de relaciones es documental; no significa que los requisitos estén implementados o aceptados.
 
-Estado de tareas: **35 en curso, 45 pendientes, 0 bloqueada, 5 terminadas**. Ningún CA se declara aceptado. Se preservan IDs, dependencias y evidencias históricas; las decisiones contractuales aprobadas constan en ADR.
+Estado de tareas: **32 en curso, 45 pendientes, 0 bloqueada, 8 terminadas**. Ningún CA se declara aceptado. Se preservan IDs, dependencias y evidencias históricas; las decisiones contractuales aprobadas constan en ADR.
 
 - [Desglose por las 85 tareas](task-reconciliation.md): verificado, faltante, dependencias y criterio de salida.
 - [Registro estructurado](task-status.csv): una fila por tarea, con alcances y tipo de evidencia.
@@ -66,7 +66,9 @@ Comandos históricos y entradas constan en los informes enlazados; no fueron eje
 | C3 | actual Windows/entorno limpio | Lock con hashes, instalación offline, wheel e imports aislados; lint nuevo y 70 unitarias aprobadas; deuda legacy separada | [Resultado](evidence/T-003/validation.json); [pasos/contexto](evidence/T-003/evidence.md) |
 | C4 | hardware/Docker y selección documentada | Inventario y Flyway 13.13.0 registrados; dependencia T-003 verificada y versiones ampliadas fijadas | [Resultado](evidence/T-004/validation.json); [pasos/contexto](evidence/T-004/evidence.md) |
 | C5 | actual sintética unitaria | Fixtures de esquema/calidad/oráculo/anomalías/IA verificados; no ejecuta SQL ni detector/DAX/IA reales | [Resultado](evidence/T-005/validation.json); [pasos/contexto](evidence/T-005/evidence.md) |
-| C6 | actual local; GitHub pendiente | 36 incidencias resueltas, 95 unitarias, actionlint y Gitleaks/control positivo aprobados; sin run remoto | [Resultado](evidence/T-006/validation.json); [pasos/contexto](evidence/T-006/evidence.md) |
+| C6 | GitHub real y local | CI inicial verde en GitHub (run 46750060317, commit 701aeb5); lint/fixtures/build/secretos reales y verificación local posterior | [Resultado](evidence/T-006/validation.json); [pasos/contexto](evidence/T-006/evidence.md) |
+| C7 | perfil real local y unitarias sintéticas | 2964624 filas/19 columnas en 297 bloques; tipos, nulos, rangos y códigos completos, hash conservado; procedencia local_unverified | [Resultado](evidence/T-007/validation.json); [pasos/contexto](evidence/T-007/evidence.md) |
+| C8 | contratos reales y unitarias sintéticas | JSON Schema/versiones/URLs materializados; esquema real compatible y casos adversos aprobados; no CSV/API/registro SQL completos | [Resultado](evidence/T-008/validation.json); [pasos/contexto](evidence/T-008/evidence.md) |
 
 ## Cobertura del inventario
 

@@ -10,7 +10,7 @@ El proyecto mantiene Python 3.14.7. Las tres dependencias CLI de `requirements-w
 - Lock generado con hashes SHA-256, descarga de wheels verificada e instalación offline con `--require-hashes` en ambos entornos. Versiones exactas y resultado de pip check en EV-T-003.
 - Wheel construido sin aislamiento ni red e instalado en ambos entornos. Imports con `python -I` comprueban que se resuelve desde el entorno limpio y no desde el código fuente.
 - Ruff aprobado en `src/transit_bi`, `src/ingestion`, `tests/unit` y `tests/fixtures`; 70 pruebas unitarias aprobadas también en el entorno limpio.
-- La revisión más amplia de `src tests infra` detecta 36 incidencias legacy (E701/E702/E402 y un F401). Están inventariadas, sin ocultarlas con exclusiones ni alterar scripts de evidencia histórica. Es el estado histórico de T-003. Posteriormente T-006 corrigió esas 36 incidencias con equivalencia AST y aprobó Ruff src/tests/infra y 95 unitarias; GitHub Actions aún requiere su primera ejecución.
+- La revisión más amplia de `src tests infra` detecta 36 incidencias legacy (E701/E702/E402 y un F401). Están inventariadas, sin ocultarlas con exclusiones ni alterar scripts de evidencia histórica. Es el estado histórico de T-003. Posteriormente T-006 corrigió esas 36 incidencias con equivalencia AST y aprobó Ruff src/tests/infra y 95 unitarias; CI inicial terminó después en verde (EV-T-006); T-007/T-008 amplían a 141 unitarias y agregan jsonschema al lock con las tres versiones CLI conservadas.
 
 ## Reproducción desde la raíz
 
@@ -32,3 +32,5 @@ El proyecto mantiene Python 3.14.7. Las tres dependencias CLI de `requirements-w
 Los wheels, venv, cachés, binarios y resultados temporales permanecen excluidos de Git. El script final verifica sin red los entornos ya instalados y genera evidencia T-003/T-004/T-005. No se instala nada como efecto de un import. Linux/Docker de API/worker se validará en T-013; este lock solo acredita Windows x64/Python 3.14, y no se presupone universal.
 
 Referencias: [pip-tools](https://pip-tools.pypa.io/en/latest/), [Ruff](https://docs.astral.sh/ruff/installation/), [pytest](https://docs.pytest.org/en/stable/getting-started.html).
+
+Actualización T-008: el extra data incorpora jsonschema fijado con hashes; los contratos se validan sin recuperar esquemas remotos. El perfil y los contratos se empaquetan como ingestion.profile/contracts, sin ejecutar red, SQL ni instalaciones al importar.

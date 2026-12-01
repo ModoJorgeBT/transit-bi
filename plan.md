@@ -1,12 +1,12 @@
 # Plan — Transit BI
 
-**Versión:** 5.0.2 (CI inicial T-006).
+**Versión:** 5.0.3 (CI publicado, perfil y contratos T-007/T-008).
 **Fecha:** 2026-12-01.  
 **Contrato base:** [spec.md](spec.md), versión 5.0.0.
 **Intención de negocio:** [intent.md](intent.md).  
 **Estado:** núcleo local Bronze/Silver/Gold y cuatro vistas iniciales construidos y verificados. La auditoría 05 completa y controles adicionales reportan OK, con 25 comprobaciones reales y 21 sintéticas aprobadas. Las capacidades adicionales de plataforma siguen pendientes. Avances en `docs/task-status.csv`; ninguna tarea se declara terminada sin todo su alcance contractual. Evidencias en `docs/environment/` y `docs/evidence/{bronze,silver,gold,views}/`; entregables no verificados siguen previstos.
 
-**Seguimiento 2026-12-01:** T-001 a T-005 están terminadas para sus criterios de salida: base SDD/repositorio, empaquetado y herramientas Windows verificados en entorno limpio, inventario/Flyway seleccionados y fixtures sintéticos con 70 unitarias aprobadas. El usuario autorizó la descarga antes rechazada; no hay bloqueo de instalación. T-006 resolvió las 36 incidencias legacy y prepara CI con 95 unitarias, Ruff src/tests/infra, actionlint y Gitleaks aprobados localmente; falta run verde en GitHub para cerrarla. Migraciones, Linux/API/worker, detector, IA, DAX y aceptación integral siguen pendientes. Estado y alcances en el [desglose](docs/task-reconciliation.md) y la [matriz](docs/validation.md). El contrato permanece en spec.md 5.0.0.
+**Seguimiento 2026-12-01:** T-001 a T-008 terminadas para sus criterios: CI inicial real verde en [GitHub](https://github.com/ModoJorgeBT/transit-bi/actions/runs/46750060317), perfil local completo de 2 964 624 filas/19 columnas sin cambio de hash y contratos versionados de esquema/manifiesto/fuentes probados. La validación local ampliada tiene 141 unitarias aprobadas. La procedencia del archivo sigue local_unverified; no se compararon bytes oficiales. CSV/etiquetas históricas, migraciones, servicios, detector, IA, DAX y aceptación integral siguen pendientes. Contrato de negocio: spec.md 5.0.0.
 
 ## 1. Propósito y reglas de ejecución
 
@@ -39,6 +39,8 @@ La revisión 5.0.0 aplica ADR-0008/0009 aprobados por el usuario: unifica zona d
 La revisión documental 5.0.1 registra la autorización posterior de instalación, los locks con hashes y el wheel probado en un entorno limpio anidado en .venv; T-003/T-004/T-005 se verifican mediante EV-T-003/004/005. La aprobación de fixtures valida los generadores, no las suites PR completas ni los componentes futuros. El lint global anterior tiene deuda inventariada para T-006; no se ocultan incidencias ni se modifican los artefactos históricos para aparentar CI verde.
 
 La revisión documental 5.0.2 registra T-006 en curso: workflow y escáner configurados, lint legacy corregido con prueba de equivalencia AST y 95 unitarias locales aprobadas. Se mantienen evidencias históricas y se vinculan hashes anteriores/nuevos; no se reejecutaron SQL ni cargas. El cierre requiere ejecución verde real en GitHub tras publicar una rama autorizada con los cambios y sus dependencias aún no confirmadas.
+
+La revisión documental 5.0.3 registra la publicación autorizada de ci/t006-20261201, el run verde real (701aeb5) tras corregir la creación de temporales en checkout limpio, y los entregables T-007/T-008. El perfil no cambia el origen ni verifica procedencia oficial; los nuevos contratos no se conectan silenciosamente al CLI legado. Los IDs, dependencias y reglas de spec.md 5.0.0 se conservan.
 
 ## 2. Identificadores de los objetivos de negocio
 

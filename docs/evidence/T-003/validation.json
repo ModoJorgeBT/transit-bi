@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-12-01T21:12:46.266704+00:00",
+  "verified_at_utc": "2026-12-01T21:49:51.956879+00:00",
   "task": "T-003",
   "objective": "OB-008",
   "requirements": [
@@ -13,8 +13,8 @@
   "installation_scope": "Exclusivamente .venv y .venv/verification-t003; wheels/cache de descarga en .cache, sin instalación global",
   "clean_environment_created_for_task": true,
   "clean_environment_system_packages": false,
-  "lock_sha256": "ce6f00ca003210fc71de4d8f6861a6c52ff1cc19df131a00e13630f7f8bb98ca",
-  "pinned_distribution_count": 30,
+  "lock_sha256": "6f79a5a00c77aef41f1a9a31a4cb3844ff8f5b90e99a0c7ce03260ad1778ccc1",
+  "pinned_distribution_count": 35,
   "environment_results": [
     {
       "python": ".venv/Scripts/python.exe",
@@ -22,6 +22,7 @@
         "annotated-doc": "0.0.7",
         "annotated-types": "0.8.0",
         "anyio": "4.16.0",
+        "attrs": "26.1.0",
         "build": "1.6.1",
         "click": "8.5.1",
         "colorama": "0.4.6",
@@ -29,6 +30,8 @@
         "h11": "0.16.0",
         "idna": "3.20",
         "iniconfig": "2.3.1",
+        "jsonschema": "4.26.0",
+        "jsonschema-specifications": "2025.9.1",
         "opentelemetry-api": "1.45.3",
         "packaging": "26.4",
         "pip": "26.3",
@@ -42,6 +45,8 @@
         "pyproject-hooks": "1.3.3",
         "pytest": "9.2.0",
         "python-dotenv": "1.2.4",
+        "referencing": "0.37.0",
+        "rpds-py": "2026.9.1",
         "ruff": "0.17.6",
         "setuptools": "82.0.1",
         "starlette": "1.10.0",
@@ -60,6 +65,7 @@
         "annotated-doc": "0.0.7",
         "annotated-types": "0.8.0",
         "anyio": "4.16.0",
+        "attrs": "26.1.0",
         "build": "1.6.1",
         "click": "8.5.1",
         "colorama": "0.4.6",
@@ -67,6 +73,8 @@
         "h11": "0.16.0",
         "idna": "3.20",
         "iniconfig": "2.3.1",
+        "jsonschema": "4.26.0",
+        "jsonschema-specifications": "2025.9.1",
         "opentelemetry-api": "1.45.3",
         "packaging": "26.4",
         "pip": "26.3",
@@ -80,6 +88,8 @@
         "pyproject-hooks": "1.3.3",
         "pytest": "9.2.0",
         "python-dotenv": "1.2.4",
+        "referencing": "0.37.0",
+        "rpds-py": "2026.9.1",
         "ruff": "0.17.6",
         "setuptools": "82.0.1",
         "starlette": "1.10.0",
@@ -95,9 +105,11 @@
   ],
   "wheel": {
     "path": ".cache/package-dist/transit_bi-0.1.0-py3-none-any.whl",
-    "sha256": "461fe388cbe9b60038e097f13afdb90a752c62af86b794244ff65b6300011938",
+    "sha256": "66843f587cb634518952379e7d6b46eabe80f42c051b002793820095c8ee2b7e",
     "members": [
       "ingestion/__init__.py",
+      "ingestion/contracts.py",
+      "ingestion/profile.py",
       "transit_bi/__init__.py",
       "transit_bi-0.1.0.dist-info/METADATA",
       "transit_bi-0.1.0.dist-info/WHEEL",
@@ -130,194 +142,13 @@
     "tests/fixtures"
   ],
   "lint_result": "All checks passed!",
-  "legacy_lint_debt": [
-    {
-      "path": "src/data_quality/pipeline_audit.py",
-      "code": "E701",
-      "line": 32
-    },
-    {
-      "path": "src/data_quality/pipeline_audit.py",
-      "code": "E701",
-      "line": 38
-    },
-    {
-      "path": "src/data_quality/view_checks.py",
-      "code": "E701",
-      "line": 62
-    },
-    {
-      "path": "tests/data_quality/validate_gold_rules.py",
-      "code": "E402",
-      "line": 16
-    },
-    {
-      "path": "tests/data_quality/validate_gold_rules.py",
-      "code": "E402",
-      "line": 17
-    },
-    {
-      "path": "tests/data_quality/validate_gold_rules.py",
-      "code": "E702",
-      "line": 60
-    },
-    {
-      "path": "tests/data_quality/validate_gold_rules.py",
-      "code": "E701",
-      "line": 125
-    },
-    {
-      "path": "tests/data_quality/validate_gold_rules.py",
-      "code": "E701",
-      "line": 126
-    },
-    {
-      "path": "tests/data_quality/validate_gold_rules.py",
-      "code": "E701",
-      "line": 132
-    },
-    {
-      "path": "tests/data_quality/validate_silver_rules.py",
-      "code": "E402",
-      "line": 19
-    },
-    {
-      "path": "tests/data_quality/validate_views_controls.py",
-      "code": "E402",
-      "line": 17
-    },
-    {
-      "path": "tests/data_quality/validate_views_controls.py",
-      "code": "E402",
-      "line": 18
-    },
-    {
-      "path": "tests/data_quality/validate_views_controls.py",
-      "code": "E402",
-      "line": 19
-    },
-    {
-      "path": "tests/data_quality/validate_views_controls.py",
-      "code": "E402",
-      "line": 20
-    },
-    {
-      "path": "tests/data_quality/validate_views_controls.py",
-      "code": "E402",
-      "line": 21
-    },
-    {
-      "path": "tests/data_quality/validate_views_controls.py",
-      "code": "E701",
-      "line": 41
-    },
-    {
-      "path": "tests/data_quality/validate_views_controls.py",
-      "code": "E702",
-      "line": 70
-    },
-    {
-      "path": "tests/data_quality/validate_views_controls.py",
-      "code": "E702",
-      "line": 74
-    },
-    {
-      "path": "tests/data_quality/validate_views_controls.py",
-      "code": "E702",
-      "line": 76
-    },
-    {
-      "path": "tests/data_quality/validate_views_controls.py",
-      "code": "E702",
-      "line": 125
-    },
-    {
-      "path": "tests/data_quality/validate_views_controls.py",
-      "code": "E701",
-      "line": 139
-    },
-    {
-      "path": "tests/data_quality/validate_views_controls.py",
-      "code": "E701",
-      "line": 140
-    },
-    {
-      "path": "tests/data_quality/validate_views_controls.py",
-      "code": "E701",
-      "line": 150
-    },
-    {
-      "path": "tests/data_quality/validate_views_controls.py",
-      "code": "E701",
-      "line": 151
-    },
-    {
-      "path": "tests/data_quality/validate_views_controls.py",
-      "code": "E701",
-      "line": 162
-    },
-    {
-      "path": "tests/data_quality/validate_views_controls.py",
-      "code": "E701",
-      "line": 163
-    },
-    {
-      "path": "tests/data_quality/validate_views_controls.py",
-      "code": "E701",
-      "line": 169
-    },
-    {
-      "path": "tests/integration/validate_analytics_views.py",
-      "code": "E402",
-      "line": 12
-    },
-    {
-      "path": "tests/integration/validate_analytics_views.py",
-      "code": "E402",
-      "line": 13
-    },
-    {
-      "path": "tests/integration/validate_analytics_views.py",
-      "code": "E402",
-      "line": 14
-    },
-    {
-      "path": "tests/integration/validate_analytics_views.py",
-      "code": "E701",
-      "line": 37
-    },
-    {
-      "path": "tests/integration/validate_bronze.py",
-      "code": "F401",
-      "line": 11
-    },
-    {
-      "path": "tests/integration/validate_gold.py",
-      "code": "E402",
-      "line": 14
-    },
-    {
-      "path": "tests/integration/validate_gold.py",
-      "code": "E402",
-      "line": 15
-    },
-    {
-      "path": "tests/integration/validate_gold.py",
-      "code": "E701",
-      "line": 50
-    },
-    {
-      "path": "tests/integration/validate_silver.py",
-      "code": "E402",
-      "line": 12
-    }
-  ],
-  "legacy_lint_debt_count": 36,
-  "pytest_result": "......................................................................   [100%]\n70 passed in 0.53s",
-  "unit_tests_passed": 70,
+  "legacy_lint_debt": [],
+  "legacy_lint_debt_count": 0,
+  "pytest_result": "........................................................................ [ 51%]\n.....................................................................    [100%]\n141 passed in 2.19s",
+  "unit_tests_passed": 141,
   "artifact_sha256": {
-    "pyproject.toml": "51f59c4743c9d36ca1dfc26fe3923be484e85d0c647b2508f2eb693eb9fcae4e",
-    "requirements-dev.lock": "ce6f00ca003210fc71de4d8f6861a6c52ff1cc19df131a00e13630f7f8bb98ca",
+    "pyproject.toml": "978abe456ebb29217af9dbe43482c957259c5d5b36c1c6bcf35e3b7624d9b987",
+    "requirements-dev.lock": "6f79a5a00c77aef41f1a9a31a4cb3844ff8f5b90e99a0c7ce03260ad1778ccc1",
     "requirements-windows-py314.lock": "3026f3b7fad387e7f90a3c3b0a320468a0f7da1d33ea58fa185c00006d7525df",
     "src/transit_bi/__init__.py": "c87f2e93ba1e1cdb01043df80734f79676c0d2fa0ae030363f3a2ab84d510fa7",
     "src/ingestion/__init__.py": "4978de8d0fecc30fd45832c5f9a516c880a08b67061ceffc1b07edf694311608",
@@ -325,7 +156,7 @@
     "tests/unit/test_fixture_builders.py": "1b97a8cd1ca6fde995182aa6970f7c2a5bc68b1ba3de5dcd92e75992e076dd1a",
     "tests/fixtures/builders.py": "33c73f245eb94f016599a28ffdf4e0aebe55db375e6f068dd5cd57dd0319f6ac",
     "docs/evidence/T-003/verify_environment.py": "3e8c27513773892d6b4f979abbdb371e01704ab4f3262a1c43ca764205061a86",
-    "docs/development.md": "3754a31b073ebe705a6ba10bd9cc1a5ede2b758ba0368f1c365570bf50cb18c5"
+    "docs/development.md": "e95be4e53750d131f19f98d9e055ae53b3136335b6ed436baa9a971b517d0207"
   },
   "limits": [
     "Windows x64/Python 3.14; imagen Linux se valida en T-013",

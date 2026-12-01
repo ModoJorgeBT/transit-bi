@@ -1,0 +1,223 @@
+{
+  "verified_at_utc": "2026-12-01T21:50:05.238087+00:00",
+  "result": "passed",
+  "command": ".venv/Scripts/python.exe docs/evidence/T-008/verify_sources.py",
+  "commands": [
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "src/ingestion/profile.py",
+        "data/raw/yellow_tripdata_2024-01.parquet",
+        "--batch-size",
+        "10000"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "src",
+        "tests",
+        "infra"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pytest",
+        "tests/unit",
+        "-q",
+        "--basetemp=C:\\Users\\User\\Documents\\Maestría AD\\Cuatrimestre 4\\Tecnicas Av. de Vis. de Datos\\Proyecto Final\\Transit BI\\.cache\\pytest-sources-hsujjkep",
+        "--junitxml=C:\\Users\\User\\Documents\\Maestría AD\\Cuatrimestre 4\\Tecnicas Av. de Vis. de Datos\\Proyecto Final\\Transit BI\\.cache\\sources-unit-tests.xml"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "versions": {
+    "pyarrow": "23.0.1",
+    "pyodbc": "5.5.0",
+    "python-dotenv": "1.2.4",
+    "jsonschema": "4.26.0",
+    "pytest": "9.2.0",
+    "ruff": "0.17.6"
+  },
+  "unit_tests_passed": 141,
+  "source_sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+  "original_unchanged": true,
+  "source_provenance": "local_unverified",
+  "sql_or_data_ingestion_executed": false,
+  "official_data_downloaded": false,
+  "task": "T-008",
+  "objectives": [
+    "OB-001",
+    "OB-002"
+  ],
+  "requirements": [
+    "DAT-001",
+    "DAT-002",
+    "DAT-008",
+    "DAT-009",
+    "DAT-010",
+    "API-002"
+  ],
+  "schema_version": "yellow-2024-v1",
+  "manifest_version": "source-manifest-v1",
+  "actual_schema": {
+    "schema_version": "yellow-2024-v1",
+    "extra_columns": [],
+    "missing_optional_columns": [],
+    "physical_schema": [
+      {
+        "name": "VendorID",
+        "arrow_type": "int32",
+        "nullable": true
+      },
+      {
+        "name": "tpep_pickup_datetime",
+        "arrow_type": "timestamp[us]",
+        "nullable": true
+      },
+      {
+        "name": "tpep_dropoff_datetime",
+        "arrow_type": "timestamp[us]",
+        "nullable": true
+      },
+      {
+        "name": "passenger_count",
+        "arrow_type": "int64",
+        "nullable": true
+      },
+      {
+        "name": "trip_distance",
+        "arrow_type": "double",
+        "nullable": true
+      },
+      {
+        "name": "RatecodeID",
+        "arrow_type": "int64",
+        "nullable": true
+      },
+      {
+        "name": "store_and_fwd_flag",
+        "arrow_type": "large_string",
+        "nullable": true
+      },
+      {
+        "name": "PULocationID",
+        "arrow_type": "int32",
+        "nullable": true
+      },
+      {
+        "name": "DOLocationID",
+        "arrow_type": "int32",
+        "nullable": true
+      },
+      {
+        "name": "payment_type",
+        "arrow_type": "int64",
+        "nullable": true
+      },
+      {
+        "name": "fare_amount",
+        "arrow_type": "double",
+        "nullable": true
+      },
+      {
+        "name": "extra",
+        "arrow_type": "double",
+        "nullable": true
+      },
+      {
+        "name": "mta_tax",
+        "arrow_type": "double",
+        "nullable": true
+      },
+      {
+        "name": "tip_amount",
+        "arrow_type": "double",
+        "nullable": true
+      },
+      {
+        "name": "tolls_amount",
+        "arrow_type": "double",
+        "nullable": true
+      },
+      {
+        "name": "improvement_surcharge",
+        "arrow_type": "double",
+        "nullable": true
+      },
+      {
+        "name": "total_amount",
+        "arrow_type": "double",
+        "nullable": true
+      },
+      {
+        "name": "congestion_surcharge",
+        "arrow_type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Airport_fee",
+        "arrow_type": "double",
+        "nullable": true
+      }
+    ],
+    "rows": 2964624
+  },
+  "artifact_sha256": [
+    {
+      "path": "src/ingestion/contracts.py",
+      "sha256": "9fec20bd9e1b2470046f33ae4f41c14acd48049f3830c3fb1027b4b4de080277"
+    },
+    {
+      "path": "tests/unit/test_data_contracts.py",
+      "sha256": "f9ca66ae55b1b21831c9f66a99a7858c00c46e4300d308d2fd47716b48f9e8d3"
+    },
+    {
+      "path": "docs/data_dictionary/contracts/source-manifest.schema.json",
+      "sha256": "95d8274092e66e2482c20dd037014d0e610dcb74fc9112ee6b7cf3bea6148231"
+    },
+    {
+      "path": "docs/data_dictionary/contracts/yellow-2024.schema.json",
+      "sha256": "731e5eda169124d9dae3e37d9c172a2ff529611d7f6209b8faf7f38f66aa9f01"
+    },
+    {
+      "path": "infra/docker/config/sources.json",
+      "sha256": "90f95b0cfad39fd96338375fc408cc124465af9e0d54496a241461542ca14582"
+    },
+    {
+      "path": "requirements-dev.lock",
+      "sha256": "6f79a5a00c77aef41f1a9a31a4cb3844ff8f5b90e99a0c7ce03260ad1778ccc1"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "978abe456ebb29217af9dbe43482c957259c5d5b36c1c6bcf35e3b7624d9b987"
+    },
+    {
+      "path": "docs/evidence/T-008/verify_sources.py",
+      "sha256": "915a1719e7a24aca14b0211efc24633aacfc58c1552f84ceb732a4b514e3b00a"
+    }
+  ],
+  "limits": [
+    "CSV/unicidad completa corresponde a T-009",
+    "Manifiesto materializado como contrato, no registro SQL de adquisición de T-032",
+    "API y carga modular pendientes; CLI legado conserva restricciones anteriores",
+    "URLs explícitas de spec y referencia TLC; bytes locales no contrastados con descarga oficial"
+  ]
+}

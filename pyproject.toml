@@ -16,7 +16,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-data = ["pyarrow>=15,<24", "pyodbc>=5,<6"]
+data = ["pyarrow>=15,<24", "pyodbc>=5,<6", "jsonschema>=4.23,<5"]
 dev = [
     "pytest>=8,<10",
     "ruff>=0.8,<1",
@@ -33,6 +33,7 @@ namespaces = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests/unit"]
+pythonpath = ["src"]
 addopts = "-ra --strict-markers"
 markers = ["integration: requiere SQL Server real y autorización del entorno de prueba"]
 

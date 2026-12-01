@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-12-01T21:26:09.899799+00:00",
+  "verified_at_utc": "2026-12-01T21:50:15.441592+00:00",
   "task": "T-006",
   "objective": "OB-008",
   "requirements": [
@@ -8,8 +8,8 @@
     "SEG-001"
   ],
   "result": "passed",
-  "result_scope": "local_only",
-  "task_status": "en_curso",
+  "result_scope": "local_current_and_initial_github",
+  "task_status": "terminada",
   "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
   "commands": [
     {
@@ -54,7 +54,7 @@
         "pytest",
         "tests/unit",
         "-q",
-        "--basetemp=C:\\Users\\User\\Documents\\Maestría AD\\Cuatrimestre 4\\Tecnicas Av. de Vis. de Datos\\Proyecto Final\\Transit BI\\.cache\\pytest-t006-3wvpdeow",
+        "--basetemp=C:\\Users\\User\\Documents\\Maestría AD\\Cuatrimestre 4\\Tecnicas Av. de Vis. de Datos\\Proyecto Final\\Transit BI\\.cache\\pytest-t006-djqycm_l",
         "--junitxml=C:\\Users\\User\\Documents\\Maestría AD\\Cuatrimestre 4\\Tecnicas Av. de Vis. de Datos\\Proyecto Final\\Transit BI\\.cache\\ci-results\\unit-tests.xml"
       ],
       "exit_code": 0
@@ -88,7 +88,7 @@
       "exit_code": 0
     }
   ],
-  "unit_tests_passed": 95,
+  "unit_tests_passed": 141,
   "legacy_findings_resolved": 36,
   "legacy_files_equivalent": 9,
   "lint": "src/tests/infra passed without ignores",
@@ -99,13 +99,13 @@
     "version": "v1.7.12"
   },
   "secrets_scan": {
-    "verified_at_utc": "2026-12-01T21:26:09.888471+00:00",
+    "verified_at_utc": "2026-12-01T21:50:15.370643+00:00",
     "scanner": "Gitleaks 8.30.1",
     "result": "passed",
     "history_findings": 0,
     "candidate_findings": 0,
     "positive_control_detected": true,
-    "candidate_files": 211,
+    "candidate_files": 233,
     "redaction": "100%",
     "secret_values_logged": false
   },
@@ -136,7 +136,7 @@
   "artifact_sha256": [
     {
       "path": ".github/workflows/ci.yml",
-      "sha256": "ff68d82fe37c2e8fc5dcdd1c2f05a6c5f1e0d03f7944358b8afe0dcdf11fac25"
+      "sha256": "bd4e5a516690410800462ede6ddda4f74252ba4e763542ec805681484c8d29e1"
     },
     {
       "path": ".gitleaks.toml",
@@ -164,7 +164,7 @@
     },
     {
       "path": "docs/evidence/T-006/verify_ci_local.py",
-      "sha256": "44a0f35e049f02da0d836be586b6c66bbe492a6646cfc235b9bd8275aa6354a0"
+      "sha256": "2441403ca6815c4982358736267d8d094cdb4496a435f73ebc4a872a4c97c2a9"
     },
     {
       "path": "docs/evidence/T-006/verify_legacy_equivalence.py",
@@ -172,16 +172,16 @@
     },
     {
       "path": "requirements-dev.lock",
-      "sha256": "ce6f00ca003210fc71de4d8f6861a6c52ff1cc19df131a00e13630f7f8bb98ca"
+      "sha256": "6f79a5a00c77aef41f1a9a31a4cb3844ff8f5b90e99a0c7ce03260ad1778ccc1"
     },
     {
       "path": "pyproject.toml",
-      "sha256": "51f59c4743c9d36ca1dfc26fe3923be484e85d0c647b2508f2eb693eb9fcae4e"
+      "sha256": "978abe456ebb29217af9dbe43482c957259c5d5b36c1c6bcf35e3b7624d9b987"
     }
   ],
-  "github_run_url": null,
-  "github_commit": null,
-  "remote_published": false,
+  "github_run_url": "https://github.com/ModoJorgeBT/transit-bi/actions/runs/46750060317",
+  "github_commit": "701aeb5295ee393179ee8b1bd0bee8ef78dfcd60",
+  "remote_published": true,
   "sql_or_data_pipeline_executed": false,
-  "remaining": "Publicar rama autorizada con dependencias locales pendientes de commit y registrar un run verde real de GitHub Actions"
+  "remaining": "Ninguno para CI inicial T-006; T-080 pendiente"
 }
