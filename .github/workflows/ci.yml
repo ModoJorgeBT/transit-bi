@@ -42,6 +42,8 @@ jobs:
         run: python -m pip check
       - name: Lint completo del código
         run: python -m ruff check src tests infra
+      - name: Preparar directorios de prueba en checkout limpio
+        run: python -c "from pathlib import Path; Path('.cache/ci-results').mkdir(parents=True, exist_ok=True)"
       - name: Pruebas unitarias con fixtures sintéticos
         run: python -m pytest tests/unit -q --basetemp=.cache/pytest-ci --junitxml=.cache/ci-results/unit-tests.xml
       - name: Construir paquete sin red
