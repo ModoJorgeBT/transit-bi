@@ -48,8 +48,9 @@ def evaluate(source, zones, catalogs, *, duplicate=False):
     if duplicate:
         issue("DQ-012", "record_hash", "WARN", "DUPLICATE_CONTENT")
     amount = check_amount(row)
-    if not amount["available"] or amount["warning"]:
-        issue("DQ-013", "total_amount", "WARN", "AMOUNT_CHECK_UNAVAILABLE" if not amount["available"] else "AMOUNT_COMPONENT_MISMATCH")
+    row['amount_check_available']=amount['available']
+    if amount["warning"]:
+        issue("DQ-013", "total_amount", "WARN", "AMOUNT_COMPONENT_MISMATCH")
     row["is_eligible"] = not any(v["severity"] == "REJECT" for v in causes.values())
     row["dq_reason"] = "".join(v["reason"]+";" for v in causes.values() if v["severity"] == "REJECT")
     row["has_quality_issue"] = bool(causes)

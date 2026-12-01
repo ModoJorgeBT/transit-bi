@@ -75,7 +75,8 @@ def test_missing_optional_not_imputed():
     del source['Airport_fee']
     row,issues = evaluate(source,ZONES,CATALOGS)
     assert row['airport_fee'] is None
-    assert any(x['rule_id']=='DQ-013' and 'UNAVAILABLE' in x['reason'] for x in issues)
+    assert not row['amount_check_available']
+    assert not any(x['rule_id']=='DQ-013' for x in issues)
 
 
 @pytest.mark.parametrize("arguments", [{'password':''},{'password':'synthetic','server':'evil.example,1433'},{'password':'synthetic','user':'sa'},{'password':'synthetic','batch_rows':50001},{'password':'synthetic','download_max_bytes':0}])

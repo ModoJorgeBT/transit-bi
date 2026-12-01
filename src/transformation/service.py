@@ -31,7 +31,7 @@ def transform(connection, path, source_id, file_id, zones, catalogs, *, catalog_
     cursor.execute("UPDATE ops.IngestionRun SET state='failed',finished_at_utc=SYSUTCDATETIME() WHERE source_file_id=? AND transformation_version=? AND quality_version=? AND state='running'",source_id,transformation_version,quality_version)
     cursor.execute("INSERT ops.IngestionRun(run_id,source_file_id,transformation_version,quality_version,code_commit,state,job_id) VALUES(?,?,?,?,?,'running',?)",run_id,source_id,transformation_version,quality_version,commit,job_context[0] if job_context else None)
     connection.commit()
-    count, accepted, observed, maximum = 0,0,0,0
+    count, accepted, observed, maximum, unavailable = 0,0,0,0,0
     names = ",".join("["+x+"]" for x in SILVER_COLUMNS)
     assignments = ",".join(f"t.[{x}]=s.[{x}]" for x in SILVER_COLUMNS if x not in {"file_id","source_row"})
     try:
@@ -56,6 +56,7 @@ def transform(connection, path, source_id, file_id, zones, catalogs, *, catalog_
                     stage.append(tuple(row.get(c) for c in SILVER_COLUMNS)+(run_id,))
                     accepted += int(row["is_eligible"])
                     observed += int(row["has_quality_issue"])
+                    unavailable += int(not row['amount_check_available'])
                     issues += [(run_id,number,c["rule_id"],quality_version,c["field_name"],c["severity"],c["reason"],c["action"]) for c in causes]
                 populate(connection,rows,{},catalogs)
                 writer = connection.cursor()
@@ -71,7 +72,7 @@ def transform(connection, path, source_id, file_id, zones, catalogs, *, catalog_
         silver = cursor.execute("SELECT COUNT_BIG(*) FROM silver.yellow_trip WHERE file_id=?",file_id).fetchone()[0]
         expected = cursor.execute("SELECT expected_rows FROM ops.SourceFile WHERE source_file_id=?",source_id).fetchone()[0]
         gate = reconcile(expected,accepted,count-accepted,silver,accepted)
-        diagnostic = {"received":count,"accepted":accepted,"rejected":count-accepted,"observed":observed,"maximum_batch_rows":maximum,**gate}
+        diagnostic = {"received":count,"accepted":accepted,"rejected":count-accepted,"observed":observed,"maximum_batch_rows":maximum,'amount_checks_unavailable':unavailable,**gate}
         cursor.execute("INSERT ops.QualityDiagnostic(run_id,error_code,diagnostic_json) VALUES(?,?,?)",run_id,gate["error_code"],json.dumps(diagnostic))
         cursor.execute("UPDATE ops.IngestionRun SET received_rows=?,silver_rows=?,accepted_rows=?,rejected_rows=?,observed_rows=? WHERE run_id=?",count,silver,accepted,count-accepted,observed,run_id)
         cursor.execute("INSERT audit.etl_run(file_id,layer,processed_rows,eligible_rows) VALUES(?,'SILVER',?,?)",file_id,count,accepted)
