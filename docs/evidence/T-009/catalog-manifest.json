@@ -1,0 +1,42 @@
+{
+  "catalog_version": "zones-sha256-1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed",
+  "manifest": {
+    "manifest_version": "source-manifest-v1",
+    "data_contract_version": "yellow-2024-v1",
+    "spec_version": "5.0.0",
+    "source_file_id": "0cab2ba8-c4f2-4a74-89ba-d25372409e9c",
+    "source_type": "taxi_zones",
+    "service": "yellow",
+    "period": "2024-01",
+    "file_name": "taxi_zone_lookup.1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed.csv",
+    "source_mode": "official",
+    "provenance": "official_download",
+    "source_url": "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv",
+    "bytes": 12331,
+    "sha256": "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed",
+    "acquired_at_utc": "2026-12-01T22:01:44.383073Z",
+    "expected_rows": 265,
+    "physical_schema": [
+      {
+        "name": "LocationID",
+        "arrow_type": "int32",
+        "nullable": false
+      },
+      {
+        "name": "Borough",
+        "arrow_type": "string",
+        "nullable": false
+      },
+      {
+        "name": "Zone",
+        "arrow_type": "string",
+        "nullable": false
+      },
+      {
+        "name": "service_zone",
+        "arrow_type": "string",
+        "nullable": false
+      }
+    ]
+  }
+}

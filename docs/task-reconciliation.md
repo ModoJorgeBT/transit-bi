@@ -1,6 +1,6 @@
 # Desglose conciliado por tarea
 
-Corte documental: 2026-12-01. Plan 5.0.3; contrato spec.md 5.0.0. 85 tareas: 32 en curso, 45 pendientes, 0 bloqueada y 8 terminadas. No es un porcentaje de avance del MVP.
+Corte documental: 2026-12-01. Plan 5.0.4; contrato spec.md 5.0.0. 85 tareas: 30 en curso, 45 pendientes, 0 bloqueada y 10 terminadas. No es un porcentaje de avance del MVP.
 
 Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas por requisito/tarea/prueba prevista en [traceability.csv](traceability.csv). Evidencias históricas inspeccionadas; las suites SQL/Power BI/IA no se reejecutaron en esta conciliación.
 
@@ -30,7 +30,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 
 - **Objetivos / requisitos:** OB-008; ARQ-002, SDD-005, DEC-002.
 - **Verificado o inspeccionado:** Lock completo con hashes e instalación offline en .venv y entorno limpio anidado; wheel instalado/importado aisladamente, pip check, lint de código nuevo y 70 unitarias aprobados.
-- **Falta:** Ninguno para herramientas/empaquetado T-003 Windows. Imagen Linux se valida en T-013; T-006 resolvió después las 36 incidencias legacy y verificó Ruff global src/tests/infra; su ejecución GitHub sigue pendiente.
+- **Falta:** Ninguno para herramientas/empaquetado T-003 Windows. Imagen Linux se valida en T-013; T-006 resolvió después las 36 incidencias legacy y verificó Ruff global src/tests/infra; su ejecución inicial GitHub ya fue verificada en T-006.
 - **Criterio de salida contractual:** Entorno limpio instala desde lockfile y ejecuta importación, lint y una prueba mínima.
 - **Dependencias:** T-002. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `pyproject.toml`, archivo lock, `src/ingestion/__init__.py`. Su existencia aislada no prueba funcionamiento.
@@ -80,31 +80,31 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 
 - **Objetivos / requisitos:** OB-001, OB-002; DAT-001 a DAT-002, DAT-008 a DAT-010, API-002.
 - **Verificado o inspeccionado:** Contratos JSON Schema Draft 2020-12, manifiesto y fuentes versionados; esquema real compatible y pruebas de obligatorias/opcionales/extras, tipos y manifiestos aprobadas.
-- **Falta:** Ninguno para T-008. Validación CSV completa T-009, registro UUID/manifiesto real T-032, carga modular T-033 y API HTTP permanecen pendientes.
+- **Falta:** Ninguno para T-008. T-009 completó la validación CSV. Registro UUID/manifiesto SQL real T-032, carga modular T-033 y API HTTP permanecen pendientes.
 - **Criterio de salida contractual:** PR-001 pasa para columnas obligatorias/opcionales y extras; fuentes y versión de esquema explícitas.
 - **Dependencias:** T-007. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `docs/data_dictionary/contracts/source-manifest.schema.json`, `docs/data_dictionary/contracts/yellow-2024.schema.json`, `infra/docker/config/sources.json`. Su existencia aislada no prueba funcionamiento.
 - **Evidencia disponible:** [C8](evidence/T-008/validation.json) — contratos reales y unitarias sintéticas. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-009 — en_curso
+## T-009 — terminada
 
 - **Objetivos / requisitos:** OB-002, OB-003; DAT-001, DAT-007, DAT-009, DW-003, SEG-005.
-- **Verificado o inspeccionado:** CSV local conservado: 265 IDs, hash registrado, carga append-only y contenido Bronze/Gold contrastado con el CSV.
-- **Falta:** Contrato CSV versionado, rechazo probado de IDs duplicados/esquema inválido y adquisición/procedencia oficial permitida documentada; coincidencia con adjunto no prueba descarga oficial.
+- **Verificado o inspeccionado:** CSV oficial adquirido: 265 zonas, 12331 bytes y hash idéntico al original; contrato versionado, esquema/IDs duplicados inválidos y publicación atómica sin sobrescritura probados.
+- **Falta:** Ninguno para T-009. Persistencia SQL del catálogo por versión, registro ops y adopción worker permanecen en T-016/T-032/T-033; el Parquet sigue local_unverified.
 - **Criterio de salida contractual:** CSV válido aceptado; LocationID duplicado o esquema inválido impiden uso/publicación; URL permitida registrada.
 - **Dependencias:** T-008. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `src/ingestion/zones.py`, `docs/data_dictionary/contracts/zones.schema.json`, manifiesto del catálogo. Su existencia aislada no prueba funcionamiento.
-- **Evidencia disponible:** [Z](evidence/gold/bootstrap.json) — histórica SQL real; [G](evidence/gold/validation.json) — histórica SQL real. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
+- **Evidencia disponible:** [C9](evidence/T-009/validation.json) — adquisición oficial real y unitarias sintéticas; [Z](evidence/gold/bootstrap.json) — histórica SQL real; [G](evidence/gold/validation.json) — histórica SQL real. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-010 — en_curso
+## T-010 — terminada
 
 - **Objetivos / requisitos:** OB-002, OB-003; DQ-010, DW-009, DW-015, DEC-005.
-- **Verificado o inspeccionado:** Catálogos iniciales del paquete y conservación de códigos nuevos con etiqueta genérica verificados.
-- **Falta:** Contrastar significados históricos de 2024, fuentes y códigos observados; congelar catálogos y justificar etiquetas. DEC-005 continúa abierta.
+- **Verificado o inspeccionado:** Cuatro catálogos codes-2024-v1 congelados, fuentes y conteos completos; diccionario oficial asociado a 2024 retrospectivo documentado; proveedor 6 desconocido explícito (260 viajes). DEC-005 resuelta para congelación.
+- **Falta:** Ninguno para T-010. Aplicación mediante migraciones a dimensiones e incidencias WARN/QualityIssue corresponde a T-019/T-038; no se modificó Gold.
 - **Criterio de salida contractual:** Los códigos tienen significado validado o estado desconocido; no se importan interpretaciones posteriores sin justificación.
 - **Dependencias:** T-007, T-008. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `infra/docker/config/catalogs/`, `docs/catalog-decisions.md`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia disponible:** [G](evidence/gold/validation.json) — histórica SQL real; [GT](evidence/gold/rule-tests.json) — histórica SQL sintética. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
+- **Evidencia disponible:** [C10](evidence/T-010/validation.json) — fuente oficial 2024 retrospectiva y unitarias sintéticas; [G](evidence/gold/validation.json) — histórica SQL real; [GT](evidence/gold/rule-tests.json) — histórica SQL sintética. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
 ## T-011 — en_curso
 
@@ -162,7 +162,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Verificado o inspeccionado:** Bronze viajes cargado con PK archivo/fila y FK confiable; catálogo local de 265 zonas cargado después y conservado.
 - **Falta:** record_hash, loaded_at, UUID/manifiesto completo y catálogo por versión; migración formal y controles de integridad ampliados del contrato.
 - **Criterio de salida contractual:** Viajes y catálogo se insertan con trazabilidad; insertar la misma clave falla sin duplicar filas.
-- **Dependencias:** T-015, T-008, T-009. **Sin cierre:** T-009;T-015.
+- **Dependencias:** T-015, T-008, T-009. **Sin cierre:** T-015.
 - **Artefactos previstos:** `sql/migrations/004_bronze.sql`. Su existencia aislada no prueba funcionamiento.
 - **Evidencia disponible:** [B](evidence/bronze/validation.json) — histórica SQL real; [Z](evidence/gold/bootstrap.json) — histórica SQL real; [G](evidence/gold/validation.json) — histórica SQL real. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
@@ -189,12 +189,12 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 ## T-019 — en_curso
 
 - **Objetivos / requisitos:** OB-003; DW-008 a DW-009, DW-014 a DW-015.
-- **Verificado o inspeccionado:** Cuatro dimensiones de códigos/zonas con claves naturales, miembro -1 y catálogos conservados; NULL/códigos nuevos probados.
-- **Falta:** Validación histórica DEC-005 de etiquetas, contratos de catálogos y migración formal; completar dependencias T-009/T-010/T-011.
+- **Verificado o inspeccionado:** Dimensiones básicas verificadas y referencias oficiales/versionadas T-009/T-010 disponibles; miembros y claves preservados.
+- **Falta:** Adoptar catálogos congelados en las dimensiones mediante migración formal y completar T-011; T-009/T-010 ya terminadas.
 - **Criterio de salida contractual:** Catálogo sin pérdidas, códigos nuevos conservados, NULL/zonas sin correspondencia resuelven a -1; procedencia de etiquetas documentada.
-- **Dependencias:** T-009, T-010, T-011. **Sin cierre:** T-009;T-010;T-011.
+- **Dependencias:** T-009, T-010, T-011. **Sin cierre:** T-011.
 - **Artefactos previstos:** `sql/03_gold.sql`, manifiesto del catálogo; formalización en migraciones pendiente. Su existencia aislada no prueba funcionamiento.
-- **Evidencia disponible:** [G](evidence/gold/validation.json) — histórica SQL real; [GT](evidence/gold/rule-tests.json) — histórica SQL sintética; [Z](evidence/gold/bootstrap.json) — histórica SQL real. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
+- **Evidencia disponible:** [G](evidence/gold/validation.json) — histórica SQL real; [GT](evidence/gold/rule-tests.json) — histórica SQL sintética; [Z](evidence/gold/bootstrap.json) — histórica SQL real; [C9](evidence/T-009/validation.json) — adquisición oficial real y unitarias sintéticas; [C10](evidence/T-010/validation.json) — fuente oficial 2024 retrospectiva y unitarias sintéticas. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
 ## T-020 — en_curso
 
@@ -332,7 +332,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Verificado o inspeccionado:** 2964624 viajes por bloques de 10000 y catálogo append-only; posiciones globales continuas, transacción y conteos verificados.
 - **Falta:** Loader modular, checkpoints y recuperación por worker; verificar reinicio de fase/concurrencia y manifiesto completo.
 - **Criterio de salida contractual:** Tamaño máximo de bloque verificado; original coincide con Bronze; reiniciar una fase no duplica archivo/fila.
-- **Dependencias:** T-016, T-029, T-032, T-009. **Sin cierre:** T-009;T-016;T-029;T-032.
+- **Dependencias:** T-016, T-029, T-032, T-009. **Sin cierre:** T-016;T-029;T-032.
 - **Artefactos previstos:** `src/ingestion/bronze_loader.py`. Su existencia aislada no prueba funcionamiento.
 - **Evidencia disponible:** [B](evidence/bronze/validation.json) — histórica SQL real; [Z](evidence/gold/bootstrap.json) — histórica SQL real. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
@@ -379,12 +379,12 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 ## T-038 — en_curso
 
 - **Objetivos / requisitos:** OB-002, OB-003; DQ-009 a DQ-010, DW-014.
-- **Verificado o inspeccionado:** Gold resuelve zonas NULL/no encontradas a -1 y conserva códigos no nulos nuevos; sintéticos verifican desconocidos.
-- **Falta:** Catálogos versionados con validez histórica y QualityIssue; aplicar la exclusión de -1 ya aprobada antes de implementar el detector.
+- **Verificado o inspeccionado:** Gold conserva desconocidos y códigos no nulos; dominios codes-2024-v1 congelados con proveedor 6 desconocido histórico.
+- **Falta:** Adoptar catálogos versionados en pipeline e implementar QualityIssue; exclusión de -1 aprobada aún debe aplicarse al detector.
 - **Criterio de salida contractual:** Zona inexistente no elimina viaje; código original preservado; no se confunde miembro técnico -1 con LocationID desconocidos que sí existen en el catálogo.
-- **Dependencias:** T-009, T-010, T-019, T-035. **Sin cierre:** T-009;T-010;T-019;T-035.
+- **Dependencias:** T-009, T-010, T-019, T-035. **Sin cierre:** T-019;T-035.
 - **Artefactos previstos:** `src/data_quality/references.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia disponible:** [G](evidence/gold/validation.json) — histórica SQL real; [GT](evidence/gold/rule-tests.json) — histórica SQL sintética. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
+- **Evidencia disponible:** [G](evidence/gold/validation.json) — histórica SQL real; [GT](evidence/gold/rule-tests.json) — histórica SQL sintética; [C10](evidence/T-010/validation.json) — fuente oficial 2024 retrospectiva y unitarias sintéticas. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
 ## T-039 — en_curso
 

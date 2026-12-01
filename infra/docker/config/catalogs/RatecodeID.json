@@ -1,0 +1,61 @@
+{
+  "catalog_version": "codes-2024-v1",
+  "field": "RatecodeID",
+  "period": "2024-01",
+  "source_sha256": "593c5acf1ef458464af61913d52b5fa467dc321252c2ba989e5e4bd41ef5c77b",
+  "profile_sha256": "caf95e573140a04157072e5da019563bd7db15c0c2381b4e9541a2a0a36dc082",
+  "entries": [
+    {
+      "code": "1",
+      "label": "Estandar",
+      "status": "verified_retrospective_2024_source",
+      "source": "official-2024-dictionary",
+      "observed_rows": 2663350
+    },
+    {
+      "code": "2",
+      "label": "JFK",
+      "status": "verified_retrospective_2024_source",
+      "source": "official-2024-dictionary",
+      "observed_rows": 98713
+    },
+    {
+      "code": "3",
+      "label": "Newark",
+      "status": "verified_retrospective_2024_source",
+      "source": "official-2024-dictionary",
+      "observed_rows": 7954
+    },
+    {
+      "code": "4",
+      "label": "Nassau o Westchester",
+      "status": "verified_retrospective_2024_source",
+      "source": "official-2024-dictionary",
+      "observed_rows": 6365
+    },
+    {
+      "code": "5",
+      "label": "Negociada",
+      "status": "verified_retrospective_2024_source",
+      "source": "official-2024-dictionary",
+      "observed_rows": 19410
+    },
+    {
+      "code": "6",
+      "label": "Viaje grupal",
+      "status": "verified_retrospective_2024_source",
+      "source": "official-2024-dictionary",
+      "observed_rows": 7
+    },
+    {
+      "code": "99",
+      "label": "Desconocido TLC",
+      "status": "verified_retrospective_2024_source",
+      "source": "official-2024-dictionary",
+      "observed_rows": 28663
+    }
+  ],
+  "null_rows": 140162,
+  "null_policy": "-1 in dimensional codes; NULL warning for store_and_fwd_flag",
+  "unrecognized_policy": "WARN; preserve nonnull code, generic label Codigo N; never substitute -1 for an unknown nonnull code"
+}

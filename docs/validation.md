@@ -1,8 +1,8 @@
 # Matriz conciliada de trazabilidad — TRANSIT BI
 
-Corte documental: 2026-12-01. Contrato **spec.md 5.0.0**; plan **5.0.3**. Inventario: **188 requisitos/criterios/pruebas + 6 decisiones = 194 IDs**, enlazados a **85 tareas**. La cobertura de relaciones es documental; no significa que los requisitos estén implementados o aceptados.
+Corte documental: 2026-12-01. Contrato **spec.md 5.0.0**; plan **5.0.4**. Inventario: **188 requisitos/criterios/pruebas + 6 decisiones = 194 IDs**, enlazados a **85 tareas**. La cobertura de relaciones es documental; no significa que los requisitos estén implementados o aceptados.
 
-Estado de tareas: **32 en curso, 45 pendientes, 0 bloqueada, 8 terminadas**. Ningún CA se declara aceptado. Se preservan IDs, dependencias y evidencias históricas; las decisiones contractuales aprobadas constan en ADR.
+Estado de tareas: **30 en curso, 45 pendientes, 0 bloqueada, 10 terminadas**. Ningún CA se declara aceptado. Se preservan IDs, dependencias y evidencias históricas; las decisiones contractuales aprobadas constan en ADR.
 
 - [Desglose por las 85 tareas](task-reconciliation.md): verificado, faltante, dependencias y criterio de salida.
 - [Registro estructurado](task-status.csv): una fila por tarea, con alcances y tipo de evidencia.
@@ -18,11 +18,11 @@ Las pruebas PR de la matriz son **previstas**; su asociación no acredita su eje
 | Python / SQL Docker | Entorno Windows, ODBC, SQL 2022 y tres dependencias CLI verificados | Windows: lock completo, wheel e imports comprobados; Linux, imagen Python y migraciones pendientes |
 | Bronze | 2964624 filas y reingesta secuencial sin duplicados; catálogo posterior de 265 zonas | Manifiesto UUID/versionado, record_hash, checkpoints/concurrencia y adquisición oficial |
 | Silver | 2964624 conservadas; 2963720 elegibles + 904 rechazadas; políticas implementadas probadas | QualityIssue, reglas adicionales, predicados KPI y compuerta 5 %/>5 % |
-| Gold | Seis dimensiones y 2963720 hechos; idempotencia local y rollback comprobados | Publicaciones históricas, FactQualityRow, migraciones y catálogos históricos validados |
+| Gold | Seis dimensiones y 2963720 hechos; idempotencia local y rollback comprobados | Publicaciones históricas, FactQualityRow, migraciones y adopción SQL de catálogos congelados |
 | Vistas / auditoría | 04 y 05 completos; 25 controles reales y 21 sintéticos; comparaciones por fila/grupo | Vistas enriquecidas, snapshots y consumidores completos |
 | Power BI | Cuenta SELECT y conexión nativa confirmadas por usuario | PBIP real, Import, relaciones, medidas contractuales y dos dashboards/refresh |
 | Agentes de desarrollo | Ocho perfiles comprobados estáticamente | Prueba de selección/comportamiento en Copilot; no son el agente analítico del producto |
-| API / worker / detector / IA / CI | Contratos y tareas definidos | Implementación y pruebas funcionales; proveedor real y aceptación integral |
+| API / worker / detector / IA / CI | CI inicial real verde; contratos y tareas de plataforma definidos | API/worker/detector/IA y sus pruebas funcionales; proveedor real y aceptación integral |
 
 ## Correcciones documentales y límites
 
@@ -69,6 +69,8 @@ Comandos históricos y entradas constan en los informes enlazados; no fueron eje
 | C6 | GitHub real y local | CI inicial verde en GitHub (run 46750060317, commit 701aeb5); lint/fixtures/build/secretos reales y verificación local posterior | [Resultado](evidence/T-006/validation.json); [pasos/contexto](evidence/T-006/evidence.md) |
 | C7 | perfil real local y unitarias sintéticas | 2964624 filas/19 columnas en 297 bloques; tipos, nulos, rangos y códigos completos, hash conservado; procedencia local_unverified | [Resultado](evidence/T-007/validation.json); [pasos/contexto](evidence/T-007/evidence.md) |
 | C8 | contratos reales y unitarias sintéticas | JSON Schema/versiones/URLs materializados; esquema real compatible y casos adversos aprobados; no CSV/API/registro SQL completos | [Resultado](evidence/T-008/validation.json); [pasos/contexto](evidence/T-008/evidence.md) |
+| C9 | adquisición oficial real y unitarias sintéticas | CSV oficial de 265 zonas coincide por SHA-256 con original; contrato/unicidad, negativos y publicación sin sobrescritura probados | [Resultado](evidence/T-009/validation.json); [pasos/contexto](evidence/T-009/evidence.md) |
+| C10 | fuente oficial 2024 retrospectiva y unitarias sintéticas | Cuatro catálogos congelados y todos los códigos contabilizados; proveedor 6 explícitamente desconocido; sin migración SQL | [Resultado](evidence/T-010/validation.json); [pasos/contexto](evidence/T-010/evidence.md) |
 
 ## Cobertura del inventario
 
@@ -85,7 +87,7 @@ Comandos históricos y entradas constan en los informes enlazados; no fueron eje
 | BI | 15 | 15 | 0 | 15 |
 | AN | 14 | 14 | 0 | 14 |
 | IA | 12 | 12 | 0 | 12 |
-| SEG | 10 | 10 | 5 | 5 |
+| SEG | 10 | 10 | 6 | 4 |
 | PR | 16 | 16 | 13 | 3 |
 | CA | 11 | 11 | 8 | 3 |
 | DEC | 6 | 6 | 5 | 1 |

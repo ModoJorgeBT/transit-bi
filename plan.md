@@ -1,12 +1,12 @@
 # Plan — Transit BI
 
-**Versión:** 5.0.3 (CI publicado, perfil y contratos T-007/T-008).
+**Versión:** 5.0.4 (catálogo oficial y referencias de códigos T-009/T-010).
 **Fecha:** 2026-12-01.  
 **Contrato base:** [spec.md](spec.md), versión 5.0.0.
 **Intención de negocio:** [intent.md](intent.md).  
 **Estado:** núcleo local Bronze/Silver/Gold y cuatro vistas iniciales construidos y verificados. La auditoría 05 completa y controles adicionales reportan OK, con 25 comprobaciones reales y 21 sintéticas aprobadas. Las capacidades adicionales de plataforma siguen pendientes. Avances en `docs/task-status.csv`; ninguna tarea se declara terminada sin todo su alcance contractual. Evidencias en `docs/environment/` y `docs/evidence/{bronze,silver,gold,views}/`; entregables no verificados siguen previstos.
 
-**Seguimiento 2026-12-01:** T-001 a T-008 terminadas para sus criterios: CI inicial real verde en [GitHub](https://github.com/ModoJorgeBT/transit-bi/actions/runs/46750060317), perfil local completo de 2 964 624 filas/19 columnas sin cambio de hash y contratos versionados de esquema/manifiesto/fuentes probados. La validación local ampliada tiene 141 unitarias aprobadas. La procedencia del archivo sigue local_unverified; no se compararon bytes oficiales. CSV/etiquetas históricas, migraciones, servicios, detector, IA, DAX y aceptación integral siguen pendientes. Contrato de negocio: spec.md 5.0.0.
+**Seguimiento 2026-12-01:** T-001 a T-010 terminadas para sus criterios. T-009 contrastó 265 zonas/12331 bytes con la descarga oficial y validó el contrato CSV; T-010 congeló cuatro catálogos con fuentes del conjunto oficial de 2024 y todos los códigos observados contabilizados. Proveedor 6 conserva significado histórico desconocido (260 viajes). Validación local: 186 unitarias aprobadas. La procedencia del Parquet sigue local_unverified. La adopción de referencias en SQL, migraciones, servicios, detector, IA, DAX y aceptación integral mantienen sus tareas pendientes. Evidencias: [T-009](docs/evidence/T-009/evidence.md), [T-010](docs/evidence/T-010/evidence.md). Contrato de negocio: spec.md 5.0.0.
 
 ## 1. Propósito y reglas de ejecución
 

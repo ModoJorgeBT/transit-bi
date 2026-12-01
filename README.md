@@ -131,3 +131,7 @@ Validación reproducible de solo lectura:
 ```
 
 Ejecuta todo `05_validate.sql` y añade comparación de posiciones/valores entre capas y de todos los grupos contra el hecho. Esto detecta alteraciones compensadas que una suma global no revela. Para consultas manuales complementarias está `sql/views/validate_views.sql`.
+
+## Catálogos verificados — T-009/T-010
+
+El CSV oficial de zonas coincide por SHA-256 con el original local (265 zonas). Contrato, manifiesto real y pruebas: [T-009](docs/evidence/T-009/evidence.md). Los códigos observados de enero tienen referencias congeladas y fuentes documentadas: [T-010](docs/catalog-decisions.md). Proveedor 6 queda históricamente desconocido; la incorporación de estas referencias a SQL se hará mediante las tareas de migración/dimensiones. Verificación offline: `python docs/evidence/T-009/verify_catalogs.py`.

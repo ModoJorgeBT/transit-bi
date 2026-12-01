@@ -1,0 +1,95 @@
+{
+  "result": "passed",
+  "verified_at_utc": "2026-12-01T22:09:18.516956+00:00",
+  "baseline_commit": "8d7555d585957cb6099dc29629bfb2fbbfb873cd",
+  "command": ".venv/Scripts/python.exe docs/evidence/T-009/verify_catalogs.py",
+  "commands": [
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "src",
+        "tests",
+        "infra",
+        "docs/evidence/T-009",
+        "docs/evidence/T-010"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pytest",
+        "tests/unit",
+        "-q",
+        "--basetemp=C:\\Users\\User\\Documents\\Maestría AD\\Cuatrimestre 4\\Tecnicas Av. de Vis. de Datos\\Proyecto Final\\Transit BI\\.cache\\pytest-catalogs-te0xwn32",
+        "--junitxml=C:\\Users\\User\\Documents\\Maestría AD\\Cuatrimestre 4\\Tecnicas Av. de Vis. de Datos\\Proyecto Final\\Transit BI\\.cache\\catalog-tests.xml"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "versions": {
+    "pyarrow": "23.0.1",
+    "jsonschema": "4.26.0",
+    "pytest": "9.2.0",
+    "ruff": "0.17.6"
+  },
+  "unit_tests_passed": 186,
+  "sql_modified": false,
+  "raw_originals_unchanged": true,
+  "task": "T-009",
+  "objectives": [
+    "OB-002",
+    "OB-003"
+  ],
+  "requirements": [
+    "DAT-001",
+    "DAT-007",
+    "DAT-009",
+    "DW-003",
+    "SEG-005"
+  ],
+  "rows": 265,
+  "official_sha256": "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed",
+  "original_matches_official": true,
+  "catalog_version": "zones-sha256-1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed",
+  "artifact_sha256": [
+    {
+      "path": "src/ingestion/zones.py",
+      "sha256": "25c132ed460ae5b6bef2cc608bd7be7b0ef07b6fe7f0cc65e374225ef3b58f9c"
+    },
+    {
+      "path": "tests/unit/test_zones.py",
+      "sha256": "538bf4dfc642af28d51e519f0fc5d590f20723041acb1e46f6c33e7e948423fb"
+    },
+    {
+      "path": "docs/data_dictionary/contracts/zones.schema.json",
+      "sha256": "e358f42131f27858cd80697254a1dab7a7f8f5a9a1c23efe3a7f0bea0427895a"
+    },
+    {
+      "path": "docs/evidence/T-009/catalog-manifest.json",
+      "sha256": "ff840d2eb5c8f82f79cb1062213b1c51e8d4aab79b53fac2ee4a54f75bb4dc51"
+    },
+    {
+      "path": "docs/evidence/T-009/verify_catalogs.py",
+      "sha256": "1d3afd57a117979e3427c241d6687b76af18933d161e3f0416355687d06c7ae0"
+    }
+  ],
+  "limits": [
+    "Solo CSV contrastado; Parquet sigue local_unverified",
+    "Registro SQL versionado/adopción worker pendientes T-016/T-032/T-033"
+  ]
+}

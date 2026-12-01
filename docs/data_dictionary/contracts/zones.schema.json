@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:transit-bi:zones:v1",
+  "title": "Fila tipificada de taxi_zone_lookup CSV; UTF-8 con BOM opcional",
+  "type": "object",
+  "required": [
+    "LocationID",
+    "Borough",
+    "Zone",
+    "service_zone"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "LocationID": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "Borough": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "maxLength": 100
+    },
+    "Zone": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "maxLength": 200
+    },
+    "service_zone": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "maxLength": 100
+    }
+  },
+  "x-file-rules": [
+    "exact unique headers; order immaterial",
+    "unique LocationID",
+    "at least one row",
+    "preserve original text and bytes"
+  ]
+}

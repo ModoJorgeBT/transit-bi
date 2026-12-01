@@ -1,0 +1,35 @@
+﻿{
+    "viewLastModified":  1787345062,
+    "name":  "2024 Yellow Taxi Trip Data",
+    "columns":  [
+                    {
+                        "fieldName":  "vendorid",
+                        "name":  "VendorID",
+                        "description":  "A code indicating the TPEP provider that provided the record."
+                    },
+                    {
+                        "fieldName":  "ratecodeid",
+                        "name":  "RatecodeID",
+                        "description":  "The final rate code in effect at the end of the trip."
+                    },
+                    {
+                        "fieldName":  "store_and_fwd_flag",
+                        "name":  "store_and_fwd_flag",
+                        "description":  "This flag indicates whether the trip record was held in vehicle memory before sending to the vendor, aka “store and forward,” because the vehicle did not have a connection to the server."
+                    },
+                    {
+                        "fieldName":  "payment_type",
+                        "name":  "payment_type",
+                        "description":  "A numeric code signifying how the passenger paid for the trip."
+                    }
+                ],
+    "createdAt":  1787237233,
+    "source":  "https://data.cityofnewyork.us/api/views/rwwi-khbc.json",
+    "attachments":  [
+                        {
+                            "filename":  "Yellow_Taxi_Trip_Data_Data_Dictionary.xlsx",
+                            "assetId":  "b8031475-66bd-4356-91d4-b93bdc4e2918",
+                            "name":  "Yellow_Taxi_Trip_Data_Data_Dictionary.xlsx"
+                        }
+                    ]
+}

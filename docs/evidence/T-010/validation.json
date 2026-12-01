@@ -1,0 +1,120 @@
+{
+  "result": "passed",
+  "verified_at_utc": "2026-12-01T22:09:18.516956+00:00",
+  "baseline_commit": "8d7555d585957cb6099dc29629bfb2fbbfb873cd",
+  "command": ".venv/Scripts/python.exe docs/evidence/T-009/verify_catalogs.py",
+  "commands": [
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "src",
+        "tests",
+        "infra",
+        "docs/evidence/T-009",
+        "docs/evidence/T-010"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pytest",
+        "tests/unit",
+        "-q",
+        "--basetemp=C:\\Users\\User\\Documents\\Maestría AD\\Cuatrimestre 4\\Tecnicas Av. de Vis. de Datos\\Proyecto Final\\Transit BI\\.cache\\pytest-catalogs-te0xwn32",
+        "--junitxml=C:\\Users\\User\\Documents\\Maestría AD\\Cuatrimestre 4\\Tecnicas Av. de Vis. de Datos\\Proyecto Final\\Transit BI\\.cache\\catalog-tests.xml"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "versions": {
+    "pyarrow": "23.0.1",
+    "jsonschema": "4.26.0",
+    "pytest": "9.2.0",
+    "ruff": "0.17.6"
+  },
+  "unit_tests_passed": 186,
+  "sql_modified": false,
+  "raw_originals_unchanged": true,
+  "task": "T-010",
+  "objectives": [
+    "OB-002",
+    "OB-003"
+  ],
+  "requirements": [
+    "DQ-010",
+    "DW-009",
+    "DW-015",
+    "DEC-005"
+  ],
+  "catalog_version": "codes-2024-v1",
+  "observed_codes_all_accounted_for": true,
+  "historically_unknown": [
+    {
+      "field": "VendorID",
+      "code": 6,
+      "observed_rows": 260
+    }
+  ],
+  "source_sha256": "593c5acf1ef458464af61913d52b5fa467dc321252c2ba989e5e4bd41ef5c77b",
+  "artifact_sha256": [
+    {
+      "path": "src/data_quality/catalogs.py",
+      "sha256": "24163723b927406cc11457193b8cb68f56a2e7008157ef0bc4cc408fe6f0ab68"
+    },
+    {
+      "path": "tests/unit/test_catalogs.py",
+      "sha256": "e9579b30876825a2ef35b3fdb46995e3b1c4c3c5ba00b535b89e2ef4d6462426"
+    },
+    {
+      "path": "docs/evidence/T-010/freeze_catalogs.py",
+      "sha256": "798552b41d0c5b567585adc319e98e4092e6d21159de00a202b9e7eaa9edc8c0"
+    },
+    {
+      "path": "docs/evidence/T-010/dictionary-extract.json",
+      "sha256": "de696161a97546da9f078a358990bf865583fcdf8087792efb235c89a5c5264e"
+    },
+    {
+      "path": "docs/evidence/T-010/official-2024-metadata.json",
+      "sha256": "55a3745fb8d4233668b10a1180ab08eb51f0290b9587751f50fef99e267ae568"
+    },
+    {
+      "path": "docs/catalog-decisions.md",
+      "sha256": "1b0e0918bc0783da62597904a821ec4cd66d7460ab091c96ff89c8a833f20d31"
+    },
+    {
+      "path": "infra/docker/config/catalogs/payment_type.json",
+      "sha256": "d57af7e3454160b891212b747ba75f7166504eaee4e435cfaa8097941622909e"
+    },
+    {
+      "path": "infra/docker/config/catalogs/RatecodeID.json",
+      "sha256": "b526058a14f03c5d21bd5493f1fcaf3e7eb4529a068a57ca0af56bc0508e2733"
+    },
+    {
+      "path": "infra/docker/config/catalogs/store_and_fwd_flag.json",
+      "sha256": "8c9ebcde7f5c2110954cdf9c296d5e66f52ca35769644c9d43c32fdd81258633"
+    },
+    {
+      "path": "infra/docker/config/catalogs/VendorID.json",
+      "sha256": "628a66712874bb1ac11a4333c87495ffd2988fd48723ef6b7b58dc7710137640"
+    }
+  ],
+  "limits": [
+    "Documento publicado retrospectivamente en el dataset de 2024; no es una copia archivada de enero de 2024.",
+    "Sin migración/adopción de catálogos en SQL ni QualityIssue; T-019/T-038 pendientes"
+  ]
+}

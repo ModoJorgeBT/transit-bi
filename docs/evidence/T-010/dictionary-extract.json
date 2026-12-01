@@ -1,0 +1,419 @@
+{
+  "source_url": "https://data.cityofnewyork.us/api/views/rwwi-khbc/files/b8031475-66bd-4356-91d4-b93bdc4e2918?download=true&filename=Yellow_Taxi_Trip_Data_Data_Dictionary.xlsx",
+  "sha256": "593c5acf1ef458464af61913d52b5fa467dc321252c2ba989e5e4bd41ef5c77b",
+  "bytes": 98646,
+  "extracted_at_utc": "2026-12-01T22:03:02.853173+00:00",
+  "dataset": "2024 Yellow Taxi Trip Data",
+  "dataset_id": "rwwi-khbc",
+  "temporal_limit": "Documento publicado retrospectivamente en el dataset de 2024; no es una copia archivada de enero de 2024.",
+  "rows": [
+    {
+      "sheet": "xl/worksheets/sheet2.xml",
+      "row": "4",
+      "cells": [
+        {
+          "cell": "A4",
+          "value": "VendorID"
+        },
+        {
+          "cell": "B4",
+          "value": "A code indicating the TPEP provider that provided the record. "
+        },
+        {
+          "cell": "C4",
+          "value": "1=Creative Mobile Technologies, LLC\n2=VeriFone Inc."
+        },
+        {
+          "cell": "D4",
+          "value": ""
+        },
+        {
+          "cell": "E4",
+          "value": ""
+        },
+        {
+          "cell": "F4",
+          "value": ""
+        },
+        {
+          "cell": "G4",
+          "value": ""
+        },
+        {
+          "cell": "H4",
+          "value": ""
+        },
+        {
+          "cell": "I4",
+          "value": ""
+        },
+        {
+          "cell": "J4",
+          "value": ""
+        },
+        {
+          "cell": "K4",
+          "value": ""
+        },
+        {
+          "cell": "L4",
+          "value": ""
+        },
+        {
+          "cell": "M4",
+          "value": ""
+        },
+        {
+          "cell": "N4",
+          "value": ""
+        },
+        {
+          "cell": "O4",
+          "value": ""
+        },
+        {
+          "cell": "P4",
+          "value": ""
+        },
+        {
+          "cell": "Q4",
+          "value": ""
+        },
+        {
+          "cell": "R4",
+          "value": ""
+        },
+        {
+          "cell": "S4",
+          "value": ""
+        },
+        {
+          "cell": "T4",
+          "value": ""
+        },
+        {
+          "cell": "U4",
+          "value": ""
+        },
+        {
+          "cell": "V4",
+          "value": ""
+        },
+        {
+          "cell": "W4",
+          "value": ""
+        },
+        {
+          "cell": "X4",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "sheet": "xl/worksheets/sheet2.xml",
+      "row": "9",
+      "cells": [
+        {
+          "cell": "A9",
+          "value": "RatecodeID"
+        },
+        {
+          "cell": "B9",
+          "value": "The final rate code in effect at the end of the trip."
+        },
+        {
+          "cell": "C9",
+          "value": "1= Standard rate\n2=JFK\n3=Newark\n4=Nassau or Westchester\n5=Negotiated fare\n6=Group ride\n99 = Null/unknown"
+        },
+        {
+          "cell": "D9",
+          "value": ""
+        },
+        {
+          "cell": "E9",
+          "value": ""
+        },
+        {
+          "cell": "F9",
+          "value": ""
+        },
+        {
+          "cell": "G9",
+          "value": ""
+        },
+        {
+          "cell": "H9",
+          "value": ""
+        },
+        {
+          "cell": "I9",
+          "value": ""
+        },
+        {
+          "cell": "J9",
+          "value": ""
+        },
+        {
+          "cell": "K9",
+          "value": ""
+        },
+        {
+          "cell": "L9",
+          "value": ""
+        },
+        {
+          "cell": "M9",
+          "value": ""
+        },
+        {
+          "cell": "N9",
+          "value": ""
+        },
+        {
+          "cell": "O9",
+          "value": ""
+        },
+        {
+          "cell": "P9",
+          "value": ""
+        },
+        {
+          "cell": "Q9",
+          "value": ""
+        },
+        {
+          "cell": "R9",
+          "value": ""
+        },
+        {
+          "cell": "S9",
+          "value": ""
+        },
+        {
+          "cell": "T9",
+          "value": ""
+        },
+        {
+          "cell": "U9",
+          "value": ""
+        },
+        {
+          "cell": "V9",
+          "value": ""
+        },
+        {
+          "cell": "W9",
+          "value": ""
+        },
+        {
+          "cell": "X9",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "sheet": "xl/worksheets/sheet2.xml",
+      "row": "10",
+      "cells": [
+        {
+          "cell": "A10",
+          "value": "store_and_fwd_flag"
+        },
+        {
+          "cell": "B10",
+          "value": "This flag indicates whether the trip record was held in vehicle memory before sending to the vendor, aka “store and forward,” because the vehicle did not have a connection to the server."
+        },
+        {
+          "cell": "C10",
+          "value": "Y= store and forward trip\nN= not a store and forward trip"
+        },
+        {
+          "cell": "D10",
+          "value": ""
+        },
+        {
+          "cell": "E10",
+          "value": ""
+        },
+        {
+          "cell": "F10",
+          "value": ""
+        },
+        {
+          "cell": "G10",
+          "value": ""
+        },
+        {
+          "cell": "H10",
+          "value": ""
+        },
+        {
+          "cell": "I10",
+          "value": ""
+        },
+        {
+          "cell": "J10",
+          "value": ""
+        },
+        {
+          "cell": "K10",
+          "value": ""
+        },
+        {
+          "cell": "L10",
+          "value": ""
+        },
+        {
+          "cell": "M10",
+          "value": ""
+        },
+        {
+          "cell": "N10",
+          "value": ""
+        },
+        {
+          "cell": "O10",
+          "value": ""
+        },
+        {
+          "cell": "P10",
+          "value": ""
+        },
+        {
+          "cell": "Q10",
+          "value": ""
+        },
+        {
+          "cell": "R10",
+          "value": ""
+        },
+        {
+          "cell": "S10",
+          "value": ""
+        },
+        {
+          "cell": "T10",
+          "value": ""
+        },
+        {
+          "cell": "U10",
+          "value": ""
+        },
+        {
+          "cell": "V10",
+          "value": ""
+        },
+        {
+          "cell": "W10",
+          "value": ""
+        },
+        {
+          "cell": "X10",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "sheet": "xl/worksheets/sheet2.xml",
+      "row": "13",
+      "cells": [
+        {
+          "cell": "A13",
+          "value": "payment_type"
+        },
+        {
+          "cell": "B13",
+          "value": "A numeric code signifying how the passenger paid for the trip."
+        },
+        {
+          "cell": "C13",
+          "value": "0= Flex Fare trip\n1= Credit card\n2= Cash\n3= No charge\n4= Dispute\n5= Unknown\n6= Voided trip"
+        },
+        {
+          "cell": "D13",
+          "value": ""
+        },
+        {
+          "cell": "E13",
+          "value": ""
+        },
+        {
+          "cell": "F13",
+          "value": ""
+        },
+        {
+          "cell": "G13",
+          "value": ""
+        },
+        {
+          "cell": "H13",
+          "value": ""
+        },
+        {
+          "cell": "I13",
+          "value": ""
+        },
+        {
+          "cell": "J13",
+          "value": ""
+        },
+        {
+          "cell": "K13",
+          "value": ""
+        },
+        {
+          "cell": "L13",
+          "value": ""
+        },
+        {
+          "cell": "M13",
+          "value": ""
+        },
+        {
+          "cell": "N13",
+          "value": ""
+        },
+        {
+          "cell": "O13",
+          "value": ""
+        },
+        {
+          "cell": "P13",
+          "value": ""
+        },
+        {
+          "cell": "Q13",
+          "value": ""
+        },
+        {
+          "cell": "R13",
+          "value": ""
+        },
+        {
+          "cell": "S13",
+          "value": ""
+        },
+        {
+          "cell": "T13",
+          "value": ""
+        },
+        {
+          "cell": "U13",
+          "value": ""
+        },
+        {
+          "cell": "V13",
+          "value": ""
+        },
+        {
+          "cell": "W13",
+          "value": ""
+        },
+        {
+          "cell": "X13",
+          "value": ""
+        }
+      ]
+    }
+  ]
+}
