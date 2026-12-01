@@ -135,3 +135,7 @@ Ejecuta todo `05_validate.sql` y añade comparación de posiciones/valores entre
 ## Catálogos verificados — T-009/T-010
 
 El CSV oficial de zonas coincide por SHA-256 con el original local (265 zonas). Contrato, manifiesto real y pruebas: [T-009](docs/evidence/T-009/evidence.md). Los códigos observados de enero tienen referencias congeladas y fuentes documentadas: [T-010](docs/catalog-decisions.md). Proveedor 6 queda históricamente desconocido; la incorporación de estas referencias a SQL se hará mediante las tareas de migración/dimensiones. Verificación offline: `python docs/evidence/T-009/verify_catalogs.py`.
+
+## Fase B — infraestructura y migraciones verificadas
+
+T-011 a T-022 completas: once migraciones Flyway versionadas, roles separados y estructuras operativas/calidad/snapshots/alertas. SQL existente y conexión Power BI conservados; 51 controles SQL y 199 unitarias aprobados. Imagen Linux Python/ODBC probada y persistencia tras reinicio comprobada. API/worker quedan declarados para fase C, sin afirmar que ya arranquen. [Operación](docs/operations.md), [permisos](docs/sql-permissions.md), [decisión de adopción](docs/adr/0010-additive-flyway-adoption.md) y [evidencia real](docs/evidence/phase-b/adoption.json).

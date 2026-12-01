@@ -1,0 +1,344 @@
+{
+  "result": "passed",
+  "tasks": [
+    "T-011",
+    "T-012",
+    "T-013",
+    "T-014",
+    "T-015",
+    "T-016",
+    "T-017",
+    "T-018",
+    "T-019",
+    "T-020",
+    "T-021",
+    "T-022"
+  ],
+  "verified_at_utc": "2026-12-01T22:41:34.062326+00:00",
+  "database": "TransitBI_phase_b_test",
+  "engine": "SQL Server 2022 real; Docker",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "baseline_commit": "b8c3740edcfb12ae92471509845fdfad1c84417d",
+  "command": ".venv/Scripts/python.exe tests/integration/validate_phase_b.py",
+  "checks": [
+    {
+      "name": "flyway_migrate",
+      "passed": true
+    },
+    {
+      "name": "flyway_validate",
+      "passed": true
+    },
+    {
+      "name": "flyway_info",
+      "passed": true
+    },
+    {
+      "name": "altered_checksum_rejected",
+      "passed": true
+    },
+    {
+      "name": "original_checksum_valid_after_control",
+      "passed": true
+    },
+    {
+      "name": "all_versioned_migrations",
+      "passed": true
+    },
+    {
+      "name": "silver_decimal_contract",
+      "passed": true
+    },
+    {
+      "name": "silver_local_timestamps_nullable",
+      "passed": true
+    },
+    {
+      "name": "source_hash_unique",
+      "passed": true
+    },
+    {
+      "name": "different_hash_requires_source_version",
+      "passed": true
+    },
+    {
+      "name": "idempotency_key_unique",
+      "passed": true
+    },
+    {
+      "name": "running_requires_lease",
+      "passed": true
+    },
+    {
+      "name": "completed_file_versions_unique",
+      "passed": true
+    },
+    {
+      "name": "one_active_publication",
+      "passed": true
+    },
+    {
+      "name": "bronze_uuid_row_unique",
+      "passed": true
+    },
+    {
+      "name": "bronze_row_requires_source",
+      "passed": true
+    },
+    {
+      "name": "catalog_version_zone_unique",
+      "passed": true
+    },
+    {
+      "name": "same_issue_not_duplicated",
+      "passed": true
+    },
+    {
+      "name": "multiple_causes_preserved",
+      "passed": true
+    },
+    {
+      "name": "time_dimension_24_hours",
+      "passed": true
+    },
+    {
+      "name": "calendar_continuous_includes_february",
+      "passed": true
+    },
+    {
+      "name": "iso_weekday_independent_datefirst",
+      "passed": true
+    },
+    {
+      "name": "calendar_language_and_replay_stable",
+      "passed": true
+    },
+    {
+      "name": "unknown_zone_and_code_keys_preserved",
+      "passed": true
+    },
+    {
+      "name": "quality_rejection_without_fake_date",
+      "passed": true
+    },
+    {
+      "name": "snapshot_trip_grain_unique",
+      "passed": true
+    },
+    {
+      "name": "snapshot_dimension_fk_enforced",
+      "passed": true
+    },
+    {
+      "name": "analysis_identity_unique",
+      "passed": true
+    },
+    {
+      "name": "alert_contract_deterministic_fields",
+      "passed": true
+    },
+    {
+      "name": "equivalent_alert_unique",
+      "passed": true
+    },
+    {
+      "name": "explanation_status_separate_from_evidence",
+      "passed": true
+    },
+    {
+      "name": "successful_explanation_reused",
+      "passed": true
+    },
+    {
+      "name": "explanation_does_not_change_evidence",
+      "passed": true
+    },
+    {
+      "name": "transit_worker_not_db_owner",
+      "passed": true
+    },
+    {
+      "name": "transit_worker_cannot_create_tables",
+      "passed": true
+    },
+    {
+      "name": "worker_cannot_delete_bronze",
+      "passed": true
+    },
+    {
+      "name": "worker_cannot_modify_evidence",
+      "passed": true
+    },
+    {
+      "name": "transit_api_not_db_owner",
+      "passed": true
+    },
+    {
+      "name": "transit_api_cannot_create_tables",
+      "passed": true
+    },
+    {
+      "name": "transit_api_cannot_write_gold",
+      "passed": true
+    },
+    {
+      "name": "transit_api_cannot_read_raw",
+      "passed": true
+    },
+    {
+      "name": "transit_api_can_read_view",
+      "passed": true
+    },
+    {
+      "name": "transit_api_raw_read_denied",
+      "passed": true
+    },
+    {
+      "name": "transit_api_write_denied",
+      "passed": true
+    },
+    {
+      "name": "transit_powerbi_not_db_owner",
+      "passed": true
+    },
+    {
+      "name": "transit_powerbi_cannot_create_tables",
+      "passed": true
+    },
+    {
+      "name": "transit_powerbi_cannot_write_gold",
+      "passed": true
+    },
+    {
+      "name": "transit_powerbi_cannot_read_raw",
+      "passed": true
+    },
+    {
+      "name": "transit_powerbi_can_read_view",
+      "passed": true
+    },
+    {
+      "name": "transit_powerbi_raw_read_denied",
+      "passed": true
+    },
+    {
+      "name": "transit_powerbi_write_denied",
+      "passed": true
+    }
+  ],
+  "check_count": 51,
+  "rendered_migrations": [
+    {
+      "version": 1,
+      "file": "V001__schemas.sql",
+      "sha256": "680e20ac3cab5e87935a50da66067594f4cef06915e8ec14fc65695bbac46fd9"
+    },
+    {
+      "version": 2,
+      "file": "V002__roles.sql",
+      "sha256": "315c42791cfecb6241cd086a0014fb7fb19f6e6bb9d7a24635b3dc2631ca9530"
+    },
+    {
+      "version": 3,
+      "file": "V003__ops.sql",
+      "sha256": "0d0f2c9fccb25fb46209b29f0f4023780aa8540079735cb5d65d22ed6dac1fa7"
+    },
+    {
+      "version": 4,
+      "file": "V004__bronze.sql",
+      "sha256": "3d040695daa76ede24e2bad9bab82de1e1b3c9ad2558822f17eb2d669caf3014"
+    },
+    {
+      "version": 5,
+      "file": "V005__silver.sql",
+      "sha256": "d681b7f8f8e23eca93a631c1a08444c8ea4ee2f9f2b8c4e15217f9425fd8f254"
+    },
+    {
+      "version": 6,
+      "file": "V006__dimensional_core.sql",
+      "sha256": "d924786056d5e63cf3b36eabe5af9514d871b81e700e73f2729592a3a0c9923d"
+    },
+    {
+      "version": 7,
+      "file": "V007__catalogs.sql",
+      "sha256": "0d8cf904abc17dc3d9bea701b59bbf5165da746e16705a38f6643f6559a026d2"
+    },
+    {
+      "version": 8,
+      "file": "V008__facts.sql",
+      "sha256": "6d2182dba60f3287ce39a76000b19a545ed23a043c714bee7b29517eb41a9d02"
+    },
+    {
+      "version": 9,
+      "file": "V009__alerts.sql",
+      "sha256": "b14e3e912d815ec81349bcab7596ee0236ab451d3b29ce904e89a6237a2b0959"
+    },
+    {
+      "version": 10,
+      "file": "V010__access.sql",
+      "sha256": "c0793a3a4998c0e2cdaa22ff16751eaff319f44e32a60e82c766c887168fbac0"
+    },
+    {
+      "version": 11,
+      "file": "V011__alert_contract.sql",
+      "sha256": "b73625ed2e2a20525024cba4f46b02406e4915595a96e4da7263f540d566c27c"
+    }
+  ],
+  "artifact_sha256": [
+    {
+      "path": "tests/integration/validate_phase_b.py",
+      "sha256": "3a8ec3ec93517454dc33f19a704dbcb69e87316e7dc0c082f0a18d6c1b444490"
+    },
+    {
+      "path": "sql/migrations/V001__schemas.sql",
+      "sha256": "680e20ac3cab5e87935a50da66067594f4cef06915e8ec14fc65695bbac46fd9"
+    },
+    {
+      "path": "sql/migrations/V002__roles.sql",
+      "sha256": "315c42791cfecb6241cd086a0014fb7fb19f6e6bb9d7a24635b3dc2631ca9530"
+    },
+    {
+      "path": "sql/migrations/V003__ops.sql",
+      "sha256": "0d0f2c9fccb25fb46209b29f0f4023780aa8540079735cb5d65d22ed6dac1fa7"
+    },
+    {
+      "path": "sql/migrations/V004__bronze.sql",
+      "sha256": "0c875790e29d6482185052a810bd08a39151da29f2550c31c6ba8c37e5fd8260"
+    },
+    {
+      "path": "sql/migrations/V005__silver.sql",
+      "sha256": "477808ac232f15cbf835b8fce235b3c19e2a3d53028819923920a651182b2405"
+    },
+    {
+      "path": "sql/migrations/V006__dimensional_core.sql",
+      "sha256": "6c35283d5027938a64f3ba9e738b6d5ddd3bf1868cd1205a15a5a13ac13c78c4"
+    },
+    {
+      "path": "sql/migrations/V007__catalogs.sql",
+      "sha256": "f3f8cc5afae2742351d5e6e676c2331f3d28f72c20ba478d2ea7c3289791d7e1"
+    },
+    {
+      "path": "sql/migrations/V008__facts.sql",
+      "sha256": "949e1dcbdaa7fd3e03b96c79f36812fdfaac7bb445986bcb27ad07653a558426"
+    },
+    {
+      "path": "sql/migrations/V009__alerts.sql",
+      "sha256": "b14e3e912d815ec81349bcab7596ee0236ab451d3b29ce904e89a6237a2b0959"
+    },
+    {
+      "path": "sql/migrations/V010__access.sql",
+      "sha256": "760eca550e14efae7e55b4d2210997e3a2969361f033438828f9ce0dc7ffb18a"
+    },
+    {
+      "path": "sql/migrations/V011__alert_contract.sql",
+      "sha256": "b73625ed2e2a20525024cba4f46b02406e4915595a96e4da7263f540d566c27c"
+    }
+  ],
+  "synthetic_rows_rolled_back": true,
+  "real_warehouse_modified_by_test": false,
+  "limits": [
+    "API/worker startup belongs to T-025/T-029",
+    "No historical snapshot publication performed; T-044",
+    "Loader UUID/record_hash adoption belongs to T-032/T-033"
+  ]
+}

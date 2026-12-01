@@ -1,0 +1,7 @@
+WARNING: Storing migrations in 'sql' is not recommended and default scanning of this location may be deprecated in a future release
+Flyway OSS Edition 13.13.0 by Redgate
+
+See release notes here: https://help.red-gate.com/help/flyway-cli13/help_13.aspx?topic=release-notes-and-older-versions/release-notes-for-flyway-engine
+Environment: default
+Database: jdbc:sqlserver:******** (Microsoft SQL Server 16.0)
+Successfully validated 12 migrations (execution time 00:00.158s)

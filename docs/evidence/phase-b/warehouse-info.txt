@@ -1,0 +1,25 @@
+WARNING: Storing migrations in 'sql' is not recommended and default scanning of this location may be deprecated in a future release
+Flyway OSS Edition 13.13.0 by Redgate
+
+See release notes here: https://help.red-gate.com/help/flyway-cli13/help_13.aspx?topic=release-notes-and-older-versions/release-notes-for-flyway-engine
+Environment: default
+Database: jdbc:sqlserver:******** (Microsoft SQL Server 16.0)
+Schema version: 011
+
++-----------+---------+------------------------------+--------+---------------------+---------+----------+
+| Category  | Version | Description                  | Type   | Installed On        | State   | Undoable |
++-----------+---------+------------------------------+--------+---------------------+---------+----------+
+|           |         | << Flyway Schema Creation >> | SCHEMA | 2026-12-01 22:33:51 | Success |          |
+| Versioned | 001     | schemas                      | SQL    | 2026-12-01 22:33:51 | Success | No       |
+| Versioned | 002     | roles                        | SQL    | 2026-12-01 22:33:51 | Success | No       |
+| Versioned | 003     | ops                          | SQL    | 2026-12-01 22:33:52 | Success | No       |
+| Versioned | 004     | bronze                       | SQL    | 2026-12-01 22:33:52 | Success | No       |
+| Versioned | 005     | silver                       | SQL    | 2026-12-01 22:33:52 | Success | No       |
+| Versioned | 006     | dimensional core             | SQL    | 2026-12-01 22:33:52 | Success | No       |
+| Versioned | 007     | catalogs                     | SQL    | 2026-12-01 22:33:52 | Success | No       |
+| Versioned | 008     | facts                        | SQL    | 2026-12-01 22:33:52 | Success | No       |
+| Versioned | 009     | alerts                       | SQL    | 2026-12-01 22:33:52 | Success | No       |
+| Versioned | 010     | access                       | SQL    | 2026-12-01 22:33:53 | Success | No       |
+| Versioned | 011     | alert contract               | SQL    | 2026-12-01 22:42:02 | Success | No       |
++-----------+---------+------------------------------+--------+---------------------+---------+----------+
+

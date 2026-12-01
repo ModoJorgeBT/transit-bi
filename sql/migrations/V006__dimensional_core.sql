@@ -1,0 +1,2 @@
+-- T-018 / T-019: canonical six dimensions, fact core and procedure, no duplication.
+-- @include sql/03_gold.sql

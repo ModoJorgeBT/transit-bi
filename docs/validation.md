@@ -1,8 +1,8 @@
 # Matriz conciliada de trazabilidad — TRANSIT BI
 
-Corte documental: 2026-12-01. Contrato **spec.md 5.0.0**; plan **5.0.4**. Inventario: **188 requisitos/criterios/pruebas + 6 decisiones = 194 IDs**, enlazados a **85 tareas**. La cobertura de relaciones es documental; no significa que los requisitos estén implementados o aceptados.
+Corte documental: 2026-12-01. Contrato **spec.md 5.0.0**; plan **5.0.5**. Inventario: **188 requisitos/criterios/pruebas + 6 decisiones = 194 IDs**, enlazados a **85 tareas**. La cobertura de relaciones es documental; no significa que los requisitos estén implementados o aceptados.
 
-Estado de tareas: **30 en curso, 45 pendientes, 0 bloqueada, 10 terminadas**. Ningún CA se declara aceptado. Se preservan IDs, dependencias y evidencias históricas; las decisiones contractuales aprobadas constan en ADR.
+Estado de tareas: **22 en curso, 41 pendientes, 0 bloqueada, 22 terminadas**. Ningún CA se declara aceptado. Se preservan IDs, dependencias y evidencias históricas; las decisiones contractuales aprobadas constan en ADR.
 
 - [Desglose por las 85 tareas](task-reconciliation.md): verificado, faltante, dependencias y criterio de salida.
 - [Registro estructurado](task-status.csv): una fila por tarea, con alcances y tipo de evidencia.
@@ -18,7 +18,7 @@ Las pruebas PR de la matriz son **previstas**; su asociación no acredita su eje
 | Python / SQL Docker | Entorno Windows, ODBC, SQL 2022 y tres dependencias CLI verificados | Windows: lock completo, wheel e imports comprobados; Linux, imagen Python y migraciones pendientes |
 | Bronze | 2964624 filas y reingesta secuencial sin duplicados; catálogo posterior de 265 zonas | Manifiesto UUID/versionado, record_hash, checkpoints/concurrencia y adquisición oficial |
 | Silver | 2964624 conservadas; 2963720 elegibles + 904 rechazadas; políticas implementadas probadas | QualityIssue, reglas adicionales, predicados KPI y compuerta 5 %/>5 % |
-| Gold | Seis dimensiones y 2963720 hechos; idempotencia local y rollback comprobados | Publicaciones históricas, FactQualityRow, migraciones y adopción SQL de catálogos congelados |
+| Gold | Seis dimensiones y 2963720 hechos; idempotencia local y rollback comprobados | Publicaciones históricas, FactQualityRow, carga/publicación histórica y consumidores de snapshots |
 | Vistas / auditoría | 04 y 05 completos; 25 controles reales y 21 sintéticos; comparaciones por fila/grupo | Vistas enriquecidas, snapshots y consumidores completos |
 | Power BI | Cuenta SELECT y conexión nativa confirmadas por usuario | PBIP real, Import, relaciones, medidas contractuales y dos dashboards/refresh |
 | Agentes de desarrollo | Ocho perfiles comprobados estáticamente | Prueba de selección/comportamiento en Copilot; no son el agente analítico del producto |
@@ -71,6 +71,18 @@ Comandos históricos y entradas constan en los informes enlazados; no fueron eje
 | C8 | contratos reales y unitarias sintéticas | JSON Schema/versiones/URLs materializados; esquema real compatible y casos adversos aprobados; no CSV/API/registro SQL completos | [Resultado](evidence/T-008/validation.json); [pasos/contexto](evidence/T-008/evidence.md) |
 | C9 | adquisición oficial real y unitarias sintéticas | CSV oficial de 265 zonas coincide por SHA-256 con original; contrato/unicidad, negativos y publicación sin sobrescritura probados | [Resultado](evidence/T-009/validation.json); [pasos/contexto](evidence/T-009/evidence.md) |
 | C10 | fuente oficial 2024 retrospectiva y unitarias sintéticas | Cuatro catálogos congelados y todos los códigos contabilizados; proveedor 6 explícitamente desconocido; sin migración SQL | [Resultado](evidence/T-010/validation.json); [pasos/contexto](evidence/T-010/evidence.md) |
+| C11 | SQL Server real, Linux/Compose y unitarias | Ejecutor Flyway 13.13.0, V001/esquemas y versiones/checksums; alteración rechazada por validate en SQL real. | [Resultado](evidence/T-011/validation.json); [pasos/contexto](evidence/T-011/evidence.md) |
+| C12 | SQL Server real, Linux/Compose y unitarias | SQL Server cifrado/loopback con volumen; once migraciones desde vacío y repetidas; datos reales persistentes tras reinicio. | [Resultado](evidence/T-012/validation.json); [pasos/contexto](evidence/T-012/evidence.md) |
+| C13 | SQL Server real, Linux/Compose y unitarias | Imágenes propias Python/ODBC y Flyway construidas y fijadas por ID/digest; imports, pip check y conexión Linux worker real aprobados. | [Resultado](evidence/T-013/validation.json); [pasos/contexto](evidence/T-013/evidence.md) |
+| C14 | SQL Server real, Linux/Compose y unitarias | Identidades migrador/worker/API/BI separadas; DDL limitado a base para migrador, permisos de proceso/lectura y denegaciones SQL reales aprobados. | [Resultado](evidence/T-014/validation.json); [pasos/contexto](evidence/T-014/evidence.md) |
+| C15 | SQL Server real, Linux/Compose y unitarias | SourceFile/Job/IngestionRun/Publication creados; hashes, clave idempotente, versión completada, lease y publicación activa única probados. | [Resultado](evidence/T-015/validation.json); [pasos/contexto](evidence/T-015/evidence.md) |
+| C16 | SQL Server real, Linux/Compose y unitarias | Bronze canónico UUID/fila/hash/timestamp y catálogo por versión creados; FK, PK y unicidad probadas con SQL sintético revertido. | [Resultado](evidence/T-016/validation.json); [pasos/contexto](evidence/T-016/evidence.md) |
+| C17 | SQL Server real, Linux/Compose y unitarias | Silver canónico formalizado desde fuente única; tipos DECIMAL(19,4)/timestamps locales y QualityIssue multicausa/única por fila-regla probados. | [Resultado](evidence/T-017/validation.json); [pasos/contexto](evidence/T-017/evidence.md) |
+| C18 | SQL Server real, Linux/Compose y unitarias | Calendario continuo de 32 fechas hasta febrero y 24 horas; roles temporales, DATEFIRST/idioma y reproceso probados. | [Resultado](evidence/T-018/validation.json); [pasos/contexto](evidence/T-018/evidence.md) |
+| C19 | SQL Server real, Linux/Compose y unitarias | Cuatro dimensiones auxiliares formalizadas; códigos codes-2024-v1 incorporados, -1 preservado, catálogo real de 265 zonas conservado y desconocidos probados. | [Resultado](evidence/T-019/validation.json); [pasos/contexto](evidence/T-019/evidence.md) |
+| C20 | SQL Server real, Linux/Compose y unitarias | Hecho local conservado y complemento FactTripSnapshot con todas las medidas/flags/FKs e índice snapshot; FactQualityRow admite rechazos sin fecha/hora inventada. Granos/FKs probados. | [Resultado](evidence/T-020/validation.json); [pasos/contexto](evidence/T-020/evidence.md) |
+| C21 | SQL Server real, Linux/Compose y unitarias | Análisis/evaluaciones/alertas/explicaciones separados; identidad única, contrato IA-012 determinista y estado de explicación independiente probados; worker sin UPDATE de evidencia. | [Resultado](evidence/T-021/validation.json); [pasos/contexto](evidence/T-021/evidence.md) |
+| C22 | SQL Server real, Linux/Compose y unitarias | Cuatro servicios Compose declarados, dependencias por salud/migración y volúmenes separados; config y migrador real con todas las versiones aprobados. | [Resultado](evidence/T-022/validation.json); [pasos/contexto](evidence/T-022/evidence.md) |
 
 ## Cobertura del inventario
 
@@ -80,13 +92,13 @@ Comandos históricos y entradas constan en los informes enlazados; no fueron eje
 | RF | 11 | 11 | 6 | 5 |
 | RNF | 8 | 8 | 7 | 1 |
 | ARQ | 9 | 9 | 6 | 3 |
-| DAT | 21 | 21 | 17 | 4 |
-| DW | 18 | 18 | 14 | 4 |
+| DAT | 21 | 21 | 19 | 2 |
+| DW | 18 | 18 | 18 | 0 |
 | DQ | 16 | 16 | 14 | 2 |
 | API | 22 | 22 | 0 | 22 |
 | BI | 15 | 15 | 0 | 15 |
-| AN | 14 | 14 | 0 | 14 |
-| IA | 12 | 12 | 0 | 12 |
+| AN | 14 | 14 | 2 | 12 |
+| IA | 12 | 12 | 2 | 10 |
 | SEG | 10 | 10 | 6 | 4 |
 | PR | 16 | 16 | 13 | 3 |
 | CA | 11 | 11 | 8 | 3 |

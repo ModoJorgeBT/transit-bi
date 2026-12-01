@@ -1,0 +1,21 @@
+WARNING: Storing migrations in 'sql' is not recommended and default scanning of this location may be deprecated in a future release
+Flyway OSS Edition 13.13.0 by Redgate
+
+See release notes here: https://help.red-gate.com/help/flyway-cli13/help_13.aspx?topic=release-notes-and-older-versions/release-notes-for-flyway-engine
+Environment: default
+Database: jdbc:sqlserver:******** (Microsoft SQL Server 16.0)
+Creating schema [flyway_history] ...
+Creating Schema History table [TransitBI_phase_b_fresh_92ded1fe].[flyway_history].[flyway_schema_history] ...
+Current version of schema [flyway_history]: null
+Migrating schema [flyway_history] to version "001 - schemas"
+Migrating schema [flyway_history] to version "002 - roles"
+Migrating schema [flyway_history] to version "003 - ops"
+Migrating schema [flyway_history] to version "004 - bronze"
+Migrating schema [flyway_history] to version "005 - silver"
+Migrating schema [flyway_history] to version "006 - dimensional core"
+Migrating schema [flyway_history] to version "007 - catalogs"
+Migrating schema [flyway_history] to version "008 - facts"
+Migrating schema [flyway_history] to version "009 - alerts"
+Migrating schema [flyway_history] to version "010 - access"
+Migrating schema [flyway_history] to version "011 - alert contract"
+Successfully applied 11 migrations to schema [flyway_history], now at version v011 (execution time 00:00.253s)

@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-12-01T22:08:40.827774+00:00",
+  "verified_at_utc": "2026-12-01T22:44:16.414124+00:00",
   "task": "T-006",
   "objective": "OB-008",
   "requirements": [
@@ -54,7 +54,7 @@
         "pytest",
         "tests/unit",
         "-q",
-        "--basetemp=C:\\Users\\User\\Documents\\Maestría AD\\Cuatrimestre 4\\Tecnicas Av. de Vis. de Datos\\Proyecto Final\\Transit BI\\.cache\\pytest-t006-se36d_ad",
+        "--basetemp=C:\\Users\\User\\Documents\\Maestría AD\\Cuatrimestre 4\\Tecnicas Av. de Vis. de Datos\\Proyecto Final\\Transit BI\\.cache\\pytest-t006-1ed5c6we",
         "--junitxml=C:\\Users\\User\\Documents\\Maestría AD\\Cuatrimestre 4\\Tecnicas Av. de Vis. de Datos\\Proyecto Final\\Transit BI\\.cache\\ci-results\\unit-tests.xml"
       ],
       "exit_code": 0
@@ -88,7 +88,7 @@
       "exit_code": 0
     }
   ],
-  "unit_tests_passed": 186,
+  "unit_tests_passed": 199,
   "legacy_findings_resolved": 36,
   "legacy_files_equivalent": 9,
   "lint": "src/tests/infra passed without ignores",
@@ -99,13 +99,13 @@
     "version": "v1.7.12"
   },
   "secrets_scan": {
-    "verified_at_utc": "2026-12-01T22:08:40.699585+00:00",
+    "verified_at_utc": "2026-12-01T22:44:16.347608+00:00",
     "scanner": "Gitleaks 8.30.1",
     "result": "passed",
     "history_findings": 0,
     "candidate_findings": 0,
     "positive_control_detected": true,
-    "candidate_files": 253,
+    "candidate_files": 309,
     "redaction": "100%",
     "secret_values_logged": false
   },

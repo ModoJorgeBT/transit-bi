@@ -1,0 +1,148 @@
+{
+  "result": "passed",
+  "verified_at_utc": "2026-12-01T22:44:32.451031+00:00",
+  "baseline_commit": "b8c3740edcfb12ae92471509845fdfad1c84417d",
+  "command": ".venv/Scripts/python.exe docs/evidence/phase-b/reconcile_phase.py",
+  "executed_commands": [
+    "docker build -f infra/docker/Dockerfile -t transit-bi-python:phase-b .",
+    "docker build -f infra/docker/Flyway.Dockerfile -t transit-bi-migrate:13.13.0 .cache/flyway",
+    ".venv/Scripts/python.exe tests/integration/validate_phase_b.py",
+    ".venv/Scripts/python.exe infra/docker/verify_phase_b.py",
+    ".venv/Scripts/python.exe -m ruff check src tests infra",
+    ".venv/Scripts/python.exe -m pytest tests/unit -q --basetemp=.cache/pytest-phase-b-final --junitxml=.cache/phase-b-unit.xml"
+  ],
+  "unit_tests_passed": 199,
+  "sql_integration_checks": 51,
+  "integration_reference": "docs/evidence/phase-b/integration.json",
+  "integration_sha256": "7586329e3a8f7351c878e4c21fcbb04c9c976cf68d9ca565f67fae6fc2d75c9e",
+  "adoption_reference": "docs/evidence/phase-b/adoption.json",
+  "adoption_sha256": "efa1afdfaf472904ff791e463691d260681170b697e49e157f859d88c0081758",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "linux": {
+    "python": "3.14.7",
+    "driver": "18.06.0001",
+    "uid": 10001,
+    "encrypted_odbc_connection": true,
+    "real_gold_rows": 2963720,
+    "imports": "passed",
+    "pip_check": "passed",
+    "secrets_and_raw_absent": true
+  },
+  "images": {
+    "TRANSIT_PYTHON_IMAGE": {
+      "tag": "transit-bi-python:phase-b",
+      "id": "sha256:9378b3ff2fe972ba7904c53350868d2e34e64d17b4a20bb275bb202562eb856f",
+      "repo_digests": [
+        "transit-bi-python@sha256:9378b3ff2fe972ba7904c53350868d2e34e64d17b4a20bb275bb202562eb856f"
+      ]
+    },
+    "TRANSIT_MIGRATE_IMAGE": {
+      "tag": "transit-bi-migrate:13.13.0",
+      "id": "sha256:a4f66c6803b76c7093ad484e431d99efb96ee296f2d153179fad2f4b56dfd150",
+      "repo_digests": [
+        "transit-bi-migrate@sha256:a4f66c6803b76c7093ad484e431d99efb96ee296f2d153179fad2f4b56dfd150"
+      ]
+    }
+  },
+  "artifact_sha256": [
+    {
+      "path": "docker-compose.yml",
+      "sha256": "c7e763ab01a7f9a4c5fac7e04edf9d140cdb4eacda2c57f6a79f226dfdc5768d"
+    },
+    {
+      "path": ".env.example",
+      "sha256": "347016a6b22af12e8c7d85d4e794ed88e30d4e71b0cc4f13b4d462c4d1d1bf6f"
+    },
+    {
+      "path": "requirements-linux-py314.lock",
+      "sha256": "6f79a5a00c77aef41f1a9a31a4cb3844ff8f5b90e99a0c7ce03260ad1778ccc1"
+    },
+    {
+      "path": "infra/docker/Dockerfile",
+      "sha256": "c10c7abf0c603c4de24359d34b53ad872740b9874944b51c855a5b9a0f1e60e0"
+    },
+    {
+      "path": "infra/docker/Flyway.Dockerfile",
+      "sha256": "4dca07ced19aba7d54a01843023377a6c7925f17b3ba405017207606be985587"
+    },
+    {
+      "path": "infra/docker/migrate.py",
+      "sha256": "b80d506cd7fc2e0f4d24a607754410f75f0802bb3c280057f2fc61d654a1fa60"
+    },
+    {
+      "path": "infra/docker/prepare_phase_b.py",
+      "sha256": "b70f0144f8805acb750a6e696cc61c8a56598674df06ad6d4452b9a9c095a368"
+    },
+    {
+      "path": "infra/docker/verify_phase_b.py",
+      "sha256": "be8d39b8453cb0b2b1db51e2fc688331870c9abd864431d6a530f0f6752a45b1"
+    },
+    {
+      "path": "tests/integration/validate_phase_b.py",
+      "sha256": "3a8ec3ec93517454dc33f19a704dbcb69e87316e7dc0c082f0a18d6c1b444490"
+    },
+    {
+      "path": "tests/unit/test_migrations.py",
+      "sha256": "ba50da650f74e7ee778aca42ed23f555d4d793072b598d03122faa5935a0fd42"
+    },
+    {
+      "path": "docs/evidence/phase-b/reconcile_phase.py",
+      "sha256": "8dfebe089ca7fb5b169b57db830cc8b35ac30ce8df70eac58e14cd9aea67f0c9"
+    },
+    {
+      "path": "docs/adr/0010-additive-flyway-adoption.md",
+      "sha256": "a75fdf6ca4dd658576b50e9be0baf2508fee099854944b50ae1254117ad1126e"
+    },
+    {
+      "path": "sql/migrations/V001__schemas.sql",
+      "sha256": "680e20ac3cab5e87935a50da66067594f4cef06915e8ec14fc65695bbac46fd9"
+    },
+    {
+      "path": "sql/migrations/V002__roles.sql",
+      "sha256": "315c42791cfecb6241cd086a0014fb7fb19f6e6bb9d7a24635b3dc2631ca9530"
+    },
+    {
+      "path": "sql/migrations/V003__ops.sql",
+      "sha256": "0d0f2c9fccb25fb46209b29f0f4023780aa8540079735cb5d65d22ed6dac1fa7"
+    },
+    {
+      "path": "sql/migrations/V004__bronze.sql",
+      "sha256": "0c875790e29d6482185052a810bd08a39151da29f2550c31c6ba8c37e5fd8260"
+    },
+    {
+      "path": "sql/migrations/V005__silver.sql",
+      "sha256": "477808ac232f15cbf835b8fce235b3c19e2a3d53028819923920a651182b2405"
+    },
+    {
+      "path": "sql/migrations/V006__dimensional_core.sql",
+      "sha256": "6c35283d5027938a64f3ba9e738b6d5ddd3bf1868cd1205a15a5a13ac13c78c4"
+    },
+    {
+      "path": "sql/migrations/V007__catalogs.sql",
+      "sha256": "f3f8cc5afae2742351d5e6e676c2331f3d28f72c20ba478d2ea7c3289791d7e1"
+    },
+    {
+      "path": "sql/migrations/V008__facts.sql",
+      "sha256": "949e1dcbdaa7fd3e03b96c79f36812fdfaac7bb445986bcb27ad07653a558426"
+    },
+    {
+      "path": "sql/migrations/V009__alerts.sql",
+      "sha256": "b14e3e912d815ec81349bcab7596ee0236ab451d3b29ce904e89a6237a2b0959"
+    },
+    {
+      "path": "sql/migrations/V010__access.sql",
+      "sha256": "760eca550e14efae7e55b4d2210997e3a2969361f033438828f9ce0dc7ffb18a"
+    },
+    {
+      "path": "sql/migrations/V011__alert_contract.sql",
+      "sha256": "b73625ed2e2a20525024cba4f46b02406e4915595a96e4da7263f540d566c27c"
+    }
+  ],
+  "task": "T-022",
+  "objectives": "OB-008",
+  "requirements": "ARQ-001, ARQ-003 a ARQ-005, RNF-002",
+  "verified_scope": "Cuatro servicios Compose declarados, dependencias por salud/migración y volúmenes separados; config y migrador real con todas las versiones aprobados.",
+  "remaining_scope": "Ninguno para el criterio de salida de esta tarea. API/worker quedan en perfil application hasta T-025/T-029; sus arranques no forman parte del criterio T-022.",
+  "artifacts": "docker-compose.yml;infra/docker/migrate.py",
+  "criterion": "Validar `docker compose config` y ejecutar SQL/migrador con todas las migraciones. El arranque de API y worker se comprobará en T-025 y T-029, cuando exista su código."
+}
