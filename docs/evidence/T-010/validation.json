@@ -1,7 +1,7 @@
 {
   "result": "passed",
-  "verified_at_utc": "2026-12-01T22:09:18.516956+00:00",
-  "baseline_commit": "8d7555d585957cb6099dc29629bfb2fbbfb873cd",
+  "verified_at_utc": "2026-12-01T22:12:26.092756+00:00",
+  "baseline_commit": "ad061bf436ca3db8a9671252c0db932de2a2dfe4",
   "command": ".venv/Scripts/python.exe docs/evidence/T-009/verify_catalogs.py",
   "commands": [
     {
@@ -25,7 +25,7 @@
         "pytest",
         "tests/unit",
         "-q",
-        "--basetemp=C:\\Users\\User\\Documents\\Maestría AD\\Cuatrimestre 4\\Tecnicas Av. de Vis. de Datos\\Proyecto Final\\Transit BI\\.cache\\pytest-catalogs-te0xwn32",
+        "--basetemp=C:\\Users\\User\\Documents\\Maestría AD\\Cuatrimestre 4\\Tecnicas Av. de Vis. de Datos\\Proyecto Final\\Transit BI\\.cache\\pytest-catalogs-4xio0tjr",
         "--junitxml=C:\\Users\\User\\Documents\\Maestría AD\\Cuatrimestre 4\\Tecnicas Av. de Vis. de Datos\\Proyecto Final\\Transit BI\\.cache\\catalog-tests.xml"
       ],
       "exit_code": 0
@@ -78,11 +78,11 @@
     },
     {
       "path": "tests/unit/test_catalogs.py",
-      "sha256": "e9579b30876825a2ef35b3fdb46995e3b1c4c3c5ba00b535b89e2ef4d6462426"
+      "sha256": "e40614c9b29a5fc95868c03cde5d3145a89149b0556b8784255b2ceca191008e"
     },
     {
       "path": "docs/evidence/T-010/freeze_catalogs.py",
-      "sha256": "798552b41d0c5b567585adc319e98e4092e6d21159de00a202b9e7eaa9edc8c0"
+      "sha256": "3d079d87ea108f2d9d1c713405f2fb94da6803108604518d46534d68711fd431"
     },
     {
       "path": "docs/evidence/T-010/dictionary-extract.json",
@@ -94,23 +94,23 @@
     },
     {
       "path": "docs/catalog-decisions.md",
-      "sha256": "1b0e0918bc0783da62597904a821ec4cd66d7460ab091c96ff89c8a833f20d31"
+      "sha256": "2c474b5e0e9d9197e59f979be11bc7d5079749340ce95677b50c17836f6e2b7c"
     },
     {
       "path": "infra/docker/config/catalogs/payment_type.json",
-      "sha256": "d57af7e3454160b891212b747ba75f7166504eaee4e435cfaa8097941622909e"
+      "sha256": "8d877bd0e5d1d02d33fcae731d88580ede71d0daed8d867698606186652527eb"
     },
     {
       "path": "infra/docker/config/catalogs/RatecodeID.json",
-      "sha256": "b526058a14f03c5d21bd5493f1fcaf3e7eb4529a068a57ca0af56bc0508e2733"
+      "sha256": "6c9e4ce33153a804710cd065d8a84572cf9d46aba6e8028947c690bba0a7429f"
     },
     {
       "path": "infra/docker/config/catalogs/store_and_fwd_flag.json",
-      "sha256": "8c9ebcde7f5c2110954cdf9c296d5e66f52ca35769644c9d43c32fdd81258633"
+      "sha256": "8c185582663a7b59f3eb368df4118597fe019f293d80c6a204a1006326af09b5"
     },
     {
       "path": "infra/docker/config/catalogs/VendorID.json",
-      "sha256": "628a66712874bb1ac11a4333c87495ffd2988fd48723ef6b7b58dc7710137640"
+      "sha256": "c1124702bc4c28e958e25c90557dd129792ff90b11fe93daf39a6f9906d1254a"
     }
   ],
   "limits": [

@@ -7,6 +7,9 @@ sin muestreo ni categorías truncadas. Las cuatro configuraciones bajo
 `infra/docker/config/catalogs/` conservan código, etiqueta, conteo observado,
 estado de validación y hashes del perfil y del diccionario. Los códigos no
 observados pero definidos por la fuente tienen conteo cero.
+El hash del perfil JSON usa UTF-8 con finales LF, explícito en cada catálogo,
+para conservar identidad entre checkouts LF/CRLF. El XLSX y el CSV se comparan
+por hash de sus bytes originales, sin normalización.
 
 ## Fuente y validez temporal
 

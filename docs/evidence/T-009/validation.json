@@ -1,7 +1,7 @@
 {
   "result": "passed",
-  "verified_at_utc": "2026-12-01T22:09:18.516956+00:00",
-  "baseline_commit": "8d7555d585957cb6099dc29629bfb2fbbfb873cd",
+  "verified_at_utc": "2026-12-01T22:12:26.092756+00:00",
+  "baseline_commit": "ad061bf436ca3db8a9671252c0db932de2a2dfe4",
   "command": ".venv/Scripts/python.exe docs/evidence/T-009/verify_catalogs.py",
   "commands": [
     {
@@ -25,7 +25,7 @@
         "pytest",
         "tests/unit",
         "-q",
-        "--basetemp=C:\\Users\\User\\Documents\\Maestría AD\\Cuatrimestre 4\\Tecnicas Av. de Vis. de Datos\\Proyecto Final\\Transit BI\\.cache\\pytest-catalogs-te0xwn32",
+        "--basetemp=C:\\Users\\User\\Documents\\Maestría AD\\Cuatrimestre 4\\Tecnicas Av. de Vis. de Datos\\Proyecto Final\\Transit BI\\.cache\\pytest-catalogs-4xio0tjr",
         "--junitxml=C:\\Users\\User\\Documents\\Maestría AD\\Cuatrimestre 4\\Tecnicas Av. de Vis. de Datos\\Proyecto Final\\Transit BI\\.cache\\catalog-tests.xml"
       ],
       "exit_code": 0
@@ -85,7 +85,7 @@
     },
     {
       "path": "docs/evidence/T-009/verify_catalogs.py",
-      "sha256": "1d3afd57a117979e3427c241d6687b76af18933d161e3f0416355687d06c7ae0"
+      "sha256": "f2d9d85409ecebe2a51245c2314929933c6f4233067e118589f7b7526e454f89"
     }
   ],
   "limits": [

@@ -71,7 +71,9 @@ def catalogs(profile, source):
                             "observed_rows": column["categories"].get(code, 0)})
         assert set(column["categories"]) <= set(labels)
         result[field] = {"catalog_version": "codes-2024-v1", "field": field, "period": "2024-01",
-                         "source_sha256": source["sha256"], "profile_sha256": hashlib.sha256((ROOT / "docs/evidence/T-007/profile.json").read_bytes()).hexdigest(),
+                         "source_sha256": source["sha256"],
+                         "profile_sha256": hashlib.sha256((ROOT / "docs/evidence/T-007/profile.json").read_text(encoding="utf-8").encode("utf-8")).hexdigest(),
+                         "profile_hash_encoding": "UTF-8 with LF line endings",
                          "entries": entries, "null_rows": column["null_count"],
                          "null_policy": "-1 in dimensional codes; NULL warning for store_and_fwd_flag",
                          "unrecognized_policy": "WARN; preserve nonnull code, generic label Codigo N; never substitute -1 for an unknown nonnull code"}

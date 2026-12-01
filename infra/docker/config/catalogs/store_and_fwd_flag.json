@@ -3,7 +3,8 @@
   "field": "store_and_fwd_flag",
   "period": "2024-01",
   "source_sha256": "593c5acf1ef458464af61913d52b5fa467dc321252c2ba989e5e4bd41ef5c77b",
-  "profile_sha256": "caf95e573140a04157072e5da019563bd7db15c0c2381b4e9541a2a0a36dc082",
+  "profile_sha256": "3770fa468525ad22303e72d010709ebb0cae57b4de61513c35a27ef6304a283f",
+  "profile_hash_encoding": "UTF-8 with LF line endings",
   "entries": [
     {
       "code": "N",

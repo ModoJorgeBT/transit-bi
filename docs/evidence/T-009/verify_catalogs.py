@@ -49,7 +49,7 @@ def main():
     for path in paths:
         catalog = json.loads(path.read_text(encoding="utf-8"))
         assert catalog["source_sha256"] == source["sha256"]
-        assert catalog["profile_sha256"] == sha("docs/evidence/T-007/profile.json")
+        assert catalog["profile_sha256"] == hashlib.sha256((ROOT / "docs/evidence/T-007/profile.json").read_text(encoding="utf-8").encode("utf-8")).hexdigest()
         assert sum(e["observed_rows"] for e in catalog["entries"]) + catalog["null_rows"] == profile["rows_profiled"]
     cache = ROOT / ".cache"
     temporary = Path(tempfile.mkdtemp(prefix="pytest-catalogs-", dir=cache)).resolve()

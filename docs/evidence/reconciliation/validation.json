@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-12-01T22:09:31.226430+00:00",
+  "verified_at_utc": "2026-12-01T22:12:26.534532+00:00",
   "date_local": "2026-12-01",
   "command": ".\\.venv\\Scripts\\python.exe docs/evidence/reconciliation/reconcile.py",
   "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
@@ -289,8 +289,8 @@
     "docs/evidence/T-006/validation.json": "dda35a5284289421a370624b8b132c25934969024d8f6d8f0df51d5b8756c1b9",
     "docs/evidence/T-007/validation.json": "a1dc1422d11ef60acbf7218a08578ea1eb8468862e82a6fd61049b0767c7e71e",
     "docs/evidence/T-008/validation.json": "9bd39e2887c30844128a49364c569a83859d5ee166c3678cd20648310f45b668",
-    "docs/evidence/T-009/validation.json": "649635315eefdd311f162829593c6c52449fc382236ba5953141ed4ed6972e5a",
-    "docs/evidence/T-010/validation.json": "01ec9864cf4ff98b53801d4b16658b14612b0429a1eba2e28f1b41459384a786",
+    "docs/evidence/T-009/validation.json": "17611c5bb87d300045b308ec2df2a089591e1492667baa40105e0dd3b66903a5",
+    "docs/evidence/T-010/validation.json": "7b734dc28a8146ff20cb9d49adf0ee8d7c696b00f6c9843ed597d1ab56f28793",
     "docs/evidence/agent-profiles/validation.json": "29dd961236ca78fa38393b4f8b2168820e2a114d2fa5e5ec785336cb071dd4b8",
     "docs/evidence/bronze/validation.json": "af7f619e738698c5b12a0789ae972028e98d5b6aa440f33b97848b96960df886",
     "docs/evidence/gold/bootstrap.json": "450f4e7b023f3a28ab3adf32d258896b2f4fdd0d1d140b87f2367d24bd16b9c3",

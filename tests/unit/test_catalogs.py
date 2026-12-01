@@ -72,3 +72,10 @@ def test_catalog_generation_matches_frozen_files(tmp_path):
     changed.write_bytes(b"synthetic changed source")
     with pytest.raises(ValueError, match="Fuente cambió"):
         module.extract(changed)
+    # Un checkout Windows puede convertir LF a CRLF; el perfil semántico es igual.
+    normalized = module.catalogs(profile, source)
+    copied = tmp_path / "docs/evidence/T-007/profile.json"
+    copied.parent.mkdir(parents=True)
+    copied.write_bytes(Path("docs/evidence/T-007/profile.json").read_text(encoding="utf-8").replace("\n", "\r\n").encode("utf-8"))
+    module.ROOT = tmp_path
+    assert module.catalogs(profile, source) == normalized
