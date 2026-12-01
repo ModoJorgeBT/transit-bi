@@ -17,7 +17,7 @@ def test_render_is_deterministic_and_references_canonical_sql():
     runner = module()
     first = runner.render()
     assert first == runner.render()
-    assert [x["version"] for x in first] == list(range(1, 12))
+    assert [x["version"] for x in first] == list(range(1, 15))
     location = runner.ROOT / ".cache/flyway/sql"
     assert "CREATE OR ALTER PROCEDURE silver.usp_build" in (location / "V005__silver.sql").read_text(encoding="utf-8")
     assert "CREATE OR ALTER PROCEDURE gold.usp_build" in (location / "V006__dimensional_core.sql").read_text(encoding="utf-8")

@@ -1,0 +1,10 @@
+{
+  "quality_version": "quality-v1",
+  "rejection_threshold_percent": 5,
+  "duration_max_seconds": 86400,
+  "passengers_minimum": 1,
+  "passengers_maximum": 6,
+  "extreme_distance_miles": 200,
+  "amount_tolerance_usd": "0.02",
+  "policy": "Changes require a new quality version and human approval"
+}
