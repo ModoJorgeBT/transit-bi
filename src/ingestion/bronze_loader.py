@@ -14,6 +14,23 @@ ALIASES = {"VendorID":"vendor_id","tpep_pickup_datetime":"pickup_at","tpep_dropo
 
 
 def rows_from_batch(batch):
+    if any(str(field.type)=='timestamp[ns]' for field in batch.schema):
+        # Preserve exact ns ticks regardless of whether pandas happens to be
+        # installed. This also keeps content hashes identical across runtimes.
+        rows=[]
+        for index in range(batch.num_rows):
+            row={}
+            for name,column in zip(batch.schema.names,batch.columns,strict=True):
+                scalar=column[index]
+                if str(column.type)=='timestamp[ns]':
+                    row[name]=f"unrepresentable:{scalar.cast('int64').as_py()}:timestamp[ns]" if scalar.is_valid else None
+                else:
+                    try:
+                        row[name]=scalar.as_py()
+                    except (OverflowError,ValueError):
+                        row[name]=f"unrepresentable:{scalar.cast('int64').as_py()}:{column.type}"
+            rows.append(row)
+        return rows
     try:
         return batch.to_pylist()
     except (OverflowError,ValueError):

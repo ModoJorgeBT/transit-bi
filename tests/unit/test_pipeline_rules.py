@@ -40,6 +40,18 @@ def test_local_seconds_count_boundaries():
     assert canonicalize(row)['pickup_at'] is None
 
 
+def test_arrow_nanoseconds_without_pandas_keep_exact_hash_and_round_storage():
+    import pyarrow as pa
+    from ingestion.bronze_loader import rows_from_batch
+    from data_quality.duplicates import record_hash
+    ticks=1704067200123456500
+    batch=pa.record_batch([pa.array([ticks,ticks+1],type=pa.timestamp('ns'))],names=['tpep_pickup_datetime'])
+    rows=rows_from_batch(batch)
+    assert record_hash(rows[0])!=record_hash(rows[1])
+    assert canonicalize(rows[0])['pickup_at']==datetime(2024,1,1,0,0,0,123457)
+    assert canonicalize(rows[1])['pickup_at']==datetime(2024,1,1,0,0,0,123457)
+
+
 @pytest.mark.parametrize("changes,expected", [
     ({'tpep_pickup_datetime':None},'DQ-001'),
     ({'tpep_dropoff_datetime':datetime(2024,1,15,8)},'DQ-002'),

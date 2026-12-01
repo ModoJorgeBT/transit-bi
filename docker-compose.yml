@@ -47,6 +47,7 @@ services:
 
   api:
     profiles: [application]
+    restart: unless-stopped
     image: ${TRANSIT_PYTHON_IMAGE:-transit-bi-python:phase-b}
     build:
       context: .
@@ -77,6 +78,7 @@ services:
 
   worker:
     profiles: [application]
+    restart: unless-stopped
     image: ${TRANSIT_PYTHON_IMAGE:-transit-bi-python:phase-b}
     command: [python, -m, monitoring.worker]
     environment:

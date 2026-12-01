@@ -1,8 +1,9 @@
 """T-035 / DAT-010..015: SQL-compatible decimal and local second boundaries."""
 
-from datetime import datetime
+from datetime import datetime, timedelta
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP, localcontext
 import math
+import re
 
 MONEY = ("fare_amount", "extra", "mta_tax", "tip_amount", "tolls_amount", "improvement_surcharge", "total_amount", "congestion_surcharge", "airport_fee")
 RENAMES = {"VendorID": "vendor_id", "tpep_pickup_datetime": "pickup_at", "tpep_dropoff_datetime": "dropoff_at", "trip_distance": "distance_miles", "RatecodeID": "rate_code", "PULocationID": "pickup_zone_id", "DOLocationID": "dropoff_zone_id", "Airport_fee": "airport_fee"}
@@ -33,6 +34,16 @@ def integer_value(value, bits):
 
 
 def local_datetime(value):
+    # Arrow refuses sub-microsecond ns scalars without pandas. The batch reader
+    # retains their exact integer representation for hashing; round once to the
+    # declared datetime2(6) storage precision without adding a timezone.
+    if isinstance(value,str):
+        match=re.fullmatch(r'unrepresentable:(-?\d+):timestamp\[ns\]',value)
+        if match:
+            try:
+                value=datetime(1970,1,1)+timedelta(microseconds=(int(match[1])+500)//1000)
+            except OverflowError:
+                return None
     return value if isinstance(value, datetime) and value.tzinfo is None and 1 <= value.year <= 9999 else None
 
 

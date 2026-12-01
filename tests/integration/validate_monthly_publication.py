@@ -46,7 +46,8 @@ def main():
         assert before==after
         assert cursor.execute("SELECT COUNT(*) FROM ops.Publication WHERE service='yellow' AND period='20240101' AND is_active=1").fetchone()[0]==1
         assert cursor.execute('SELECT COUNT_BIG(*) FROM silver.QualityIssue WHERE run_id=?',result[1]).fetchone()[0]>=result[5]
-        report={'result':'passed','verified_at_utc':datetime.now(timezone.utc).isoformat(),'command':'python tests/integration/validate_monthly_publication.py','job_id':job_id,'snapshot_id':str(result[0]),'run_id':str(result[1]),'received':result[2],'accepted':result[3],'rejected':result[4],'observed':result[5],'code_commit':result[6],'quality_rows':quality[0],'trip_snapshot_rows':trips,'before_gold':list(map(str,before)),'after_gold':list(map(str,after)),'active_snapshots':1,'worker_dispatch_real':True}
+        attempts=cursor.execute('SELECT attempts FROM ops.Job WHERE job_id=?',job_id).fetchone()[0]
+        report={'result':'passed','verified_at_utc':datetime.now(timezone.utc).isoformat(),'command':'python tests/integration/validate_monthly_publication.py','job_id':job_id,'snapshot_id':str(result[0]),'run_id':str(result[1]),'received':result[2],'accepted':result[3],'rejected':result[4],'observed':result[5],'code_commit':result[6],'quality_rows':quality[0],'trip_snapshot_rows':trips,'before_gold':list(map(str,before)),'after_gold':list(map(str,after)),'active_snapshots':1,'worker_dispatch_real':True,'job_attempts':attempts,'lease_recovery_exercised':attempts>1}
     (ROOT/'docs/evidence/pipeline/monthly-publication.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(report),flush=True)
 
