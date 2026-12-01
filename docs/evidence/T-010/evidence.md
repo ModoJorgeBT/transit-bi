@@ -23,3 +23,9 @@ proveniencia; el XLSX binario permanece ignorado en `.cache/`. El generador es
 `python docs/evidence/T-009/verify_catalogs.py`; registra resultados y hashes
 en [validation.json](validation.json), además de ejecutar pruebas sintéticas
 de cobertura, desconocidos y conservación de claves.
+
+La misma versión de código pasó CI real con 186 pruebas, lint, build y escaneo
+de secretos: [run 46757680093](https://github.com/ModoJorgeBT/transit-bi/actions/runs/46757680093).
+Resultado y artefactos sanitizados registrados en
+[T-009/github-run.json](../T-009/github-run.json) y
+[su resumen](../T-009/github-artifact-summary.json).

@@ -1,0 +1,35 @@
+{
+  "result": "passed",
+  "run_id": 46757680093,
+  "head_sha": "2ca0a919ac71bc48b5033012710fd31ca0c7e50a",
+  "tasks": [
+    "T-009",
+    "T-010"
+  ],
+  "unit_tests_passed": 186,
+  "secrets_scan": {
+    "verified_at_utc": "2026-12-01T22:16:22.651833+00:00",
+    "scanner": "Gitleaks 8.30.1",
+    "result": "passed",
+    "history_findings": 0,
+    "candidate_findings": 0,
+    "positive_control_detected": true,
+    "candidate_files": 253,
+    "redaction": "100%",
+    "secret_values_logged": false
+  },
+  "artifact_sha256": [
+    {
+      "path": "secrets-summary.json",
+      "sha256": "648a79a297284fce047710106de968ebf43d80ebb06c23127c00f85048c6f7ec"
+    },
+    {
+      "path": "unit-tests.xml",
+      "sha256": "728f6f962ff1d8d2f7280758bba11712e8f090cc171c2dbfcd44e8931671cdaf"
+    }
+  ],
+  "commands": [
+    "gh run view 46757680093 --json headSha,conclusion,status,url,createdAt,updatedAt,jobs",
+    "gh run download 46757680093 --dir .cache/ci-run-46757680093"
+  ]
+}

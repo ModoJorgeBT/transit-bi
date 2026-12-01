@@ -37,3 +37,10 @@ Pruebas sintéticas, comandos, versiones, hashes y resultado reproducible se
 registran en [validation.json](validation.json). Verificador común:
 `python docs/evidence/T-009/verify_catalogs.py`. La descarga es explícita y
 separada; el verificador usa la copia oficial adquirida y no necesita red/SQL.
+
+CI real del código final: [run 46757680093](https://github.com/ModoJorgeBT/transit-bi/actions/runs/46757680093),
+commit `2ca0a919ac71bc48b5033012710fd31ca0c7e50a`, 186 pruebas aprobadas,
+lint, build y escaneo de secretos/control positivo aprobados. Registro:
+[github-run.json](github-run.json), [resumen de artefactos](github-artifact-summary.json).
+Este commit de código es la referencia de CI; el registro documental posterior
+conserva ese resultado sin atribuirle nuevas pruebas funcionales.
