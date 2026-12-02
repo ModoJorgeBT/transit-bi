@@ -1,0 +1,180 @@
+{
+  "result": "passed",
+  "verified_at_utc": "2026-12-02T00:31:07.788674+00:00",
+  "baseline_commit": "30c10ca913d51c10c34c107bf272af47b921c989",
+  "runtime_commit": "30c10ca913d51c10c34c107bf272af47b921c989",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "sql_server": "SQL Server 2022 (Docker)",
+  "odbc": "Microsoft ODBC Driver 18",
+  "unit_tests_passed": 284,
+  "real_sql_server": true,
+  "integration_checks": 70,
+  "command": "python docs/evidence/api-anomalies/close_tasks.py",
+  "executed_commands": [
+    "python tests/integration/api/test_data_contracts.py",
+    "python tests/integration/api/test_metric_oracle.py",
+    "python tests/integration/api/test_analyses.py",
+    "python infra/docker/verify_api_anomalies_runtime.py",
+    "python -m pytest tests/unit -q --basetemp=.cache/pytest-api-anomalies-final-2 --junitxml=.cache/api-anomalies-unit.xml",
+    "python -m ruff check src tests infra"
+  ],
+  "input_evidence": [
+    {
+      "path": "docs/evidence/api-anomalies/api-data.json",
+      "sha256": "cb800a82e82a6fcebf24ccc98ac56cf3446959e758086c42642791041377f0ae"
+    },
+    {
+      "path": "docs/evidence/api-anomalies/metric-oracle.json",
+      "sha256": "046f5aab23858a9a036bfae81c2c73aab776ebd765a3f2fc2f8ec7a410d39c72"
+    },
+    {
+      "path": "docs/evidence/api-anomalies/analyses.json",
+      "sha256": "58d3e5f676ecace1db475666316304e46b2482d02b81a9027dcf084a758b314c"
+    },
+    {
+      "path": "docs/evidence/api-anomalies/runtime.json",
+      "sha256": "4fd3c7f5439c8daf6ddb7f6bc95d89f215e42b9bfc08f65c2eedd090be41dcc0"
+    },
+    {
+      "path": "docs/evidence/api-anomalies/unit-tests.json",
+      "sha256": "0dcc2980931f4b7daa7bccdc7f5cfc869212fafad5c2af89fdb8f86ff2040a34"
+    }
+  ],
+  "artifact_sha256": [
+    {
+      "path": "docker-compose.yml",
+      "sha256": "d7e71bad6fa6c3fc0d071acddec4415191bcccce4bd067875d1ce95b19dbb45f"
+    },
+    {
+      "path": "docs/adr/0012-api-deterministic-analysis.md",
+      "sha256": "627d6c13c3329b9fce15c323e36b09d04585c75fdafd21e09e362cda666894dd"
+    },
+    {
+      "path": "docs/data_dictionary/contracts/anomaly-config.schema.json",
+      "sha256": "ce6510e7269073e40f6cfa7599e86fb8f8de30ee2790858accd3d23dfafd4ed1"
+    },
+    {
+      "path": "docs/data_dictionary/contracts/openapi.json",
+      "sha256": "0bf669f9f676641842a8df16608482e9dc0725b22b76109c85db4e0d752a17d1"
+    },
+    {
+      "path": "infra/docker/Dockerfile",
+      "sha256": "10966ebe5ac881592f39e21706d5b323c1f99d3cc088a7d4a995e2ca7d4f4b71"
+    },
+    {
+      "path": "infra/docker/config/anomaly-v1.json",
+      "sha256": "33914abafd5f724b3d5bd649ec6bccda2ef430baaaff04f74d575019b0d69c4f"
+    },
+    {
+      "path": "infra/docker/verify_api_anomalies_runtime.py",
+      "sha256": "a9d92851159eb389a42dea40e29c58a14a17efc904573e8c7cf91bbdc35f1ee8"
+    },
+    {
+      "path": "sql/migrations/V015__api_analysis.sql",
+      "sha256": "88d6367f4aa59fb69a7ebf0ee39288eaf4f68a977a3d6549ec2ae5feda0d03f4"
+    },
+    {
+      "path": "src/api/__init__.py",
+      "sha256": "507c54d7f71b53d9152ffa2e63a1729edeb2f085867641a98129fe6a1e82d764"
+    },
+    {
+      "path": "src/api/app.py",
+      "sha256": "9975909590f23b607a71241eb892e464cd65a50d0fae49abb17b195a015d6648"
+    },
+    {
+      "path": "src/api/errors.py",
+      "sha256": "3ff41f747a41f77597f26bb9a0e9cd98f016338d59bfd61123845c6ae1ae8eaf"
+    },
+    {
+      "path": "src/api/pagination.py",
+      "sha256": "bcf0dd837dfdff6888a0d8b4ff5682de851a02d8c9f30ae0cae77aa1b8fd59c8"
+    },
+    {
+      "path": "src/api/repository.py",
+      "sha256": "8795d9343e8dc42d407265a8c1d9f5f0a5a2b2cb4432ffbd4b11ba992661e246"
+    },
+    {
+      "path": "src/api/routes/__init__.py",
+      "sha256": "7d7c13818546aa397d7c502d63dba6f342caeedf921a891bd8289a49122a4f95"
+    },
+    {
+      "path": "src/api/routes/data.py",
+      "sha256": "ff9c41049795ae55df5c679928f5a21e7c8d7fcf601c39b5b9357870930e21f6"
+    },
+    {
+      "path": "src/api/schemas.py",
+      "sha256": "b7b1b1119091bca1d3223a539f1ed1409c6e377eebb8eb4f95154afcdcef89a4"
+    },
+    {
+      "path": "src/api/security.py",
+      "sha256": "5507368a83985e9483bda82566fc567e6ab03aeef968c8fc462f5ffef52e5350"
+    },
+    {
+      "path": "src/api/settings.py",
+      "sha256": "ee24391713bf846321232ed4faf4cafec1f28054b25b02977a824e46db6e54be"
+    },
+    {
+      "path": "src/monitoring/anomalies/__init__.py",
+      "sha256": "3eb06673277f67b7e0756d594e7207be737745d3fbbbcd48db3a13f906754f99"
+    },
+    {
+      "path": "src/monitoring/anomalies/amount.py",
+      "sha256": "045315bd97716139ef09e077c6809b07a37ebcffe7798aeb3feacc7c5976d8de"
+    },
+    {
+      "path": "src/monitoring/anomalies/config.py",
+      "sha256": "512bc80ae9cd4c9e41c47fe29f6beb40e82504dec07af8231dc7552bab2841b6"
+    },
+    {
+      "path": "src/monitoring/anomalies/demand.py",
+      "sha256": "d1bdc081a29cb6883289761f736977c2ff68b0d4d98743e46b19b8f1e807b8c5"
+    },
+    {
+      "path": "src/monitoring/anomalies/duration.py",
+      "sha256": "723b71da8c1733e8e7c807372ce9cc3660a18090be5bf5ff038de195faf96c36"
+    },
+    {
+      "path": "src/monitoring/anomalies/pipeline.py",
+      "sha256": "d688d50682f4ffeccdca614ad7e2a8fd3a2159f7f89590957606c473a4da5674"
+    },
+    {
+      "path": "src/monitoring/anomalies/reference.py",
+      "sha256": "3fb358f80dc97b7920f9dd051f10177e17ddaf3986856173a713e997652e6e36"
+    },
+    {
+      "path": "src/monitoring/anomalies/statistics.py",
+      "sha256": "463060ac39cde04b2af6783d4e5a2802bd4a0e239786b2ecc1023daeebb97472"
+    },
+    {
+      "path": "src/monitoring/worker.py",
+      "sha256": "d4ea107e8ccf3531452f1110c13494ef5493569344d5d1acb285f55eba323f39"
+    },
+    {
+      "path": "tests/integration/api/test_analyses.py",
+      "sha256": "6700d643af18c19905d61c9ca336831d18d4100ca3363e6f36068ae4b6f76459"
+    },
+    {
+      "path": "tests/integration/api/test_data_contracts.py",
+      "sha256": "5a01684db9dd2ed6c2a4afd3e7fa7aa5fdff2e6566c35db99a0cec97d2e6c046"
+    },
+    {
+      "path": "tests/integration/api/test_metric_oracle.py",
+      "sha256": "eee06574d19db7b5ea59e0b052faec4ea1409424bc4e9ba949d363e28e3ee5c3"
+    },
+    {
+      "path": "tests/unit/test_anomalies.py",
+      "sha256": "b9eac9178d74ba0b6c8907d36cb5fd53561558364b27453b92cc02d1d6548c2b"
+    },
+    {
+      "path": "tests/unit/test_api_contracts.py",
+      "sha256": "927549a958fab8d8c48696c4a2f4fbaf6b65e63bee38d909d46fb6952515591c"
+    }
+  ],
+  "task": "T-059",
+  "objectives": "OB-006, OB-007",
+  "requirements": "DW-012 a DW-013, AN-012 a AN-014, IA-012, PR-008 a PR-009",
+  "verified_scope": "2232 evaluaciones: normales/anómalas/no evaluables; tres alertas únicas; reanálisis reutiliza, configuración separa identidad, fallo tras lote revierte todo y conserva snapshot.",
+  "remaining_scope": "Ninguno para su criterio de salida. Plantilla determinista identificada; proveedor LLM/budget/revisión semántica T-062–068 y benchmark mensual T-082 siguen pendientes.",
+  "artifacts": "src/monitoring/anomalies/pipeline.py;sql/migrations/V015__api_analysis.sql;tests/integration/api/test_analyses.py",
+  "criterion": "Reanálisis idéntico no duplica; configuración distinta separa análisis; normales/no evaluables visibles; alerta guarda referencias y umbrales."
+}

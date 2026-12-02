@@ -1,11 +1,14 @@
-# EV-T-041 ? Silver, avance parcial
+# T-041 — verificada
 
-- Objetivos: OB-002, OB-004.
-- Requisitos: DAT-018, DQ-014; spec.md 3.0.0.
-- Fecha UTC: 2026-12-01T18:54:49.313024+00:00.
-- Artefactos y hashes: [artifacts.json](../silver/artifacts.json).
-- Entrada real: file_id=1, enero 2024, hash c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510.
-- Resultado: 2964624 filas conservadas, 2963720 elegibles, 904 rechazadas.
-- Pruebas: PR-003/PR-004 parcialmente; 34 casos sint?ticos y 19 comprobaciones reales. Ver [informe](../silver/README.md), [casos](../silver/rule-tests.json), [validaci?n](../silver/validation.json).
-- Criterios relacionados: CA-002 parcialmente. No cierra Gold, toda la suite de CI, migraciones o requisitos adicionales de plataforma.
-- Estado: en_curso; no se declara terminada la tarea completa del plan. Los comandos y l?mites est?n en el informe.
+Objetivos: OB-002. Requisitos: DAT-018, DQ-014, RF-008.
+
+Compuerta exacta 5 %/>5 % en Python y SQL, failed/quality_gate_failed y diagnóstico persistidos; publicación anterior intacta.
+
+Límite: El umbral sigue en 5 %; modificarlo requiere nueva versión y decisión humana.
+
+Criterio: Fixtures con 5 % pasan y con más de 5 % fallan; resultado y diagnóstico persistidos; ninguna publicación parcial.
+
+Comandos, fecha, versiones, commit base y hashes en [validation.json](validation.json).
+Pruebas comunes: [pipeline](../pipeline/integration.json), [mensual](../pipeline/monthly-ingestion.json), [oráculo](../pipeline/metric-oracle.json), [runtime](../pipeline/runtime.json), [readiness](../pipeline/readiness.json).
+261 unitarias y 45 controles SQL aprobados; 25 controles de vistas.
+Originales y Gold mensual conservados. Decisión: [ADR-0011](../../adr/0011-modular-pipeline-adoption.md).

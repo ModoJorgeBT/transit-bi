@@ -1,15 +1,14 @@
-# EV-T-033 ? avance parcial
+# T-033 — verificada
 
-- Fecha UTC de validaci?n: 2026-12-01T18:35:42.484242+00:00.
-- Objetivos: OB-001, OB-002.
-- Requisitos relacionados: RF-002, RF-008, RNF-004.
-- C?digo/artefactos: src/dw.py; tests/integration/validate_bronze.py.
-- Identificaci?n del c?digo: hashes en [artifacts.json](../bronze/artifacts.json); sin afirmar commit.
-- Verificaci?n sobre SQL Server real: [informe](../bronze/README.md), [bootstrap](../bronze/bootstrap.json), [validaci?n](../bronze/validation.json).
-- Entrada: Parquet enero 2024, SHA-256 c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510, file_id=1.
-- Resultado obtenido: 2964624 filas; 18 comprobaciones aprobadas; reingesta sin filas/ejecuciones nuevas.
-- Suites PR relacionadas: PR-002/PR-004 parcialmente; no se afirma completar todos sus casos.
-- Criterios relacionados: CA-001, CA-002 y CA-003 parcialmente, sin cierre de aceptaci?n.
-- Estado: en_curso. Parquet completo cargado y validado; cat?logo, checkpoints y worker contractuales pendientes.
+Objetivos: OB-001, OB-002. Requisitos: RF-002, RNF-004, DAT-004, DW-002 a DW-003.
 
-Los comandos reproducibles, versiones y l?mites constan en el informe. No se registra esta evidencia como cierre de tarea ni como cumplimiento completo del contrato SDD.
+Carga modular con checkpoint y hash, reinicio sin duplicar y lote acotado; fuente mensual completa comparada en las 19 columnas; catálogo de 265 zonas versionado.
+
+Límite: Se adopta el núcleo existente; esta verificación no obliga a reconstruir Silver/Gold del mes.
+
+Criterio: Tamaño máximo de bloque verificado; original coincide con Bronze; reiniciar una fase no duplica archivo/fila.
+
+Comandos, fecha, versiones, commit base y hashes en [validation.json](validation.json).
+Pruebas comunes: [pipeline](../pipeline/integration.json), [mensual](../pipeline/monthly-ingestion.json), [oráculo](../pipeline/metric-oracle.json), [runtime](../pipeline/runtime.json), [readiness](../pipeline/readiness.json).
+261 unitarias y 45 controles SQL aprobados; 25 controles de vistas.
+Originales y Gold mensual conservados. Decisión: [ADR-0011](../../adr/0011-modular-pipeline-adoption.md).

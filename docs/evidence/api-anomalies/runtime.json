@@ -1,0 +1,31 @@
+{
+  "result": "passed",
+  "verified_at_utc": "2026-12-02T00:26:49.995133+00:00",
+  "code_commit": "30c10ca913d51c10c34c107bf272af47b921c989",
+  "command": "python infra/docker/verify_api_anomalies_runtime.py",
+  "migrations": 15,
+  "images": {
+    "TRANSIT_PYTHON_IMAGE": "sha256:a90d0d723e5e942691b297baf5b39f2ed9c369b3a9927237f71c747864a8a24d",
+    "TRANSIT_MIGRATE_IMAGE": "sha256:678155b06c708f6332a5736130f4aadab760ea9f83a969856635d77e91a8d234"
+  },
+  "before": {
+    "bronze": 2964624,
+    "silver": 2964624,
+    "gold": 2963720,
+    "signed_total": "79411248.8500"
+  },
+  "after": {
+    "bronze": 2964624,
+    "silver": 2964624,
+    "gold": 2963720,
+    "signed_total": "79411248.8500"
+  },
+  "api_ready": 200,
+  "unauthenticated": 401,
+  "authenticated_publication": 200,
+  "authenticated_metrics": 200,
+  "snapshot_id": "d0c49243-cb28-4253-867d-8f69161c1bdb",
+  "accepted_trips": 2963720,
+  "worker_running": true,
+  "secrets_logged": false
+}

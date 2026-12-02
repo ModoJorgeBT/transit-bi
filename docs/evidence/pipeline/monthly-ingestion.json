@@ -1,0 +1,164 @@
+{
+  "result": "passed",
+  "verified_at_utc": "2026-12-01T23:25:07.498603+00:00",
+  "command": "python tests/integration/validate_monthly_ingestion.py",
+  "rows": 2964624,
+  "file_id": 1,
+  "source_file_id": "9933d638-ab5b-4c52-9ba0-48e31916fa4a",
+  "maximum_batch_rows": 10000,
+  "checkpoint": {
+    "file_id": 1,
+    "rows": 2964624,
+    "maximum_batch_rows": 10000,
+    "batches": 297,
+    "resumed_from": 0
+  },
+  "repeated_load_batches": 0,
+  "compared_columns": 19,
+  "mismatch_rows": 0,
+  "versioned_zones": 265,
+  "catalog_version": "zones-sha256-1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed",
+  "source_provenance": "official_download",
+  "before_gold": [
+    "2963720",
+    "79411248.8500"
+  ],
+  "after_gold": [
+    "2963720",
+    "79411248.8500"
+  ],
+  "all_raw_files_unchanged": true,
+  "stage": {
+    "event": "stage_finished",
+    "phase": "monthly_bronze",
+    "rows": 2964624,
+    "elapsed_seconds": 463.7020117000211,
+    "peak_memory_bytes": 164564992,
+    "error_code": null,
+    "source_file_id": "9933d638-ab5b-4c52-9ba0-48e31916fa4a"
+  },
+  "manifest": {
+    "manifest_version": "source-manifest-v1",
+    "data_contract_version": "yellow-2024-v1",
+    "spec_version": "5.0.0",
+    "source_file_id": "9933d638-ab5b-4c52-9ba0-48e31916fa4a",
+    "source_type": "yellow_trips",
+    "service": "yellow",
+    "period": "2024-01",
+    "file_name": "yellow_tripdata_2024-01.official.c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510.parquet",
+    "source_mode": "official",
+    "provenance": "official_download",
+    "source_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
+    "bytes": 49961641,
+    "sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+    "acquired_at_utc": "2026-12-01T23:07:10.078498Z",
+    "expected_rows": 2964624,
+    "physical_schema": [
+      {
+        "name": "VendorID",
+        "arrow_type": "int32",
+        "nullable": true
+      },
+      {
+        "name": "tpep_pickup_datetime",
+        "arrow_type": "timestamp[us]",
+        "nullable": true
+      },
+      {
+        "name": "tpep_dropoff_datetime",
+        "arrow_type": "timestamp[us]",
+        "nullable": true
+      },
+      {
+        "name": "passenger_count",
+        "arrow_type": "int64",
+        "nullable": true
+      },
+      {
+        "name": "trip_distance",
+        "arrow_type": "double",
+        "nullable": true
+      },
+      {
+        "name": "RatecodeID",
+        "arrow_type": "int64",
+        "nullable": true
+      },
+      {
+        "name": "store_and_fwd_flag",
+        "arrow_type": "large_string",
+        "nullable": true
+      },
+      {
+        "name": "PULocationID",
+        "arrow_type": "int32",
+        "nullable": true
+      },
+      {
+        "name": "DOLocationID",
+        "arrow_type": "int32",
+        "nullable": true
+      },
+      {
+        "name": "payment_type",
+        "arrow_type": "int64",
+        "nullable": true
+      },
+      {
+        "name": "fare_amount",
+        "arrow_type": "double",
+        "nullable": true
+      },
+      {
+        "name": "extra",
+        "arrow_type": "double",
+        "nullable": true
+      },
+      {
+        "name": "mta_tax",
+        "arrow_type": "double",
+        "nullable": true
+      },
+      {
+        "name": "tip_amount",
+        "arrow_type": "double",
+        "nullable": true
+      },
+      {
+        "name": "tolls_amount",
+        "arrow_type": "double",
+        "nullable": true
+      },
+      {
+        "name": "improvement_surcharge",
+        "arrow_type": "double",
+        "nullable": true
+      },
+      {
+        "name": "total_amount",
+        "arrow_type": "double",
+        "nullable": true
+      },
+      {
+        "name": "congestion_surcharge",
+        "arrow_type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Airport_fee",
+        "arrow_type": "double",
+        "nullable": true
+      }
+    ]
+  },
+  "source_sha256": [
+    {
+      "path": "data/raw/yellow_tripdata_2024-01.parquet",
+      "sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510"
+    },
+    {
+      "path": "data/raw/taxi_zone_lookup.csv",
+      "sha256": "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed"
+    }
+  ]
+}

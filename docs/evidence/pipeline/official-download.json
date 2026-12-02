@@ -1,0 +1,12 @@
+{
+  "path": "data/raw/yellow_tripdata_2024-01.official.c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510.parquet",
+  "sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+  "bytes": 49961641,
+  "source_mode": "official",
+  "source_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
+  "acquired_at_utc": "2026-12-01T23:39:04.140319Z",
+  "original_local_sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+  "matches_original": true,
+  "result": "passed",
+  "command": "python tests/integration/validate_official_download.py"
+}

@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-12-01T19:35:48.224636+00:00",
+  "verified_at_utc": "2026-12-01T23:19:24.957820+00:00",
   "spec_version": "4.1.0",
   "original_scripts_sha256": {
     "sql/04_views.sql": "89e47e276d3228779dce14e2cc33de563d72b055cd078179ca107c818ba69b93",
@@ -659,12 +659,12 @@
         "row_count": 2,
         "preview": [
           [
-            "gold",
+            "silver",
             2963720,
             "79411248.8500"
           ],
           [
-            "silver",
+            "gold",
             2963720,
             "79411248.8500"
           ]

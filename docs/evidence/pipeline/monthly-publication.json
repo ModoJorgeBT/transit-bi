@@ -1,0 +1,25 @@
+{
+  "result": "passed",
+  "verified_at_utc": "2026-12-01T23:53:38.565419+00:00",
+  "command": "python tests/integration/validate_monthly_publication.py",
+  "job_id": "594c46a3-f6a7-4e7a-8dd0-8ee92583ed68",
+  "snapshot_id": "D0C49243-CB28-4253-867D-8F69161C1BDB",
+  "run_id": "8DF4A0B2-A623-4223-89A0-D048E0E5C5B4",
+  "received": 2964624,
+  "accepted": 2963720,
+  "rejected": 904,
+  "observed": 869209,
+  "code_commit": "818dee24740f9befe4727e32a78daf5cbb7e9d1b",
+  "quality_rows": 2964624,
+  "trip_snapshot_rows": 2963720,
+  "before_gold": [
+    "2963720",
+    "79411248.8500"
+  ],
+  "after_gold": [
+    "2963720",
+    "79411248.8500"
+  ],
+  "active_snapshots": 1,
+  "worker_dispatch_real": true
+}

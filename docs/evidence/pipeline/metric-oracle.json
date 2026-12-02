@@ -1,0 +1,21 @@
+{
+  "result": "passed",
+  "database": "TransitBI_pipeline_e6694bbd",
+  "command": "python tests/integration/test_metric_oracle.py",
+  "real_sql_server": true,
+  "oracle": [
+    "4",
+    "2",
+    "30.0000",
+    "15.000000",
+    "1.666666",
+    "25.000000",
+    "5.000000",
+    "4.0000",
+    "0.100000"
+  ],
+  "date_pickup_dropoff_filters": "passed",
+  "empty_population": "passed",
+  "semantic_fixture_bypasses_silver": true,
+  "dax_or_api_verified": false
+}

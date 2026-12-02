@@ -1,0 +1,42 @@
+{
+  "result": "passed",
+  "scope": "pure functions only; task closures not claimed",
+  "verified_at_utc": "2026-12-01T22:51:31.539688+00:00",
+  "baseline_commit": "8d5fd1e78518982306b2cc23bb4717736e7fff96",
+  "unit_tests_passed": 219,
+  "commands": [
+    "python -m pytest tests/unit -q --basetemp=.cache/pytest-t030-t047-final --junitxml=.cache/t030-t047.xml",
+    "python -m ruff check src tests infra"
+  ],
+  "sql_executed": false,
+  "artifact_sha256": [
+    {
+      "path": "src/ingestion/local_source.py",
+      "sha256": "8c8f69a186dae99e02c02798e2e33e871f703488f6adfd6bbcb65e6d3369cb23"
+    },
+    {
+      "path": "src/data_quality/duplicates.py",
+      "sha256": "9c184132e25d14b4a253d16dd0e1a8ecb5d29cf5bf2ca203c7478ac905634fde"
+    },
+    {
+      "path": "src/data_quality/amount_check.py",
+      "sha256": "c16a91c9302fdc06511e12b08a509328a62c5d3f70f1e7d22f85c802c25e60df"
+    },
+    {
+      "path": "src/data_quality/eligibility.py",
+      "sha256": "836ebf6802bcfca1294ab9301222df65267cbfc03c96c37af7e5000015082c6b"
+    },
+    {
+      "path": "src/data_quality/reconciliation.py",
+      "sha256": "33adbe356495b58048f7e4f150d74cd950dffa27442cd5c445b78653f0cbdc9b"
+    },
+    {
+      "path": "tests/unit/test_local_source.py",
+      "sha256": "45281a57c1c66df11bcbf93da0e8a6cab09b9220964f85118a15a7e70aef2987"
+    },
+    {
+      "path": "tests/unit/test_quality_extensions.py",
+      "sha256": "6922d3e376a4ab42fe3ddcf81614474af8e6549fe4d0f432e81c4f1e1dc83016"
+    }
+  ]
+}

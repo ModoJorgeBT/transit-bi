@@ -1,6 +1,6 @@
 # Desglose conciliado por tarea
 
-Corte documental: 2026-12-01. Plan 5.0.5; contrato spec.md 5.0.0. 85 tareas: 22 en curso, 41 pendientes, 0 bloqueada y 22 terminadas. No es un porcentaje de avance del MVP.
+Corte documental: 2026-12-01. Plan 5.0.7; contrato spec.md 5.0.0. 85 tareas: 7 en curso, 17 pendientes, 0 bloqueada y 61 terminadas. No es un porcentaje de avance del MVP.
 
 Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas por requisito/tarea/prueba prevista en [traceability.csv](traceability.csv). Evidencias históricas inspeccionadas; las suites SQL/Power BI/IA no se reejecutaron en esta conciliación.
 
@@ -226,395 +226,395 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Artefactos previstos:** `docker-compose.yml`, configuración de entrypoints. Su existencia aislada no prueba funcionamiento.
 - **Evidencia disponible:** [C22](evidence/T-022/validation.json) — SQL Server real, Linux/Compose y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-023 — pendiente
+## T-023 — terminada
 
 - **Objetivos / requisitos:** OB-008; RNF-001, SEG-001, SEG-004, SEG-010.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Implementar settings tipados, secretos por entorno, límites de red/tamaño y plantilla de configuración.
+- **Verificado o inspeccionado:** Settings tipados, secretos enmascarados, límites y endpoint SQL local validados.
+- **Falta:** Ninguno para su criterio de salida. Contratos HTTP de negocio y autenticación continúan en T-026/T-027.
 - **Criterio de salida contractual:** Configuración inválida falla explícitamente; plantilla sin secretos; límites de 1 GiB y 64 KiB configurables.
 - **Dependencias:** T-008, T-013. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `src/api/settings.py`, `.env.example`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Evidencia disponible:** [C23](evidence/T-023/validation.json) — SQL real/worker/mes completo y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-024 — pendiente
+## T-024 — terminada
 
 - **Objetivos / requisitos:** OB-008; RNF-005, SEG-008.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Añadir logging JSON, request/job/run IDs, tiempos, filas y captura de memoria máxima por etapa.
+- **Verificado o inspeccionado:** JSON correlacionado por request/job/run, redacción y RSS nativo muestreado cada 50 ms; tiempos y filas por etapa verificados.
+- **Falta:** Ninguno para su criterio de salida. RSS es un máximo muestreado, no el benchmark integral T-082.
 - **Criterio de salida contractual:** Logs correlacionables; pruebas detectan y redactan tokens, Authorization y cadenas de conexión.
-- **Dependencias:** T-023. **Sin cierre:** T-023.
+- **Dependencias:** T-023. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `src/monitoring/observability.py`, `tests/unit/test_logging.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Evidencia disponible:** [C24](evidence/T-024/validation.json) — SQL real/worker/mes completo y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-025 — pendiente
+## T-025 — terminada
 
 - **Objetivos / requisitos:** OB-008; API-007 a API-008, ARQ-003.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Implementar aplicación FastAPI y endpoints live/ready con comprobación SQL y de migraciones.
+- **Verificado o inspeccionado:** API real en Compose, live 200 y ready 503 por base ausente/migración pendiente; recuperación a 200 con SQL real.
+- **Falta:** Ninguno para su criterio de salida. No acredita endpoints de negocio posteriores.
 - **Criterio de salida contractual:** API arranca en Compose tras migrar; live no llama a proveedores; ready devuelve 503 sin DB o con migraciones pendientes y 200 al recuperarse.
-- **Dependencias:** T-022, T-023, T-024. **Sin cierre:** T-023;T-024.
+- **Dependencias:** T-022, T-023, T-024. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `src/api/app.py`, `api/routes/health.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Evidencia disponible:** [C25](evidence/T-025/validation.json) — SQL real/worker/mes completo y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-026 — pendiente
+## T-026 — terminada
 
 - **Objetivos / requisitos:** OB-008; SEG-003, SEG-006, API-021.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Implementar bearer tokens reader/operator y CORS deshabilitado por defecto.
+- **Verificado o inspeccionado:** Bearer reader/operator independientes, comparación constante, 401/403 antes de procesar cuerpos y CORS deshabilitado verificados.
+- **Falta:** Ninguno para su criterio de salida. No incluye proveedor IA ni exposición pública.
 - **Criterio de salida contractual:** GET protegido devuelve 401 sin token; reader obtiene 403 en POST; operador accede; comparación en tiempo constante.
-- **Dependencias:** T-025. **Sin cierre:** T-025.
+- **Dependencias:** T-025. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `src/api/security.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Evidencia disponible:** [C26](evidence/T-026/validation.json) — SQL real/ASGI/worker y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-027 — pendiente
+## T-027 — terminada
 
 - **Objetivos / requisitos:** OB-008; API-001 a API-006, API-020 a API-021, SEG-010.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Definir esquemas estrictos, errores uniformes, paginación estable y tratamiento de Idempotency-Key y límites HTTP.
+- **Verificado o inspeccionado:** Cuerpos/respuestas estrictos, enums/UUID, errores uniformes sin valores sensibles, 64 KiB, Idempotency-Key y cursor acotado por filtros probados.
+- **Falta:** Ninguno para su criterio de salida. Los contratos de explicación individual pertenecen a T-067.
 - **Criterio de salida contractual:** UUID/enums/campos extra inválidos producen 422 uniforme; límites/cursor validados; errores no exponen trazas.
-- **Dependencias:** T-008, T-025, T-026. **Sin cierre:** T-025;T-026.
+- **Dependencias:** T-008, T-025, T-026. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `src/api/schemas.py`, `api/errors.py`, `api/pagination.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Evidencia disponible:** [C27](evidence/T-027/validation.json) — SQL real/ASGI/worker y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-028 — pendiente
+## T-028 — terminada
 
 - **Objetivos / requisitos:** OB-001, OB-008; RF-003, ARQ-006, DAT-016, API-003, DW-018.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Implementar repositorio de trabajos: encolado idempotente, reclamación atómica, lease y heartbeat.
+- **Verificado o inspeccionado:** Encolado idempotente y conflicto de cuerpo, dos consumidores con una reclamación, lease y heartbeat probados en SQL real.
+- **Falta:** Ninguno para su criterio de salida. Las rutas HTTP de encolado mantienen T-048.
 - **Criterio de salida contractual:** Dos consumidores no reclaman el mismo trabajo; misma clave/cuerpo reutiliza y cuerpo diferente produce conflicto.
-- **Dependencias:** T-015, T-023, T-024. **Sin cierre:** T-023;T-024.
+- **Dependencias:** T-015, T-023, T-024. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `src/monitoring/jobs.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Evidencia disponible:** [C28](evidence/T-028/validation.json) — SQL real/worker/mes completo y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-029 — pendiente
+## T-029 — terminada
 
 - **Objetivos / requisitos:** OB-001, OB-008; ARQ-005 a ARQ-007, DAT-016, RNF-003.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Implementar bucle del worker, despacho por tipo, estados, reintentos y recuperación tras lease expirado.
+- **Verificado o inspeccionado:** Worker real en Compose; despacho completo local a Gold, heartbeat 30 s/lease 120 s, recuperación y tres intentos, compuerta de arranque comprobados.
+- **Falta:** Ninguno para su criterio de salida. Detectores e IA se incorporan con sus propias tareas; tipos aún no implementados fallan explícitamente.
 - **Criterio de salida contractual:** API y worker arrancan con migraciones completas; el fallo de migrador bloquea su arranque. Lease 120 s, heartbeat 30 s y máximo tres intentos verificados con reloj controlado.
-- **Dependencias:** T-022, T-028, T-025. **Sin cierre:** T-025;T-028.
+- **Dependencias:** T-022, T-028, T-025. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `src/monitoring/worker.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Evidencia disponible:** [C29](evidence/T-029/validation.json) — SQL real/worker/mes completo y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-030 — en_curso
+## T-030 — terminada
 
 - **Objetivos / requisitos:** OB-001; RF-001, DAT-003 a DAT-004, SEG-005.
-- **Verificado o inspeccionado:** CLI cargó el archivo local sin exigir red; el original y SHA-256 se conservaron.
-- **Falta:** Resolver solo basename permitido, procedencia local_unverified y pruebas traversal/rutas absolutas/enlaces fuera de entrada; el CLI actual no acredita esa interfaz segura.
+- **Verificado o inspeccionado:** Entrada local confinada por basename y procedencia local_unverified persistida por el worker; original conservado.
+- **Falta:** Ninguno para su criterio de salida. La prueba Windows usa resolución sustituida cuando el host no permite crear symlinks reales.
 - **Criterio de salida contractual:** Importación local funciona sin red; rutas absolutas, traversal y enlaces fuera de la carpeta resuelta se rechazan.
-- **Dependencias:** T-008, T-023. **Sin cierre:** T-023.
+- **Dependencias:** T-008, T-023. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `src/ingestion/local_source.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia disponible:** [B](evidence/bronze/validation.json) — histórica SQL real. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
+- **Evidencia disponible:** [C30](evidence/T-030/validation.json) — SQL real/worker/mes completo y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-031 — pendiente
+## T-031 — terminada
 
 - **Objetivos / requisitos:** OB-001; RF-001, DAT-001, DAT-007, SEG-005, SEG-010.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Implementar descarga oficial de Parquet por streaming, temporales, redirects permitidos, timeouts y reintentos.
+- **Verificado o inspeccionado:** Streaming HTTPS validado, redirecciones restringidas, límites/timeouts/reintentos y publicación atómica; descarga oficial real coincide con el original.
+- **Falta:** Ninguno para su criterio de salida. No se reemplaza el Parquet original; la copia oficial permanece ignorada por Git.
 - **Criterio de salida contractual:** Pruebas de red simulada pasan; adquisición oficial controlada registra procedencia; un fallo no deja archivo final truncado.
-- **Dependencias:** T-008, T-023. **Sin cierre:** T-023.
+- **Dependencias:** T-008, T-023. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `src/ingestion/downloader.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Evidencia disponible:** [C31](evidence/T-031/validation.json) — SQL real/worker/mes completo y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-032 — en_curso
+## T-032 — terminada
 
 - **Objetivos / requisitos:** OB-001, OB-002; DAT-002, DAT-005, DAT-008, API-021.
-- **Verificado o inspeccionado:** Registro hash/mes/conteos y reingesta secuencial que reutiliza file_id=1 sin nuevas filas comprobados.
-- **Falta:** Manifiesto UUID/versionado, conflictos de bytes distintos por período, concurrencia e interfaz de Idempotency-Key; HTTP/worker aún ausentes.
+- **Verificado o inspeccionado:** Manifiesto/hash/esquema/filas y UUID persistidos; hash repetido reutiliza; período conflictivo lanza 409 tipificado o termina el trabajo failed/source_period_conflict sin publicar.
+- **Falta:** Ninguno para su criterio de salida. El adaptador HTTP de estos errores se incorpora en T-048; no se certifica una ruta HTTP ausente.
 - **Criterio de salida contractual:** Hash repetido reutiliza fuente; conflicto conocido o descubierto por worker sigue la semántica HTTP/trabajo de API-021.
-- **Dependencias:** T-015, T-030, T-031. **Sin cierre:** T-030;T-031.
+- **Dependencias:** T-015, T-030, T-031. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `src/ingestion/registry.py`, `data/processed/manifests/`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia disponible:** [B](evidence/bronze/validation.json) — histórica SQL real. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
+- **Evidencia disponible:** [C32](evidence/T-032/validation.json) — SQL real/worker/mes completo y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-033 — en_curso
+## T-033 — terminada
 
 - **Objetivos / requisitos:** OB-001, OB-002; RF-002, RNF-004, DAT-004, DW-002 a DW-003.
-- **Verificado o inspeccionado:** 2964624 viajes por bloques de 10000 y catálogo append-only; posiciones globales continuas, transacción y conteos verificados.
-- **Falta:** Loader modular, checkpoints y recuperación por worker; verificar reinicio de fase/concurrencia y manifiesto completo.
+- **Verificado o inspeccionado:** Carga modular con checkpoint y hash, reinicio sin duplicar y lote acotado; fuente mensual completa comparada en las 19 columnas; catálogo de 265 zonas versionado.
+- **Falta:** Ninguno para su criterio de salida. Se adopta el núcleo existente; esta verificación no obliga a reconstruir Silver/Gold del mes.
 - **Criterio de salida contractual:** Tamaño máximo de bloque verificado; original coincide con Bronze; reiniciar una fase no duplica archivo/fila.
-- **Dependencias:** T-016, T-029, T-032, T-009. **Sin cierre:** T-029;T-032.
+- **Dependencias:** T-016, T-029, T-032, T-009. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `src/ingestion/bronze_loader.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia disponible:** [B](evidence/bronze/validation.json) — histórica SQL real; [Z](evidence/gold/bootstrap.json) — histórica SQL real. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
+- **Evidencia disponible:** [C33](evidence/T-033/validation.json) — SQL real/worker/mes completo y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-034 — pendiente
+## T-034 — terminada
 
 - **Objetivos / requisitos:** OB-002; DAT-006, DQ-012.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Calcular hash canónico de contenido y detectar grupos coincidentes conservando todas las filas.
+- **Verificado o inspeccionado:** Hash canónico independiente de posición; grupos persistidos por archivo; las dos filas duplicadas reciben WARN y ninguna desaparece.
+- **Falta:** Ninguno para su criterio de salida. Coincidencia de hash produce observación, nunca deduplicación por similitud.
 - **Criterio de salida contractual:** Dos filas iguales generan observación en ambas; total de filas no disminuye; hash independiente de su posición.
-- **Dependencias:** T-033. **Sin cierre:** T-033.
+- **Dependencias:** T-033. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `src/data_quality/duplicates.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Evidencia disponible:** [C34](evidence/T-034/validation.json) — SQL real/worker/mes completo y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-035 — en_curso
+## T-035 — terminada
 
 - **Objetivos / requisitos:** OB-002, OB-004; DAT-010 a DAT-015.
-- **Verificado o inspeccionado:** Conversión SQL a DECIMAL(19,4), duración en segundos, NULL, signo, overflow y límites cubiertos por pruebas locales.
-- **Falta:** Módulo canónico y contrato completo para NaN/infinitos/fracciones de códigos y redondeo de todos los campos; la ruta Parquet/ODBC completa no queda cubierta por todos los casos SQL.
+- **Verificado o inspeccionado:** Normalización modular de códigos, timestamps locales, DECIMAL(19,4), no finitos/fracciones/overflow y duración por límites de segundo probados.
+- **Falta:** Ninguno para su criterio de salida. El Parquet conserva la fuente sin pérdida; excepciones de representación también se registran en Bronze.
 - **Criterio de salida contractual:** Casos nulos, NaN, infinitos, fracciones y overflow verificados; mitad decimal y precisión cumplen el contrato.
-- **Dependencias:** T-008, T-017, T-033. **Sin cierre:** T-033.
+- **Dependencias:** T-008, T-017, T-033. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `src/transformation/canonical.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia disponible:** [S](evidence/silver/validation.json) — histórica SQL real; [ST](evidence/silver/rule-tests.json) — histórica SQL sintética. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
+- **Evidencia disponible:** [C35](evidence/T-035/validation.json) — SQL real/worker/mes completo y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-036 — en_curso
+## T-036 — terminada
 
 - **Objetivos / requisitos:** OB-002; DQ-001 a DQ-004, DAT-011 a DAT-013.
-- **Verificado o inspeccionado:** Fechas nulas/fuera de mes, duración <=0 y >86400, frontera exacta y cruce a febrero probados; ninguna fila borrada.
-- **Falta:** Formalizar migraciones y evidencia contractual consolidada; completar dependencias de normalización T-035 sin alterar políticas ya verificadas.
+- **Verificado o inspeccionado:** Reglas temporales integradas: fecha nula, fuera de mes, duración no positiva, 86400/>86400 y cruce a febrero; no DELETE persistente.
+- **Falta:** Ninguno para su criterio de salida. No se generaliza la resta local a meses con cambio horario.
 - **Criterio de salida contractual:** Igualdad fin/inicio y más de 86 400 segundos rechazan; 86 400 pasa; viaje iniciado en enero y terminado en febrero se evalúa por inicio y duración.
-- **Dependencias:** T-035. **Sin cierre:** T-035.
-- **Artefactos previstos:** `sql/02_silver.sql`, `src/data_quality/temporal.py` cuando se extraiga el módulo. Su existencia aislada no prueba funcionamiento.
-- **Evidencia disponible:** [S](evidence/silver/validation.json) — histórica SQL real; [ST](evidence/silver/rule-tests.json) — histórica SQL sintética. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
+- **Dependencias:** T-035. **Sin cierre:** Ninguna.
+- **Artefactos previstos:** `sql/02_silver.sql`, `src/data_quality/pipeline.py`. Su existencia aislada no prueba funcionamiento.
+- **Evidencia disponible:** [C36](evidence/T-036/validation.json) — SQL real/worker/mes completo y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-037 — en_curso
+## T-037 — terminada
 
 - **Objetivos / requisitos:** OB-002, OB-004; DQ-005 a DQ-008, DQ-011.
-- **Verificado o inspeccionado:** NULL/negativo de distancia rechaza; cero, negativos monetarios, total NULL y pasajeros irregulares conservan filas con flags; límites y signo original probados.
-- **Falta:** Advertencia distancia >200, incidencias monetarias por campo inválido/nulo y cobertura completa DQ-006 a DQ-008 más predicados de KPI.
+- **Verificado o inspeccionado:** Distancia NULL/negativa rechaza; cero/extrema, importes y pasajeros observan; signos pequeños sobreviven al redondeo y filas se conservan.
+- **Falta:** Ninguno para su criterio de salida. Advertencias no cambian por sí solas la elegibilidad del viaje.
 - **Criterio de salida contractual:** NULL no equivale a cero; negativos pequeños no desaparecen por redondeo; pasajeros 6/7 y advertencias sin rechazo probados.
-- **Dependencias:** T-035. **Sin cierre:** T-035.
-- **Artefactos previstos:** `sql/02_silver.sql`, `src/data_quality/numeric.py` cuando se extraiga el módulo. Su existencia aislada no prueba funcionamiento.
-- **Evidencia disponible:** [S](evidence/silver/validation.json) — histórica SQL real; [ST](evidence/silver/rule-tests.json) — histórica SQL sintética. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
+- **Dependencias:** T-035. **Sin cierre:** Ninguna.
+- **Artefactos previstos:** `sql/02_silver.sql`, `src/data_quality/pipeline.py`. Su existencia aislada no prueba funcionamiento.
+- **Evidencia disponible:** [C37](evidence/T-037/validation.json) — SQL real/worker/mes completo y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-038 — en_curso
+## T-038 — terminada
 
 - **Objetivos / requisitos:** OB-002, OB-003; DQ-009 a DQ-010, DW-014.
-- **Verificado o inspeccionado:** Gold conserva desconocidos y códigos no nulos; dominios codes-2024-v1 congelados con proveedor 6 desconocido histórico.
-- **Falta:** Adoptar catálogos versionados en pipeline e implementar QualityIssue; exclusión de -1 aprobada aún debe aplicarse al detector.
+- **Verificado o inspeccionado:** Referencias a catálogos congelados, código original preservado, 264 distinto de -1 y desconocidos sin pérdida del viaje probados.
+- **Falta:** Ninguno para su criterio de salida. Proveedor 6 sigue históricamente desconocido; no se infiere su identidad.
 - **Criterio de salida contractual:** Zona inexistente no elimina viaje; código original preservado; no se confunde miembro técnico -1 con LocationID desconocidos que sí existen en el catálogo.
-- **Dependencias:** T-009, T-010, T-019, T-035. **Sin cierre:** T-035.
-- **Artefactos previstos:** `src/data_quality/references.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia disponible:** [G](evidence/gold/validation.json) — histórica SQL real; [GT](evidence/gold/rule-tests.json) — histórica SQL sintética; [C10](evidence/T-010/validation.json) — fuente oficial 2024 retrospectiva y unitarias sintéticas. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
+- **Dependencias:** T-009, T-010, T-019, T-035. **Sin cierre:** Ninguna.
+- **Artefactos previstos:** `src/data_quality/pipeline.py`, `src/data_quality/catalogs.py`. Su existencia aislada no prueba funcionamiento.
+- **Evidencia disponible:** [C38](evidence/T-038/validation.json) — SQL real/worker/mes completo y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-039 — en_curso
+## T-039 — terminada
 
 - **Objetivos / requisitos:** OB-002, OB-004; DQ-013, DQ-016, DAT-015.
-- **Verificado o inspeccionado:** Flag de elegibilidad crítica y flags negativos/NULL/cero disponibles y contrastados para las políticas Silver implementadas.
-- **Falta:** Comprobación de componentes a USD 0,02, estado no disponible si opcional ausente y predicados por cada KPI; no están acreditados por flags básicos.
+- **Verificado o inspeccionado:** Comprobación de componentes a USD 0,02 y no disponible si falta componente; predicados por KPI con NULL/rechazos/cero probados.
+- **Falta:** Ninguno para su criterio de salida. No se recalcula el importe oficial ni se imputa cero a opcionales.
 - **Criterio de salida contractual:** Tolerancia USD 0,02 verificada; opcional ausente no se imputa a cero; negativos y distancia cero tienen flags correctos.
-- **Dependencias:** T-035, T-036, T-037, T-038. **Sin cierre:** T-035;T-036;T-037;T-038.
+- **Dependencias:** T-035, T-036, T-037, T-038. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `src/data_quality/eligibility.py`, `data_quality/amount_check.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia disponible:** [S](evidence/silver/validation.json) — histórica SQL real; [ST](evidence/silver/rule-tests.json) — histórica SQL sintética. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
+- **Evidencia disponible:** [C39](evidence/T-039/validation.json) — SQL real/worker/mes completo y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-040 — en_curso
+## T-040 — terminada
 
 - **Objetivos / requisitos:** OB-002; RF-008, DW-004 a DW-005, DQ-015.
-- **Verificado o inspeccionado:** Todas las filas Silver conservadas, multicausa, UPDATE/INSERT y triggers anti-DELETE probados; bloqueo si Gold existe.
-- **Falta:** Reglas adicionales/duplicados, tabla QualityIssue y has_quality_issue global; orquestación modular, versiones y conteo de todas las incidencias distintas.
+- **Verificado o inspeccionado:** Clasificador conectado a upsert Silver y QualityIssue única por fila/regla; multicausa, conteo distinto y triggers anti-DELETE probados.
+- **Falta:** Ninguno para su criterio de salida. Las vistas/modelo de calidad de Power BI mantienen sus tareas de consumidor.
 - **Criterio de salida contractual:** PR-003: todas las filas conservadas, causas múltiples y reproceso sin pérdida; probar un trigger que impida DELETE en una base sintética.
-- **Dependencias:** T-017, T-034, T-036 a T-039. **Sin cierre:** T-034;T-036;T-037;T-038;T-039.
-- **Artefactos previstos:** `sql/02_silver.sql`, `src/data_quality/pipeline.py` cuando se extraiga el módulo. Su existencia aislada no prueba funcionamiento.
-- **Evidencia disponible:** [S](evidence/silver/validation.json) — histórica SQL real; [ST](evidence/silver/rule-tests.json) — histórica SQL sintética. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
+- **Dependencias:** T-017, T-034, T-036 a T-039. **Sin cierre:** Ninguna.
+- **Artefactos previstos:** `sql/02_silver.sql`, `src/data_quality/pipeline.py`, `src/transformation/service.py`. Su existencia aislada no prueba funcionamiento.
+- **Evidencia disponible:** [C40](evidence/T-040/validation.json) — SQL real/worker/mes completo y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-041 — en_curso
+## T-041 — terminada
 
 - **Objetivos / requisitos:** OB-002; DAT-018, DQ-014, RF-008.
-- **Verificado o inspeccionado:** Conteos recibidos=aceptados+rechazados y Gold=elegibles conciliados; tasa observada 0,030493 %.
-- **Falta:** Compuerta persistida de publicación: probar 5 % exacto y >5 %, estado quality_gate_failed y ausencia de publicación parcial; un porcentaje bajo no acredita esos casos.
+- **Verificado o inspeccionado:** Compuerta exacta 5 %/>5 % en Python y SQL, failed/quality_gate_failed y diagnóstico persistidos; publicación anterior intacta.
+- **Falta:** Ninguno para su criterio de salida. El umbral sigue en 5 %; modificarlo requiere nueva versión y decisión humana.
 - **Criterio de salida contractual:** Fixtures con 5 % pasan y con más de 5 % fallan; resultado y diagnóstico persistidos; ninguna publicación parcial.
-- **Dependencias:** T-040, T-015. **Sin cierre:** T-040.
+- **Dependencias:** T-040, T-015. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `src/data_quality/reconciliation.py`, `infra/docker/config/quality-v1.json`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia disponible:** [S](evidence/silver/validation.json) — histórica SQL real; [G](evidence/gold/validation.json) — histórica SQL real; [V](evidence/views/validation.json) — histórica SQL real. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
+- **Evidencia disponible:** [C41](evidence/T-041/validation.json) — SQL real/worker/mes completo y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-042 — en_curso
+## T-042 — terminada
 
 - **Objetivos / requisitos:** OB-003; RF-004, DW-006 a DW-009, DW-014 a DW-015.
-- **Verificado o inspeccionado:** Dimensiones pobladas y estables en reproceso; calendario, códigos/zonas y asignaciones de todos los hechos contrastados.
-- **Falta:** Catálogos congelados/versionados y procedencia histórica, integración con publicación/migraciones y dependencias pendientes.
+- **Verificado o inspeccionado:** Dimensiones deterministas/catálogos conectados al pipeline; claves estables, febrero y desconocidos probados en ejecución y repetición.
+- **Falta:** Ninguno para su criterio de salida. No se requiere historia SCD2 de nombres en este MVP.
 - **Criterio de salida contractual:** Cargas repetidas conservan claves; fecha de febrero y desconocidos disponibles; todas las referencias Silver resuelven.
-- **Dependencias:** T-018, T-019, T-040. **Sin cierre:** T-040.
+- **Dependencias:** T-018, T-019, T-040. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `src/transformation/warehouse/dimensions.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia disponible:** [G](evidence/gold/validation.json) — histórica SQL real; [GT](evidence/gold/rule-tests.json) — histórica SQL sintética; [Z](evidence/gold/bootstrap.json) — histórica SQL real. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
+- **Evidencia disponible:** [C42](evidence/T-042/validation.json) — SQL real/worker/mes completo y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-043 — pendiente
+## T-043 — terminada
 
 - **Objetivos / requisitos:** OB-002, OB-003; DW-011, DAT-018.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Cargar FactQualityRow para cada fila recibida, incluidos rechazos y fechas inválidas.
+- **Verificado o inspeccionado:** FactQualityRow recibe cada fila, incluso rechazos; fecha/hora ausente sin miembro inventado y ambas zonas conservadas; observado cuenta filas.
+- **Falta:** Ninguno para su criterio de salida. Su refresh/modelado en Power BI continúa en la fase de BI.
 - **Criterio de salida contractual:** Conteo igual al recibido; observados cuentan filas, no incidencias; fecha/hora inválida permanece ausente, sin crear día/hora desconocido; zonas sin correspondencia usan -1 conforme a DW-011/DW-014.
-- **Dependencias:** T-020, T-041, T-042. **Sin cierre:** T-041;T-042.
-- **Artefactos previstos:** `src/transformation/warehouse/quality_fact.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Dependencias:** T-020, T-041, T-042. **Sin cierre:** Ninguna.
+- **Artefactos previstos:** `sql/migrations/V013__pipeline_publication.sql`. Su existencia aislada no prueba funcionamiento.
+- **Evidencia disponible:** [C43](evidence/T-043/validation.json) — SQL real/worker/mes completo y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-044 — en_curso
+## T-044 — terminada
 
 - **Objetivos / requisitos:** OB-003, OB-004; RF-004, DW-010, DW-014, DW-018.
-- **Verificado o inspeccionado:** 2963720 elegibles en hecho, sin rechazados, medidas/flags/claves idénticos a Silver; FKs confiables y PK única.
-- **Falta:** Completar dependencias contractuales T-020/T-041/T-042 y formalización de migraciones; la carga local ya está verificada.
+- **Verificado o inspeccionado:** Gold canónico invocado dentro de publicación; solo elegibles, medidas/flags y claves conservados; fixture y núcleo mensual verificados.
+- **Falta:** Ninguno para su criterio de salida. Vistas/API de consumo histórico mantienen tareas posteriores.
 - **Criterio de salida contractual:** Conteo igual a elegibles, nueve FKs dimensionales y FK a Bronze válidas, medidas/flags idénticos y PK archivo/fila sin duplicados.
-- **Dependencias:** T-020, T-041, T-042. **Sin cierre:** T-041;T-042.
+- **Dependencias:** T-020, T-041, T-042. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `sql/03_gold.sql`; módulo Python adicional si se necesita. Su existencia aislada no prueba funcionamiento.
-- **Evidencia disponible:** [G](evidence/gold/validation.json) — histórica SQL real; [GT](evidence/gold/rule-tests.json) — histórica SQL sintética; [V](evidence/views/validation.json) — histórica SQL real. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
+- **Evidencia disponible:** [C44](evidence/T-044/validation.json) — SQL real/worker/mes completo y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-045 — en_curso
+## T-045 — terminada
 
 - **Objetivos / requisitos:** OB-001, OB-003; RF-003, RNF-003, DAT-017 a DAT-021.
-- **Verificado o inspeccionado:** Dos construcciones conservan conteos/sumas/claves; fallo sintético después del DELETE revierte hechos, etiquetas y auditoría exitosa.
-- **Falta:** Publicaciones históricas versionadas, snapshot activo único y recuperación de plataforma; no se acreditan por el reemplazo local.
+- **Verificado o inspeccionado:** Reemplazo Gold, snapshot de viajes/calidad y activación unidos transaccionalmente; repetición reutiliza y fallo tras DELETE restaura hechos y publicación.
+- **Falta:** Ninguno para su criterio de salida. La publicación por API y selección histórica de consumidores no se certifican por este núcleo.
 - **Criterio de salida contractual:** Reproceso no duplica hechos; un fallo posterior al DELETE restaura hechos y dimensiones anteriores. Esto no acredita snapshots históricos ni API de publicaciones.
-- **Dependencias:** T-043, T-044, T-015. **Sin cierre:** T-043;T-044.
-- **Artefactos previstos:** `sql/03_gold.sql`, pruebas de rollback; `src/transformation/warehouse/publication.py` futuro. Su existencia aislada no prueba funcionamiento.
-- **Evidencia disponible:** [G](evidence/gold/validation.json) — histórica SQL real; [GT](evidence/gold/rule-tests.json) — histórica SQL sintética. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
+- **Dependencias:** T-043, T-044, T-015. **Sin cierre:** Ninguna.
+- **Artefactos previstos:** `sql/03_gold.sql`, pruebas de rollback; `src/transformation/warehouse/publication.py`, `V013__pipeline_publication.sql`. Su existencia aislada no prueba funcionamiento.
+- **Evidencia disponible:** [C45](evidence/T-045/validation.json) — SQL real/worker/mes completo y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-046 — en_curso
+## T-046 — terminada
 
 - **Objetivos / requisitos:** OB-003, OB-004, OB-006; RF-005, DW-016 a DW-018.
-- **Verificado o inspeccionado:** 04 y 05 completos; cuatro vistas, nueve comparaciones por fila y rollups/promedios con tolerancia 1e-6; corrupción compensada detectada.
-- **Falta:** Vistas semánticas/alertas/calidad por snapshot, migraciones y consumidores pendientes; completar T-021/T-045.
+- **Verificado o inspeccionado:** Cuatro vistas 04 y 05 completo revalidados: 25 controles reales, controles sintéticos históricos y ausencia de diferencias de valores/grupos.
+- **Falta:** Ninguno para su criterio de salida. Vistas semánticas adicionales y consumidores siguen sus tareas, conforme al alcance explícito T-046.
 - **Criterio de salida contractual:** Grupos y rollups concilian sin duplicación; promedios correctos; guardas fallan ante corrupción sintética y se detectan diferencias por registro aunque las sumas cancelen. No se promete el resto de vistas por esta fase inicial.
-- **Dependencias:** T-021, T-045. **Sin cierre:** T-045.
-- **Artefactos previstos:** `sql/04_views.sql`, `sql/05_validate.sql`, helpers y pruebas; formalización en migraciones posterior. Su existencia aislada no prueba funcionamiento.
-- **Evidencia disponible:** [V](evidence/views/validation.json) — histórica SQL real; [VT](evidence/views/control-tests.json) — histórica SQL sintética. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
+- **Dependencias:** T-021, T-045. **Sin cierre:** Ninguna.
+- **Artefactos previstos:** `sql/04_views.sql`, `sql/05_validate.sql`, helpers y pruebas; formalizado mediante V010 y referencias canónicas. Su existencia aislada no prueba funcionamiento.
+- **Evidencia disponible:** [C46](evidence/T-046/validation.json) — SQL real/worker/mes completo y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-047 — en_curso
+## T-047 — terminada
 
 - **Objetivos / requisitos:** OB-004; BI-004 a BI-011, PR-007, PR-015 a PR-016.
-- **Verificado o inspeccionado:** Referencias independientes por grupos/rollups verifican las vistas iniciales y promedios firmados.
-- **Falta:** Oráculo PR-015 de cuatro tuplas y KPI filtrados por fecha/ambas zonas; conciliación API/DAX y tolerancias PR-016 completas. Vistas firmadas no equivalen a BI-005/BI-008.
+- **Verificado o inspeccionado:** SQL independiente del oráculo 4/30/15/5÷3/25/5, filtros temporales/ambas zonas, participaciones, propinas, vacío y alertas sin multiplicación verificados.
+- **Falta:** Ninguno para su criterio de salida. No se declara ejecución DAX en Desktop ni API de métricas; T-071/T-072/T-050 las contrastan después.
 - **Criterio de salida contractual:** Oráculo produce 4 viajes, USD 30, promedio USD 15, 5/3 millas, 25 minutos y USD 5/milla, con tolerancias PR-016.
-- **Dependencias:** T-005, T-046. **Sin cierre:** T-046.
+- **Dependencias:** T-005, T-046. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `tests/integration/reference/metrics.sql`, `tests/integration/test_metric_oracle.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia disponible:** [V](evidence/views/validation.json) — histórica SQL real; [VT](evidence/views/control-tests.json) — histórica SQL sintética. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
+- **Evidencia disponible:** [C47](evidence/T-047/validation.json) — SQL real/worker/mes completo y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-048 — pendiente
+## T-048 — terminada
 
 - **Objetivos / requisitos:** OB-001; RF-009, API-003, API-006, API-009, API-021.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Implementar POST de ingestas y conectar el trabajo del worker al flujo Bronze–Silver–Gold.
+- **Verificado o inspeccionado:** POST encola 202/Location; cuerpo canónico reutiliza trabajo; 409 por clave/cuerpo; completo retorna 200; conflicto de período falla asíncronamente sin cambiar publicación.
+- **Falta:** Ninguno para su criterio de salida. HTTP no ejecuta el procesamiento pesado.
 - **Criterio de salida contractual:** Responde 202 con Location sin esperar el mes; repetición completa 200 reused; conflicto asíncrono persiste como fallo.
-- **Dependencias:** T-027, T-029, T-032, T-033, T-040, T-045. **Sin cierre:** T-027;T-029;T-032;T-033;T-040;T-045.
-- **Artefactos previstos:** `src/api/routes/ingestions.py`, `transformation/warehouse/ingestion_job.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Dependencias:** T-027, T-029, T-032, T-033, T-040, T-045. **Sin cierre:** Ninguna.
+- **Artefactos previstos:** `src/api/routes/data.py`, `src/api/repository.py`, `src/ingestion/service.py`. Su existencia aislada no prueba funcionamiento.
+- **Evidencia disponible:** [C48](evidence/T-048/validation.json) — SQL real/ASGI/worker y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-049 — pendiente
+## T-049 — terminada
 
 - **Objetivos / requisitos:** OB-001, OB-002; RF-008 a RF-009, API-010 a API-012.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Implementar consulta de trabajos, ejecuciones y resumen de calidad.
+- **Verificado o inspeccionado:** GET de trabajo/run/calidad coincide con SQL, incluye intentos/fase/UUID/conteos; errores y recursos ausentes están sanitizados.
+- **Falta:** Ninguno para su criterio de salida. No se exponen error_detail ni parámetros con secretos.
 - **Criterio de salida contractual:** Estados, intentos y conteos coinciden con SQL; UUID inexistente devuelve 404; diagnóstico sin secretos.
-- **Dependencias:** T-027, T-028, T-040, T-041. **Sin cierre:** T-027;T-028;T-040;T-041.
-- **Artefactos previstos:** `src/api/routes/runs.py`, `api/routes/jobs.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Dependencias:** T-027, T-028, T-040, T-041. **Sin cierre:** Ninguna.
+- **Artefactos previstos:** `src/api/routes/data.py`, `tests/integration/api/test_data_contracts.py`. Su existencia aislada no prueba funcionamiento.
+- **Evidencia disponible:** [C49](evidence/T-049/validation.json) — SQL real/ASGI/worker y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-050 — pendiente
+## T-050 — terminada
 
 - **Objetivos / requisitos:** OB-003; API-013, DAT-020 a DAT-021.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Implementar consulta de publicación activa y estado independiente de análisis.
+- **Verificado o inspeccionado:** Publicación ausente 404, activa retorna snapshot/versiones; fallo de análisis conserva la publicación y su consulta HTTP.
+- **Falta:** Ninguno para su criterio de salida. Estado del análisis permanece separado del estado de los datos.
 - **Criterio de salida contractual:** Sin publicación devuelve 404; datos publicados no se invalidan por IA caída o referencia insuficiente.
-- **Dependencias:** T-027, T-045, T-021. **Sin cierre:** T-027;T-045.
-- **Artefactos previstos:** `src/api/routes/publications.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Dependencias:** T-027, T-045, T-021. **Sin cierre:** Ninguna.
+- **Artefactos previstos:** `src/api/routes/data.py`. Su existencia aislada no prueba funcionamiento.
+- **Evidencia disponible:** [C50](evidence/T-050/validation.json) — SQL real/ASGI/worker y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-051 — pendiente
+## T-051 — terminada
 
 - **Objetivos / requisitos:** OB-004; API-014, API-020, API-022, SEG-006.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Implementar indicadores escalares por snapshot, rango inclusivo/exclusivo y ambas zonas, con denominadores y unidades.
+- **Verificado o inspeccionado:** Métricas por snapshot/rango exclusivo y ambas zonas, unidades y denominadores; SQL/JSON cotejados con PR-015, vacío/null e inyección/filtros inválidos probados.
+- **Falta:** Ninguno para su criterio de salida. El fixture PR-015 evita Silver conforme ADR-0008; no acredita ejecución DAX.
 - **Criterio de salida contractual:** SQL y JSON coinciden; población vacía da conteos 0 y razones null; filtros inválidos 422 y sin SQL libre.
-- **Dependencias:** T-027, T-046, T-047. **Sin cierre:** T-027;T-046;T-047.
-- **Artefactos previstos:** `src/api/routes/metrics.py`, `transformation/warehouse/metrics.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Dependencias:** T-027, T-046, T-047. **Sin cierre:** Ninguna.
+- **Artefactos previstos:** `src/api/routes/data.py`, `src/api/repository.py`, `tests/integration/api/test_metric_oracle.py`. Su existencia aislada no prueba funcionamiento.
+- **Evidencia disponible:** [C51](evidence/T-051/validation.json) — SQL real/ASGI/worker y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-052 — pendiente
+## T-052 — terminada
 
 - **Objetivos / requisitos:** OB-008; PR-006, API-001 a API-014, API-020 a API-022.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Completar pruebas API de datos, OpenAPI, idempotencia, errores, filtros y paginación común.
+- **Verificado o inspeccionado:** Contratos de datos positivos/negativos, autenticación, idempotencia, filtros y OpenAPI exportado con modelos/respuestas/ejemplos y todas las rutas funcionales protegidas.
+- **Falta:** Ninguno para su criterio de salida. Endpoint de explicación IA y aceptación integral se amplían en T-067/T-077.
 - **Criterio de salida contractual:** Casos positivos/negativos pasan; contrato exportado no contiene rutas funcionales sin autenticación. Se ampliará con análisis/IA.
-- **Dependencias:** T-048 a T-051, T-026, T-027. **Sin cierre:** T-026;T-027;T-048;T-049;T-050;T-051.
+- **Dependencias:** T-048 a T-051, T-026, T-027. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `tests/integration/api/test_data_contracts.py`, `docs/data_dictionary/contracts/openapi.json`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Evidencia disponible:** [C52](evidence/T-052/validation.json) — SQL real/ASGI/worker y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-053 — pendiente
+## T-053 — terminada
 
 - **Objetivos / requisitos:** OB-006; AN-001, AN-004 a AN-005, SDD-005.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Fijar configuración `anomaly-v1`, esquema de parámetros y hash canónico de reglas.
+- **Verificado o inspeccionado:** anomaly-v1 y esquema JSON estrictos exportados; umbrales/mínimos contractuales, modo retrospectivo y hash canónico sensible a parámetros probados.
+- **Falta:** Ninguno para su criterio de salida. No se ajustaron heurísticas ni reglas de negocio.
 - **Criterio de salida contractual:** Umbrales y mínimos coinciden con spec; cambiar un parámetro modifica el hash; modo retrospectivo explícito.
 - **Dependencias:** T-008, T-005. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `infra/docker/config/anomaly-v1.json`, `docs/data_dictionary/contracts/anomaly-config.schema.json`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Evidencia disponible:** [C53](evidence/T-053/validation.json) — SQL real/ASGI/worker y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-054 — pendiente
+## T-054 — terminada
 
 - **Objetivos / requisitos:** OB-006; AN-002 a AN-006, DW-017.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Construir buckets completos por hora/zona y referencias de otras fechas con igual day_type, excluyendo la evaluada.
+- **Verificado o inspeccionado:** Grilla 31×24 por zona resuelta, cero solo con snapshot publicado, referencia de otras fechas/day_type y cobertura -1; soporte 5/6 probado.
+- **Falta:** Ninguno para su criterio de salida. Feriados no tienen categoría propia en el MVP.
 - **Criterio de salida contractual:** Caída a cero visible solo sobre mes publicado; zona -1 excluida y reportada; 5 referencias no evalúan y 6 sí.
-- **Dependencias:** T-046, T-053. **Sin cierre:** T-046;T-053.
+- **Dependencias:** T-046, T-053. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `src/monitoring/anomalies/reference.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Evidencia disponible:** [C54](evidence/T-054/validation.json) — SQL real/ASGI/worker y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-055 — pendiente
+## T-055 — terminada
 
 - **Objetivos / requisitos:** OB-006; AN-007, AN-011, PR-008.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Implementar mediana, MAD, score robusto, desvíos y severidad como funciones puras.
+- **Verificado o inspeccionado:** Mediana par/impar, MAD cero/positivo, score, referencia cero, puertas y severidad con fracciones exactas; cuantización solo después de decidir.
+- **Falta:** Ninguno para su criterio de salida. Score usa doble precisión según el contrato; no se infiere exactitud predictiva.
 - **Criterio de salida contractual:** Casos pares/impares, MAD cero/positivo, referencia cero y umbrales exactos verificados sin redondear antes.
-- **Dependencias:** T-005, T-053. **Sin cierre:** T-053.
+- **Dependencias:** T-005, T-053. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `src/monitoring/anomalies/statistics.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Evidencia disponible:** [C55](evidence/T-055/validation.json) — SQL real/ASGI/worker y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-056 — pendiente
+## T-056 — terminada
 
 - **Objetivos / requisitos:** OB-006; RF-006, AN-005 a AN-008.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Implementar regla `demand_hourly`, con soporte de referencia y detección de caída a cero.
+- **Verificado o inspeccionado:** Demanda 100→0 high, 100→110 normal, mínimo de mediana 20 y sin soporte mínimo observado; caída a cero persistida en SQL.
+- **Falta:** Ninguno para su criterio de salida. Demanda representa viajes registrados, no solicitudes no atendidas.
 - **Criterio de salida contractual:** Referencias 100 y observado 0 generan high; observado 110 normal; mediana menor de 20 no evaluable.
-- **Dependencias:** T-054, T-055. **Sin cierre:** T-054;T-055.
-- **Artefactos previstos:** `src/monitoring/anomalies/demand.py`, `tests/unit/test_demand.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Dependencias:** T-054, T-055. **Sin cierre:** Ninguna.
+- **Artefactos previstos:** `src/monitoring/anomalies/demand.py`, `tests/unit/test_anomalies.py`. Su existencia aislada no prueba funcionamiento.
+- **Evidencia disponible:** [C56](evidence/T-056/validation.json) — SQL real/ASGI/worker y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-057 — pendiente
+## T-057 — terminada
 
 - **Objetivos / requisitos:** OB-006; RF-006, AN-005 a AN-007, AN-009.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Implementar regla `amount_hourly` sobre suma/conteo elegibles del total.
+- **Verificado o inspeccionado:** Importe 20→30 medium con soporte 30; 29 no evaluable; SQL demuestra exclusión de importes negativos de suma/conteo.
+- **Falta:** Ninguno para su criterio de salida. No se imputa cero a importes ausentes.
 - **Criterio de salida contractual:** Soporte 29 no evalúa; con 30, referencias USD 20 y observado USD 30 generan medium; negativos no contaminan la población.
-- **Dependencias:** T-054, T-055. **Sin cierre:** T-054;T-055.
-- **Artefactos previstos:** `src/monitoring/anomalies/amount.py`, `tests/unit/test_amount.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Dependencias:** T-054, T-055. **Sin cierre:** Ninguna.
+- **Artefactos previstos:** `src/monitoring/anomalies/amount.py`, `tests/unit/test_anomalies.py`. Su existencia aislada no prueba funcionamiento.
+- **Evidencia disponible:** [C57](evidence/T-057/validation.json) — SQL real/ASGI/worker y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-058 — pendiente
+## T-058 — terminada
 
 - **Objetivos / requisitos:** OB-006; RF-006, AN-005 a AN-007, AN-010.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Implementar regla `duration_hourly` sobre minutos y soporte elegible.
+- **Verificado o inspeccionado:** Duración en minutos 10→20 high, soporte mínimo y casos normales comprobados; promedio persistido concuerda con el fixture.
+- **Falta:** Ninguno para su criterio de salida. No se interpreta como velocidad ni duración de turnos.
 - **Criterio de salida contractual:** Referencias 10 y observado 20 con soporte suficiente generan high; casos normales y mínimo exacto verificados.
-- **Dependencias:** T-054, T-055. **Sin cierre:** T-054;T-055.
-- **Artefactos previstos:** `src/monitoring/anomalies/duration.py`, `tests/unit/test_duration.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Dependencias:** T-054, T-055. **Sin cierre:** Ninguna.
+- **Artefactos previstos:** `src/monitoring/anomalies/duration.py`, `tests/unit/test_anomalies.py`. Su existencia aislada no prueba funcionamiento.
+- **Evidencia disponible:** [C58](evidence/T-058/validation.json) — SQL real/ASGI/worker y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-059 — pendiente
+## T-059 — terminada
 
 - **Objetivos / requisitos:** OB-006, OB-007; DW-012 a DW-013, AN-012 a AN-014, IA-012, PR-008 a PR-009.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Orquestar análisis, persistir todas las evaluaciones y crear alertas únicas con evidencia inmutable y resumen determinista.
+- **Verificado o inspeccionado:** 2232 evaluaciones: normales/anómalas/no evaluables; tres alertas únicas; reanálisis reutiliza, configuración separa identidad, fallo tras lote revierte todo y conserva snapshot.
+- **Falta:** Ninguno para su criterio de salida. Plantilla determinista identificada; proveedor LLM/budget/revisión semántica T-062–068 y benchmark mensual T-082 siguen pendientes.
 - **Criterio de salida contractual:** Reanálisis idéntico no duplica; configuración distinta separa análisis; normales/no evaluables visibles; alerta guarda referencias y umbrales.
-- **Dependencias:** T-021, T-029, T-056 a T-058. **Sin cierre:** T-029;T-056;T-057;T-058.
-- **Artefactos previstos:** `src/monitoring/anomalies/pipeline.py`, `transformation/warehouse/alerts.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Dependencias:** T-021, T-029, T-056 a T-058. **Sin cierre:** Ninguna.
+- **Artefactos previstos:** `src/monitoring/anomalies/pipeline.py`, `tests/integration/api/test_analyses.py`. Su existencia aislada no prueba funcionamiento.
+- **Evidencia disponible:** [C59](evidence/T-059/validation.json) — SQL real/ASGI/worker y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-060 — pendiente
+## T-060 — terminada
 
 - **Objetivos / requisitos:** OB-006; API-003, API-006, API-015 a API-016, API-021.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Implementar POST de análisis y consulta del resultado por analysis_id.
+- **Verificado o inspeccionado:** POST de análisis valida publicación/versión/permisos, encola 202, reutiliza por configuración y completa 200; GET expone configuración/hash, estados, conteos y cobertura.
+- **Falta:** Ninguno para su criterio de salida. El procesamiento se realiza en worker, fuera de la solicitud.
 - **Criterio de salida contractual:** Snapshot no publicado/versiones inexistentes se rechazan; API encola y devuelve soportes/estados coherentes.
-- **Dependencias:** T-027, T-028, T-059. **Sin cierre:** T-027;T-028;T-059.
-- **Artefactos previstos:** `src/api/routes/analyses.py`, `tests/integration/api/test_analyses.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Dependencias:** T-027, T-028, T-059. **Sin cierre:** Ninguna.
+- **Artefactos previstos:** `src/api/routes/data.py`, `tests/integration/api/test_analyses.py`. Su existencia aislada no prueba funcionamiento.
+- **Evidencia disponible:** [C60](evidence/T-060/validation.json) — SQL real/ASGI/worker y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-061 — pendiente
+## T-061 — terminada
 
 - **Objetivos / requisitos:** OB-007; RF-007, API-004, API-017 a API-018, IA-012.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Implementar listado y detalle de alertas con filtros, cursor y evidencia completa.
+- **Verificado o inspeccionado:** Lista/detalle con evidencia IA-012, filtros y keyset sin duplicados; múltiples explicaciones no multiplican alertas y se prefiere la válida sobre un fallo posterior.
+- **Falta:** Ninguno para su criterio de salida. La explicación de prueba exitosa es sintética y solo verifica selección; no acredita proveedor LLM real.
 - **Criterio de salida contractual:** Paginación sin duplicados en conjunto estable; filtros de severidad/regla funcionan; explicaciones múltiples no multiplican alertas.
-- **Dependencias:** T-027, T-059. **Sin cierre:** T-027;T-059.
-- **Artefactos previstos:** `src/api/routes/alerts.py`, `tests/integration/api/test_alerts.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Dependencias:** T-027, T-059. **Sin cierre:** Ninguna.
+- **Artefactos previstos:** `src/api/routes/data.py`, `tests/integration/api/test_analyses.py`. Su existencia aislada no prueba funcionamiento.
+- **Evidencia disponible:** [C61](evidence/T-061/validation.json) — SQL real/ASGI/worker y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
 ## T-062 — pendiente
 
@@ -622,7 +622,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
 - **Falta:** Construir paquete mínimo de evidencia y modelo estricto de salida, con lista de referencias permitidas.
 - **Criterio de salida contractual:** Paquete sin filas completas/secretos; límites de textos y claves extra comprobados; referencia inventada rechazada.
-- **Dependencias:** T-059, T-008. **Sin cierre:** T-059.
+- **Dependencias:** T-059, T-008. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `src/ai_agent/evidence.py`, `ai_agent/schemas.py`. Su existencia aislada no prueba funcionamiento.
 - **Evidencia funcional:** no disponible para acreditar la tarea.
 
@@ -642,7 +642,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
 - **Falta:** Seleccionar proveedor/modelo, registrar model_config_id, costos y límites y documentar variables secretas necesarias.
 - **Criterio de salida contractual:** Configuración registrada sin credenciales; presupuesto y límites comprobables; si falta acceso, integración real queda bloqueada y explícita.
-- **Dependencias:** T-023, T-062. **Sin cierre:** T-023;T-062.
+- **Dependencias:** T-023, T-062. **Sin cierre:** T-062.
 - **Artefactos previstos:** `infra/docker/config/models.json`, `docs/ai-provider.md`. Su existencia aislada no prueba funcionamiento.
 - **Evidencia funcional:** no disponible para acreditar la tarea.
 
@@ -652,7 +652,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
 - **Falta:** Implementar adaptador de proveedor y simulado, timeout, validación de respuesta, reintentos y telemetría de uso.
 - **Criterio de salida contractual:** Hasta tres intentos solo para errores transitorios; 30 s de timeout, 800 tokens y 6 000 caracteres verificados; auth inválida no entra en bucle.
-- **Dependencias:** T-063, T-064, T-024. **Sin cierre:** T-024;T-063;T-064.
+- **Dependencias:** T-063, T-064, T-024. **Sin cierre:** T-063;T-064.
 - **Artefactos previstos:** `src/ai_agent/providers.py`, `tests/unit/test_ai_provider.py`. Su existencia aislada no prueba funcionamiento.
 - **Evidencia funcional:** no disponible para acreditar la tarea.
 
@@ -662,7 +662,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
 - **Falta:** Implementar presupuesto de 20 explicaciones, orden estable, caché por versiones/paquete, estados y fallback identificado como template.
 - **Criterio de salida contractual:** Alerta 21 queda pending_budget; fallo conserva evidencia; reejecución no cobra ni persiste una explicación válida duplicada.
-- **Dependencias:** T-021, T-059, T-065. **Sin cierre:** T-059;T-065.
+- **Dependencias:** T-021, T-059, T-065. **Sin cierre:** T-065.
 - **Artefactos previstos:** `src/ai_agent/service.py`, `tests/integration/test_explanations.py`. Su existencia aislada no prueba funcionamiento.
 - **Evidencia funcional:** no disponible para acreditar la tarea.
 
@@ -672,7 +672,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
 - **Falta:** Implementar POST de explicación individual y completar contratos API del agente.
 - **Criterio de salida contractual:** Reintenta una fallida sin crear nueva anomalía; idempotencia y permisos verificados; OpenAPI actualizado con análisis/alertas/IA.
-- **Dependencias:** T-028, T-061, T-066. **Sin cierre:** T-028;T-061;T-066.
+- **Dependencias:** T-028, T-061, T-066. **Sin cierre:** T-066.
 - **Artefactos previstos:** `src/api/routes/explanations.py`, `tests/integration/api/test_explanations.py`. Su existencia aislada no prueba funcionamiento.
 - **Evidencia funcional:** no disponible para acreditar la tarea.
 
@@ -682,7 +682,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
 - **Falta:** Ejecutar integración controlada con proveedor real y revisar cinco explicaciones de las tres reglas, incluyendo alza y caída.
 - **Criterio de salida contractual:** Cinco casos cotejados con evidencia y checklist semántico; fixtures permitidos pero proveedor real obligatorio; registrar costo/modelo/prompt.
-- **Dependencias:** T-059, T-064 a T-067. **Sin cierre:** T-059;T-064;T-065;T-066;T-067.
+- **Dependencias:** T-059, T-064 a T-067. **Sin cierre:** T-064;T-065;T-066;T-067.
 - **Artefactos previstos:** `docs/ai-review.md`, manifiestos de explicaciones reales. Su existencia aislada no prueba funcionamiento.
 - **Evidencia funcional:** no disponible para acreditar la tarea.
 
@@ -692,7 +692,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Verificado o inspeccionado:** Cuenta SELECT dedicada y conexión nativa Desktop confirmada por el usuario: Navegador y tablas visibles con TCP explícito.
 - **Falta:** Documentar entorno/formato nativo entregable y refresh; guardar proyecto real y completar dependencias. Ver tablas no acredita importación ni modelo.
 - **Criterio de salida contractual:** Prueba de conexión Gold sin DDL/DML y ubicación del archivo de proyecto acordada; licencia o ausencia de app registradas como impedimento.
-- **Dependencias:** T-012, T-014, T-046. **Sin cierre:** T-046.
+- **Dependencias:** T-012, T-014, T-046. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `powerbi/README.md`, `docs/powerbi-environment.md`. Su existencia aislada no prueba funcionamiento.
 - **Evidencia disponible:** [P](environment/powerbi-connection.json) — histórica SQL real; [PU](environment/powerbi-tcp-diagnostic.json) — confirmación humana y diagnóstico TCP. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
@@ -702,7 +702,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Verificado o inspeccionado:** Inspección documental: descriptor PBIP con artifacts vacío; no hay modelo nativo ni consultas/relaciones verificadas.
 - **Falta:** Crear modelo y Power Query con SnapshotId/AnalysisId compatibles, roles geográficos y relaciones 1:*; probar refresh. El placeholder no es una implementación.
 - **Criterio de salida contractual:** Inspección de relaciones y refresh consistente; todos los hechos usan el mismo snapshot y análisis compatible, sin relaciones hecho-hecho.
-- **Dependencias:** T-069, T-046, T-059. **Sin cierre:** T-046;T-059;T-069.
+- **Dependencias:** T-069, T-046, T-059. **Sin cierre:** T-069.
 - **Artefactos previstos:** `powerbi/transit-bi.pbip` o proyecto equivalente, `powerbi/queries/`, `powerbi/model/`. Su existencia aislada no prueba funcionamiento.
 - **Evidencia funcional:** no disponible para acreditar la tarea.
 
@@ -712,7 +712,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Verificado o inspeccionado:** Inspección documental: medidas.dax importado del ZIP contiene fórmulas iniciales sin prueba en Desktop ni poblaciones completas del contrato.
 - **Falta:** Implementar medidas core.dax en modelo real, filtros de elegibilidad, cobertura de calidad y oráculo/población vacía. La suma firmada del borrador no sustituye BI-005.
 - **Criterio de salida contractual:** Oráculo y población vacía dan resultados del spec; importes no elegibles no cambian el conteo de viajes aceptados.
-- **Dependencias:** T-070, T-047. **Sin cierre:** T-047;T-070.
+- **Dependencias:** T-070, T-047. **Sin cierre:** T-070.
 - **Artefactos previstos:** `powerbi/measures/core.dax` y medidas en el modelo. Su existencia aislada no prueba funcionamiento.
 - **Evidencia funcional:** no disponible para acreditar la tarea.
 
@@ -722,7 +722,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Verificado o inspeccionado:** Inspección documental: el borrador medidas.dax incluye una razón sobre todos los registros; no acredita BI-008.
 - **Falta:** Implementar cociente con su población, participaciones y propinas tarjeta; validar SQL/DAX, ALLSELECTED y filtros. No cambiar fórmulas contractuales para aceptar el borrador.
 - **Criterio de salida contractual:** Distancia cero excluida solo del cociente correspondiente; filtros seleccionados definen participaciones; no atribuir propinas en efectivo.
-- **Dependencias:** T-070, T-047. **Sin cierre:** T-047;T-070.
+- **Dependencias:** T-070, T-047. **Sin cierre:** T-070.
 - **Artefactos previstos:** `powerbi/measures/ratios.dax` y medidas en el modelo. Su existencia aislada no prueba funcionamiento.
 - **Evidencia funcional:** no disponible para acreditar la tarea.
 
@@ -732,7 +732,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
 - **Falta:** Crear medidas de alertas y consulta de explicación única por alerta.
 - **Criterio de salida contractual:** Conteo SQL coincide pese a varios intentos IA; controles de filtros solo incluyen dimensiones compatibles con alertas.
-- **Dependencias:** T-070, T-061, T-066. **Sin cierre:** T-061;T-066;T-070.
+- **Dependencias:** T-070, T-061, T-066. **Sin cierre:** T-066;T-070.
 - **Artefactos previstos:** `powerbi/measures/alerts.dax`, consultas de FactAlert. Su existencia aislada no prueba funcionamiento.
 - **Evidencia funcional:** no disponible para acreditar la tarea.
 
@@ -762,7 +762,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
 - **Falta:** Conciliar cada medida Power BI con API/SQL sobre fixtures y filtros de fecha, origen y destino; exportar resultados.
 - **Criterio de salida contractual:** Conteos exactos y tolerancias PR-016 cumplidas; sumas, denominadores y relaciones comprobados, no solo capturas de tarjetas.
-- **Dependencias:** T-051, T-074, T-075, T-047. **Sin cierre:** T-047;T-051;T-074;T-075.
+- **Dependencias:** T-051, T-074, T-075, T-047. **Sin cierre:** T-074;T-075.
 - **Artefactos previstos:** `docs/powerbi-validation.md`, exportaciones/capturas sanitizadas. Su existencia aislada no prueba funcionamiento.
 - **Evidencia funcional:** no disponible para acreditar la tarea.
 
@@ -772,7 +772,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Verificado o inspeccionado:** Suites locales reales y sintéticas de warehouse con integridad, trazabilidad y vistas ejecutadas; hashes del código comparados.
 - **Falta:** Suite unificada desde vacío con migraciones/CI, QualityIssue/snapshots, límites 5 %/>5 % y todos los contratos API.
 - **Criterio de salida contractual:** Suites corren desde una DB vacía en SQL Server; cubren 5 %/>5 % y todos los endpoints; no certifican SQL usando SQLite.
-- **Dependencias:** T-052, T-059, T-060, T-061, T-067. **Sin cierre:** T-052;T-059;T-060;T-061;T-067.
+- **Dependencias:** T-052, T-059, T-060, T-061, T-067. **Sin cierre:** T-067.
 - **Artefactos previstos:** `tests/integration/test_warehouse.py`, `tests/integration/api/`, fixtures SQL. Su existencia aislada no prueba funcionamiento.
 - **Evidencia disponible:** [B](evidence/bronze/validation.json) — histórica SQL real; [S](evidence/silver/validation.json) — histórica SQL real; [ST](evidence/silver/rule-tests.json) — histórica SQL sintética; [G](evidence/gold/validation.json) — histórica SQL real; [GT](evidence/gold/rule-tests.json) — histórica SQL sintética; [V](evidence/views/validation.json) — histórica SQL real; [VT](evidence/views/control-tests.json) — histórica SQL sintética. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
@@ -782,7 +782,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Verificado o inspeccionado:** Reingesta Bronze y reconstrucción Gold secuenciales; rollback local ante fallo inyectado verificados.
 - **Falta:** Concurrencia, caída/lease del worker, máximo de intentos y reanálisis sin alertas duplicadas; snapshots previos disponibles en la plataforma.
 - **Criterio de salida contractual:** Lease recuperado, máximo de intentos respetado, mismos conteos y alertas y snapshot anterior disponible ante fallo.
-- **Dependencias:** T-048, T-060, T-077. **Sin cierre:** T-048;T-060;T-077.
+- **Dependencias:** T-048, T-060, T-077. **Sin cierre:** T-077.
 - **Artefactos previstos:** `tests/integration/test_recovery.py`, `tests/integration/test_idempotency.py`. Su existencia aislada no prueba funcionamiento.
 - **Evidencia disponible:** [B](evidence/bronze/validation.json) — histórica SQL real; [G](evidence/gold/validation.json) — histórica SQL real; [GT](evidence/gold/rule-tests.json) — histórica SQL sintética. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
@@ -792,7 +792,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Verificado o inspeccionado:** Comprobaciones acotadas de permisos ETL/Power BI, cifrado local y ausencia de administración en las conexiones probadas.
 - **Falta:** Suite de seguridad completa: rutas/redirects, tokens, SQL injection, límites, sanitización, contexto IA y escaneo de secretos Git/imágenes; permisos no prueban esos controles.
 - **Criterio de salida contractual:** Ataques de prueba rechazados y límites aplicados; ningún token/secret en Git, imagen, logs o reportes.
-- **Dependencias:** T-031, T-052, T-067, T-065, T-014, T-024. **Sin cierre:** T-024;T-031;T-052;T-065;T-067.
+- **Dependencias:** T-031, T-052, T-067, T-065, T-014, T-024. **Sin cierre:** T-065;T-067.
 - **Artefactos previstos:** `tests/integration/security/`, `docs/security-validation.md`. Su existencia aislada no prueba funcionamiento.
 - **Evidencia disponible:** [P](environment/powerbi-connection.json) — histórica SQL real; [SQL](environment/sql-connection-validation.json) — histórica SQL real; [B](evidence/bronze/validation.json) — histórica SQL real; [S](evidence/silver/validation.json) — histórica SQL real; [G](evidence/gold/validation.json) — histórica SQL real. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
@@ -812,7 +812,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Verificado o inspeccionado:** Guías locales contienen comandos de entorno y preservación del volumen; solo alcance documental/arranque histórico.
 - **Falta:** Runbook completo de migraciones, recuperación y backups; restauración sobre base aislada y reproducción por otra ejecución con trazabilidad.
 - **Criterio de salida contractual:** Otra ejecución sigue pasos y restaura sin perder trazabilidad; no hay reset destructivo en arranque; originales preservados.
-- **Dependencias:** T-022, T-045, T-067. **Sin cierre:** T-045;T-067.
+- **Dependencias:** T-022, T-045, T-067. **Sin cierre:** T-067.
 - **Artefactos previstos:** `README.md`, `docs/runbook.md`, procedimiento/script de backup. Su existencia aislada no prueba funcionamiento.
 - **Evidencia disponible:** [SQL](environment/sql-connection-validation.json) — histórica SQL real. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
@@ -822,7 +822,7 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Verificado o inspeccionado:** Archivo completo procesado; métricas históricas de duración de carga/transformación y conciliación disponibles.
 - **Falta:** Benchmark completo CPU/RAM/disco/pico de memoria por etapa, adquisición oficial contrastada y flujo de publicación/análisis/API; métricas parciales no son RNF-008 completo.
 - **Criterio de salida contractual:** Mes completo termina sin agotar recursos; conteos e integridad verificables; muestras no sustituyen esta ejecución; registrar hash y comparación local/oficial.
-- **Dependencias:** T-031, T-048 a T-051, T-059 a T-061, T-077, T-078. **Sin cierre:** T-031;T-048;T-049;T-050;T-051;T-059;T-060;T-061;T-077;T-078.
+- **Dependencias:** T-031, T-048 a T-051, T-059 a T-061, T-077, T-078. **Sin cierre:** T-077;T-078.
 - **Artefactos previstos:** `docs/benchmark.md`, reporte mensual de conciliación, manifiestos. Su existencia aislada no prueba funcionamiento.
 - **Evidencia disponible:** [B](evidence/bronze/validation.json) — histórica SQL real; [S](evidence/silver/validation.json) — histórica SQL real; [G](evidence/gold/validation.json) — histórica SQL real. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 

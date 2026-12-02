@@ -1,8 +1,8 @@
 # Matriz conciliada de trazabilidad — TRANSIT BI
 
-Corte documental: 2026-12-01. Contrato **spec.md 5.0.0**; plan **5.0.5**. Inventario: **188 requisitos/criterios/pruebas + 6 decisiones = 194 IDs**, enlazados a **85 tareas**. La cobertura de relaciones es documental; no significa que los requisitos estén implementados o aceptados.
+Corte documental: 2026-12-01. Contrato **spec.md 5.0.0**; plan **5.0.7**. Inventario: **188 requisitos/criterios/pruebas + 6 decisiones = 194 IDs**, enlazados a **85 tareas**. La cobertura de relaciones es documental; no significa que los requisitos estén implementados o aceptados.
 
-Estado de tareas: **22 en curso, 41 pendientes, 0 bloqueada, 22 terminadas**. Ningún CA se declara aceptado. Se preservan IDs, dependencias y evidencias históricas; las decisiones contractuales aprobadas constan en ADR.
+Estado de tareas: **7 en curso, 17 pendientes, 0 bloqueada, 61 terminadas**. Ningún CA se declara aceptado. Se preservan IDs, dependencias y evidencias históricas; las decisiones contractuales aprobadas constan en ADR.
 
 - [Desglose por las 85 tareas](task-reconciliation.md): verificado, faltante, dependencias y criterio de salida.
 - [Registro estructurado](task-status.csv): una fila por tarea, con alcances y tipo de evidencia.
@@ -15,14 +15,14 @@ Las pruebas PR de la matriz son **previstas**; su asociación no acredita su eje
 
 | Componente | Evidencia disponible | Falta para el alcance contractual |
 | --- | --- | --- |
-| Python / SQL Docker | Entorno Windows, ODBC, SQL 2022 y tres dependencias CLI verificados | Windows: lock completo, wheel e imports comprobados; Linux, imagen Python y migraciones pendientes |
-| Bronze | 2964624 filas y reingesta secuencial sin duplicados; catálogo posterior de 265 zonas | Manifiesto UUID/versionado, record_hash, checkpoints/concurrencia y adquisición oficial |
-| Silver | 2964624 conservadas; 2963720 elegibles + 904 rechazadas; políticas implementadas probadas | QualityIssue, reglas adicionales, predicados KPI y compuerta 5 %/>5 % |
-| Gold | Seis dimensiones y 2963720 hechos; idempotencia local y rollback comprobados | Publicaciones históricas, FactQualityRow, carga/publicación histórica y consumidores de snapshots |
-| Vistas / auditoría | 04 y 05 completos; 25 controles reales y 21 sintéticos; comparaciones por fila/grupo | Vistas enriquecidas, snapshots y consumidores completos |
+| Python / SQL Docker | Python 3.14.7, ODBC, SQL Server 2022, imágenes y V001–V015 comprobados | Benchmark integral y reconstrucción/restauración posteriores |
+| Bronze | 2964624 filas, UUID/manifiestos/checkpoints/hash, descarga oficial contrastada | Recuperación integral y benchmark final T-078/T-082 |
+| Silver | 2964624 conservadas, 2963720 aceptadas, 904 rechazadas; DQ/incidencias y compuerta exacta verificados | Consumidores BI y aceptación integral |
+| Gold | Seis dimensiones, 2963720 hechos, snapshots/calidad y publicación transaccional operativos | Modelo semántico y dashboards contractuales |
+| Vistas / auditoría | 04/05 completos y oráculo SQL/JSON/filtros verificados | DAX y validación integral de consumidores |
 | Power BI | Cuenta SELECT y conexión nativa confirmadas por usuario | PBIP real, Import, relaciones, medidas contractuales y dos dashboards/refresh |
 | Agentes de desarrollo | Ocho perfiles comprobados estáticamente | Prueba de selección/comportamiento en Copilot; no son el agente analítico del producto |
-| API / worker / detector / IA / CI | CI inicial real verde; contratos y tareas de plataforma definidos | API/worker/detector/IA y sus pruebas funcionales; proveedor real y aceptación integral |
+| API / worker / detector / IA / CI | API autenticada/worker real, tres detectores retrospectivos y alertas deterministas con pruebas SQL | Proveedor IA real, presupuesto/revisión, benchmark y aceptación final; CI inicial separado de integraciones SQL |
 
 ## Correcciones documentales y límites
 
@@ -83,27 +83,67 @@ Comandos históricos y entradas constan en los informes enlazados; no fueron eje
 | C20 | SQL Server real, Linux/Compose y unitarias | Hecho local conservado y complemento FactTripSnapshot con todas las medidas/flags/FKs e índice snapshot; FactQualityRow admite rechazos sin fecha/hora inventada. Granos/FKs probados. | [Resultado](evidence/T-020/validation.json); [pasos/contexto](evidence/T-020/evidence.md) |
 | C21 | SQL Server real, Linux/Compose y unitarias | Análisis/evaluaciones/alertas/explicaciones separados; identidad única, contrato IA-012 determinista y estado de explicación independiente probados; worker sin UPDATE de evidencia. | [Resultado](evidence/T-021/validation.json); [pasos/contexto](evidence/T-021/evidence.md) |
 | C22 | SQL Server real, Linux/Compose y unitarias | Cuatro servicios Compose declarados, dependencias por salud/migración y volúmenes separados; config y migrador real con todas las versiones aprobados. | [Resultado](evidence/T-022/validation.json); [pasos/contexto](evidence/T-022/evidence.md) |
+| IQ | unitarias reales; sin SQL nuevo | 219 unitarias: entrada local, hashes, componentes, KPI y frontera de rechazo | [Resultado](evidence/ingestion-quality-progress.json); [pasos/contexto](evidence/ingestion-quality-progress.md) |
+| C23 | SQL real/worker/mes completo y unitarias | Settings tipados, secretos enmascarados, límites y endpoint SQL local validados. | [Resultado](evidence/T-023/validation.json); [pasos/contexto](evidence/T-023/evidence.md) |
+| C24 | SQL real/worker/mes completo y unitarias | JSON correlacionado por request/job/run, redacción y RSS nativo muestreado cada 50 ms; tiempos y filas por etapa verificados. | [Resultado](evidence/T-024/validation.json); [pasos/contexto](evidence/T-024/evidence.md) |
+| C25 | SQL real/worker/mes completo y unitarias | API real en Compose, live 200 y ready 503 por base ausente/migración pendiente; recuperación a 200 con SQL real. | [Resultado](evidence/T-025/validation.json); [pasos/contexto](evidence/T-025/evidence.md) |
+| C28 | SQL real/worker/mes completo y unitarias | Encolado idempotente y conflicto de cuerpo, dos consumidores con una reclamación, lease y heartbeat probados en SQL real. | [Resultado](evidence/T-028/validation.json); [pasos/contexto](evidence/T-028/evidence.md) |
+| C29 | SQL real/worker/mes completo y unitarias | Worker real en Compose; despacho completo local a Gold, heartbeat 30 s/lease 120 s, recuperación y tres intentos, compuerta de arranque comprobados. | [Resultado](evidence/T-029/validation.json); [pasos/contexto](evidence/T-029/evidence.md) |
+| C30 | SQL real/worker/mes completo y unitarias | Entrada local confinada por basename y procedencia local_unverified persistida por el worker; original conservado. | [Resultado](evidence/T-030/validation.json); [pasos/contexto](evidence/T-030/evidence.md) |
+| C31 | SQL real/worker/mes completo y unitarias | Streaming HTTPS validado, redirecciones restringidas, límites/timeouts/reintentos y publicación atómica; descarga oficial real coincide con el original. | [Resultado](evidence/T-031/validation.json); [pasos/contexto](evidence/T-031/evidence.md) |
+| C32 | SQL real/worker/mes completo y unitarias | Manifiesto/hash/esquema/filas y UUID persistidos; hash repetido reutiliza; período conflictivo lanza 409 tipificado o termina el trabajo failed/source_period_conflict sin publicar. | [Resultado](evidence/T-032/validation.json); [pasos/contexto](evidence/T-032/evidence.md) |
+| C33 | SQL real/worker/mes completo y unitarias | Carga modular con checkpoint y hash, reinicio sin duplicar y lote acotado; fuente mensual completa comparada en las 19 columnas; catálogo de 265 zonas versionado. | [Resultado](evidence/T-033/validation.json); [pasos/contexto](evidence/T-033/evidence.md) |
+| C34 | SQL real/worker/mes completo y unitarias | Hash canónico independiente de posición; grupos persistidos por archivo; las dos filas duplicadas reciben WARN y ninguna desaparece. | [Resultado](evidence/T-034/validation.json); [pasos/contexto](evidence/T-034/evidence.md) |
+| C35 | SQL real/worker/mes completo y unitarias | Normalización modular de códigos, timestamps locales, DECIMAL(19,4), no finitos/fracciones/overflow y duración por límites de segundo probados. | [Resultado](evidence/T-035/validation.json); [pasos/contexto](evidence/T-035/evidence.md) |
+| C36 | SQL real/worker/mes completo y unitarias | Reglas temporales integradas: fecha nula, fuera de mes, duración no positiva, 86400/>86400 y cruce a febrero; no DELETE persistente. | [Resultado](evidence/T-036/validation.json); [pasos/contexto](evidence/T-036/evidence.md) |
+| C37 | SQL real/worker/mes completo y unitarias | Distancia NULL/negativa rechaza; cero/extrema, importes y pasajeros observan; signos pequeños sobreviven al redondeo y filas se conservan. | [Resultado](evidence/T-037/validation.json); [pasos/contexto](evidence/T-037/evidence.md) |
+| C38 | SQL real/worker/mes completo y unitarias | Referencias a catálogos congelados, código original preservado, 264 distinto de -1 y desconocidos sin pérdida del viaje probados. | [Resultado](evidence/T-038/validation.json); [pasos/contexto](evidence/T-038/evidence.md) |
+| C39 | SQL real/worker/mes completo y unitarias | Comprobación de componentes a USD 0,02 y no disponible si falta componente; predicados por KPI con NULL/rechazos/cero probados. | [Resultado](evidence/T-039/validation.json); [pasos/contexto](evidence/T-039/evidence.md) |
+| C40 | SQL real/worker/mes completo y unitarias | Clasificador conectado a upsert Silver y QualityIssue única por fila/regla; multicausa, conteo distinto y triggers anti-DELETE probados. | [Resultado](evidence/T-040/validation.json); [pasos/contexto](evidence/T-040/evidence.md) |
+| C41 | SQL real/worker/mes completo y unitarias | Compuerta exacta 5 %/>5 % en Python y SQL, failed/quality_gate_failed y diagnóstico persistidos; publicación anterior intacta. | [Resultado](evidence/T-041/validation.json); [pasos/contexto](evidence/T-041/evidence.md) |
+| C42 | SQL real/worker/mes completo y unitarias | Dimensiones deterministas/catálogos conectados al pipeline; claves estables, febrero y desconocidos probados en ejecución y repetición. | [Resultado](evidence/T-042/validation.json); [pasos/contexto](evidence/T-042/evidence.md) |
+| C43 | SQL real/worker/mes completo y unitarias | FactQualityRow recibe cada fila, incluso rechazos; fecha/hora ausente sin miembro inventado y ambas zonas conservadas; observado cuenta filas. | [Resultado](evidence/T-043/validation.json); [pasos/contexto](evidence/T-043/evidence.md) |
+| C44 | SQL real/worker/mes completo y unitarias | Gold canónico invocado dentro de publicación; solo elegibles, medidas/flags y claves conservados; fixture y núcleo mensual verificados. | [Resultado](evidence/T-044/validation.json); [pasos/contexto](evidence/T-044/evidence.md) |
+| C45 | SQL real/worker/mes completo y unitarias | Reemplazo Gold, snapshot de viajes/calidad y activación unidos transaccionalmente; repetición reutiliza y fallo tras DELETE restaura hechos y publicación. | [Resultado](evidence/T-045/validation.json); [pasos/contexto](evidence/T-045/evidence.md) |
+| C46 | SQL real/worker/mes completo y unitarias | Cuatro vistas 04 y 05 completo revalidados: 25 controles reales, controles sintéticos históricos y ausencia de diferencias de valores/grupos. | [Resultado](evidence/T-046/validation.json); [pasos/contexto](evidence/T-046/evidence.md) |
+| C47 | SQL real/worker/mes completo y unitarias | SQL independiente del oráculo 4/30/15/5÷3/25/5, filtros temporales/ambas zonas, participaciones, propinas, vacío y alertas sin multiplicación verificados. | [Resultado](evidence/T-047/validation.json); [pasos/contexto](evidence/T-047/evidence.md) |
+| C26 | SQL real/ASGI/worker y unitarias | Bearer reader/operator independientes, comparación constante, 401/403 antes de procesar cuerpos y CORS deshabilitado verificados. | [Resultado](evidence/T-026/validation.json); [pasos/contexto](evidence/T-026/evidence.md) |
+| C27 | SQL real/ASGI/worker y unitarias | Cuerpos/respuestas estrictos, enums/UUID, errores uniformes sin valores sensibles, 64 KiB, Idempotency-Key y cursor acotado por filtros probados. | [Resultado](evidence/T-027/validation.json); [pasos/contexto](evidence/T-027/evidence.md) |
+| C48 | SQL real/ASGI/worker y unitarias | POST encola 202/Location; cuerpo canónico reutiliza trabajo; 409 por clave/cuerpo; completo retorna 200; conflicto de período falla asíncronamente sin cambiar publicación. | [Resultado](evidence/T-048/validation.json); [pasos/contexto](evidence/T-048/evidence.md) |
+| C49 | SQL real/ASGI/worker y unitarias | GET de trabajo/run/calidad coincide con SQL, incluye intentos/fase/UUID/conteos; errores y recursos ausentes están sanitizados. | [Resultado](evidence/T-049/validation.json); [pasos/contexto](evidence/T-049/evidence.md) |
+| C50 | SQL real/ASGI/worker y unitarias | Publicación ausente 404, activa retorna snapshot/versiones; fallo de análisis conserva la publicación y su consulta HTTP. | [Resultado](evidence/T-050/validation.json); [pasos/contexto](evidence/T-050/evidence.md) |
+| C51 | SQL real/ASGI/worker y unitarias | Métricas por snapshot/rango exclusivo y ambas zonas, unidades y denominadores; SQL/JSON cotejados con PR-015, vacío/null e inyección/filtros inválidos probados. | [Resultado](evidence/T-051/validation.json); [pasos/contexto](evidence/T-051/evidence.md) |
+| C52 | SQL real/ASGI/worker y unitarias | Contratos de datos positivos/negativos, autenticación, idempotencia, filtros y OpenAPI exportado con modelos/respuestas/ejemplos y todas las rutas funcionales protegidas. | [Resultado](evidence/T-052/validation.json); [pasos/contexto](evidence/T-052/evidence.md) |
+| C53 | SQL real/ASGI/worker y unitarias | anomaly-v1 y esquema JSON estrictos exportados; umbrales/mínimos contractuales, modo retrospectivo y hash canónico sensible a parámetros probados. | [Resultado](evidence/T-053/validation.json); [pasos/contexto](evidence/T-053/evidence.md) |
+| C54 | SQL real/ASGI/worker y unitarias | Grilla 31×24 por zona resuelta, cero solo con snapshot publicado, referencia de otras fechas/day_type y cobertura -1; soporte 5/6 probado. | [Resultado](evidence/T-054/validation.json); [pasos/contexto](evidence/T-054/evidence.md) |
+| C55 | SQL real/ASGI/worker y unitarias | Mediana par/impar, MAD cero/positivo, score, referencia cero, puertas y severidad con fracciones exactas; cuantización solo después de decidir. | [Resultado](evidence/T-055/validation.json); [pasos/contexto](evidence/T-055/evidence.md) |
+| C56 | SQL real/ASGI/worker y unitarias | Demanda 100→0 high, 100→110 normal, mínimo de mediana 20 y sin soporte mínimo observado; caída a cero persistida en SQL. | [Resultado](evidence/T-056/validation.json); [pasos/contexto](evidence/T-056/evidence.md) |
+| C57 | SQL real/ASGI/worker y unitarias | Importe 20→30 medium con soporte 30; 29 no evaluable; SQL demuestra exclusión de importes negativos de suma/conteo. | [Resultado](evidence/T-057/validation.json); [pasos/contexto](evidence/T-057/evidence.md) |
+| C58 | SQL real/ASGI/worker y unitarias | Duración en minutos 10→20 high, soporte mínimo y casos normales comprobados; promedio persistido concuerda con el fixture. | [Resultado](evidence/T-058/validation.json); [pasos/contexto](evidence/T-058/evidence.md) |
+| C59 | SQL real/ASGI/worker y unitarias | 2232 evaluaciones: normales/anómalas/no evaluables; tres alertas únicas; reanálisis reutiliza, configuración separa identidad, fallo tras lote revierte todo y conserva snapshot. | [Resultado](evidence/T-059/validation.json); [pasos/contexto](evidence/T-059/evidence.md) |
+| C60 | SQL real/ASGI/worker y unitarias | POST de análisis valida publicación/versión/permisos, encola 202, reutiliza por configuración y completa 200; GET expone configuración/hash, estados, conteos y cobertura. | [Resultado](evidence/T-060/validation.json); [pasos/contexto](evidence/T-060/evidence.md) |
+| C61 | SQL real/ASGI/worker y unitarias | Lista/detalle con evidencia IA-012, filtros y keyset sin duplicados; múltiples explicaciones no multiplican alertas y se prefiere la válida sobre un fallo posterior. | [Resultado](evidence/T-061/validation.json); [pasos/contexto](evidence/T-061/evidence.md) |
 
 ## Cobertura del inventario
 
 | Familia | IDs inventariados | IDs con tarea | Con evidencia de alcance parcial | Sin evidencia funcional específica |
 | --- | --- | --- | --- | --- |
 | SDD | 5 | 5 | 5 | 0 |
-| RF | 11 | 11 | 6 | 5 |
+| RF | 11 | 11 | 8 | 3 |
 | RNF | 8 | 8 | 7 | 1 |
-| ARQ | 9 | 9 | 6 | 3 |
-| DAT | 21 | 21 | 19 | 2 |
+| ARQ | 9 | 9 | 8 | 1 |
+| DAT | 21 | 21 | 21 | 0 |
 | DW | 18 | 18 | 18 | 0 |
-| DQ | 16 | 16 | 14 | 2 |
-| API | 22 | 22 | 0 | 22 |
-| BI | 15 | 15 | 0 | 15 |
-| AN | 14 | 14 | 2 | 12 |
+| DQ | 16 | 16 | 16 | 0 |
+| API | 22 | 22 | 19 | 3 |
+| BI | 15 | 15 | 8 | 7 |
+| AN | 14 | 14 | 14 | 0 |
 | IA | 12 | 12 | 2 | 10 |
-| SEG | 10 | 10 | 6 | 4 |
+| SEG | 10 | 10 | 8 | 2 |
 | PR | 16 | 16 | 13 | 3 |
 | CA | 11 | 11 | 8 | 3 |
 | DEC | 6 | 6 | 5 | 1 |
 
 ## Aceptación del MVP
 
-CA-001 a CA-011 permanecen sin aceptar. Los resultados locales contribuyen parcialmente a algunos criterios; API, detector, IA real, dashboards, CI, reconstrucción/restauración y recorrido integral mantienen sus verificaciones pendientes.
+CA-001 a CA-011 permanecen sin aceptar integralmente. Pipeline mensual, API, detector y CI aportan evidencias verificadas; proveedor IA, DAX/dashboards, benchmark/restauración y recorrido integral mantienen sus tareas posteriores.

@@ -1,0 +1,1148 @@
+{
+  "result": "passed",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "tests": 284,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "command": "python -m pytest tests/unit -q --basetemp=.cache/pytest-api-anomalies-final-2 --junitxml=.cache/api-anomalies-unit.xml",
+  "junit_sha256": "7543b423681da3577b35b9807852e94f1516b5738eee8182310b1688903b6854",
+  "cases": [
+    {
+      "class": "tests.unit.test_anomalies",
+      "name": "test_contractual_alerts[demand_hourly-100-0-high]"
+    },
+    {
+      "class": "tests.unit.test_anomalies",
+      "name": "test_contractual_alerts[demand_hourly-100-150-medium]"
+    },
+    {
+      "class": "tests.unit.test_anomalies",
+      "name": "test_contractual_alerts[amount_hourly-20-30-medium]"
+    },
+    {
+      "class": "tests.unit.test_anomalies",
+      "name": "test_contractual_alerts[duration_hourly-10-20-high]"
+    },
+    {
+      "class": "tests.unit.test_anomalies",
+      "name": "test_normal_support_and_reference_boundaries"
+    },
+    {
+      "class": "tests.unit.test_anomalies",
+      "name": "test_exact_rational_relative_gate_and_reference_zero"
+    },
+    {
+      "class": "tests.unit.test_anomalies",
+      "name": "test_even_median_mad_and_score"
+    },
+    {
+      "class": "tests.unit.test_anomalies",
+      "name": "test_full_grid_excludes_unknown_and_evaluated_date"
+    },
+    {
+      "class": "tests.unit.test_anomalies",
+      "name": "test_configuration_hash_canonical_and_sensitive"
+    },
+    {
+      "class": "tests.unit.test_anomalies",
+      "name": "test_positive_mad_score_gate_and_exact_demand_median"
+    },
+    {
+      "class": "tests.unit.test_api_contracts",
+      "name": "test_authentication_precedes_body_parsing"
+    },
+    {
+      "class": "tests.unit.test_api_contracts",
+      "name": "test_reader_cannot_post"
+    },
+    {
+      "class": "tests.unit.test_api_contracts",
+      "name": "test_validation_before_database[body0]"
+    },
+    {
+      "class": "tests.unit.test_api_contracts",
+      "name": "test_validation_before_database[body1]"
+    },
+    {
+      "class": "tests.unit.test_api_contracts",
+      "name": "test_validation_before_database[body2]"
+    },
+    {
+      "class": "tests.unit.test_api_contracts",
+      "name": "test_validation_before_database[body3]"
+    },
+    {
+      "class": "tests.unit.test_api_contracts",
+      "name": "test_uuid_and_body_limit_errors_uniform"
+    },
+    {
+      "class": "tests.unit.test_api_contracts",
+      "name": "test_cursor_roundtrip_and_scope_rejection"
+    },
+    {
+      "class": "tests.unit.test_api_contracts",
+      "name": "test_openapi_protects_every_functional_operation"
+    },
+    {
+      "class": "tests.unit.test_api_contracts",
+      "name": "test_idempotency_header_required_and_bounded[None]"
+    },
+    {
+      "class": "tests.unit.test_api_contracts",
+      "name": "test_idempotency_header_required_and_bounded[]"
+    },
+    {
+      "class": "tests.unit.test_api_contracts",
+      "name": "test_idempotency_header_required_and_bounded[key2]"
+    },
+    {
+      "class": "tests.unit.test_api_contracts",
+      "name": "test_cors_disabled_by_default"
+    },
+    {
+      "class": "tests.unit.test_catalogs",
+      "name": "test_all_observed_codes_accounted_for[RatecodeID]"
+    },
+    {
+      "class": "tests.unit.test_catalogs",
+      "name": "test_all_observed_codes_accounted_for[VendorID]"
+    },
+    {
+      "class": "tests.unit.test_catalogs",
+      "name": "test_all_observed_codes_accounted_for[payment_type]"
+    },
+    {
+      "class": "tests.unit.test_catalogs",
+      "name": "test_all_observed_codes_accounted_for[store_and_fwd_flag]"
+    },
+    {
+      "class": "tests.unit.test_catalogs",
+      "name": "test_vendor_six_not_assigned_2025_interpretation"
+    },
+    {
+      "class": "tests.unit.test_catalogs",
+      "name": "test_missing_and_unrecognized_preserve_contract[RatecodeID]"
+    },
+    {
+      "class": "tests.unit.test_catalogs",
+      "name": "test_missing_and_unrecognized_preserve_contract[VendorID]"
+    },
+    {
+      "class": "tests.unit.test_catalogs",
+      "name": "test_missing_and_unrecognized_preserve_contract[payment_type]"
+    },
+    {
+      "class": "tests.unit.test_catalogs",
+      "name": "test_missing_and_unrecognized_preserve_contract[store_and_fwd_flag]"
+    },
+    {
+      "class": "tests.unit.test_catalogs",
+      "name": "test_zero_and_99_are_real_codes_not_null"
+    },
+    {
+      "class": "tests.unit.test_catalogs",
+      "name": "test_refuse_untyped_numeric_code[True]"
+    },
+    {
+      "class": "tests.unit.test_catalogs",
+      "name": "test_refuse_untyped_numeric_code[1.5]"
+    },
+    {
+      "class": "tests.unit.test_catalogs",
+      "name": "test_refuse_untyped_numeric_code[nan]"
+    },
+    {
+      "class": "tests.unit.test_catalogs",
+      "name": "test_refuse_untyped_numeric_code[1]"
+    },
+    {
+      "class": "tests.unit.test_catalogs",
+      "name": "test_catalog_generation_matches_frozen_files"
+    },
+    {
+      "class": "tests.unit.test_ci_repository_policy",
+      "name": "test_blocks_forbidden_candidates[.env]"
+    },
+    {
+      "class": "tests.unit.test_ci_repository_policy",
+      "name": "test_blocks_forbidden_candidates[.env.production]"
+    },
+    {
+      "class": "tests.unit.test_ci_repository_policy",
+      "name": "test_blocks_forbidden_candidates[nested/.env]"
+    },
+    {
+      "class": "tests.unit.test_ci_repository_policy",
+      "name": "test_blocks_forbidden_candidates[data/raw/trip.csv]"
+    },
+    {
+      "class": "tests.unit.test_ci_repository_policy",
+      "name": "test_blocks_forbidden_candidates[data/raw/trip.parquet]"
+    },
+    {
+      "class": "tests.unit.test_ci_repository_policy",
+      "name": "test_blocks_forbidden_candidates[data/processed/summary.csv]"
+    },
+    {
+      "class": "tests.unit.test_ci_repository_policy",
+      "name": "test_blocks_forbidden_candidates[tests/sample.PARQUET]"
+    },
+    {
+      "class": "tests.unit.test_ci_repository_policy",
+      "name": "test_blocks_forbidden_candidates[.venv/Lib/example.py]"
+    },
+    {
+      "class": "tests.unit.test_ci_repository_policy",
+      "name": "test_blocks_forbidden_candidates[.cache/report.json]"
+    },
+    {
+      "class": "tests.unit.test_ci_repository_policy",
+      "name": "test_blocks_forbidden_candidates[powerbi/report.pbix]"
+    },
+    {
+      "class": "tests.unit.test_ci_repository_policy",
+      "name": "test_blocks_forbidden_candidates[powerbi/report/.pbi/cache]"
+    },
+    {
+      "class": "tests.unit.test_ci_repository_policy",
+      "name": "test_blocks_forbidden_candidates[volumes/transit.mdf]"
+    },
+    {
+      "class": "tests.unit.test_ci_repository_policy",
+      "name": "test_blocks_forbidden_candidates[private.key]"
+    },
+    {
+      "class": "tests.unit.test_ci_repository_policy",
+      "name": "test_blocks_forbidden_candidates[weights/model.gguf]"
+    },
+    {
+      "class": "tests.unit.test_ci_repository_policy",
+      "name": "test_blocks_forbidden_candidates[infra/terraform/state.tfstate]"
+    },
+    {
+      "class": "tests.unit.test_ci_repository_policy",
+      "name": "test_allows_sources_documentation_and_templates[.env.example]"
+    },
+    {
+      "class": "tests.unit.test_ci_repository_policy",
+      "name": "test_allows_sources_documentation_and_templates[data/raw/README.md]"
+    },
+    {
+      "class": "tests.unit.test_ci_repository_policy",
+      "name": "test_allows_sources_documentation_and_templates[data/raw/.gitkeep]"
+    },
+    {
+      "class": "tests.unit.test_ci_repository_policy",
+      "name": "test_allows_sources_documentation_and_templates[data/processed/README.md]"
+    },
+    {
+      "class": "tests.unit.test_ci_repository_policy",
+      "name": "test_allows_sources_documentation_and_templates[tests/fixtures/builders.py]"
+    },
+    {
+      "class": "tests.unit.test_ci_repository_policy",
+      "name": "test_allows_sources_documentation_and_templates[requirements-dev.lock]"
+    },
+    {
+      "class": "tests.unit.test_ci_repository_policy",
+      "name": "test_allows_sources_documentation_and_templates[.github/workflows/ci.yml]"
+    },
+    {
+      "class": "tests.unit.test_ci_repository_policy",
+      "name": "test_candidate_policy_checks_tracked_and_untracked_before_copy"
+    },
+    {
+      "class": "tests.unit.test_ci_repository_policy",
+      "name": "test_candidate_policy_rejects_escape_from_workspace"
+    },
+    {
+      "class": "tests.unit.test_ci_repository_policy",
+      "name": "test_candidate_policy_returns_existing_safe_files"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_physical_schema_compatibility[valid]"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_physical_schema_compatibility[missing_required]"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_physical_schema_compatibility[missing_optional]"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_physical_schema_compatibility[extra_column]"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_physical_schema_compatibility[wrong_timestamp_type]"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_physical_schema_compatibility[integral_float_code]"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_physical_schema_compatibility[fractional_code]"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_physical_schema_compatibility[null_code]"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_physical_schema_compatibility[nan_code]"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_physical_schema_compatibility[infinite_code]"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_physical_schema_compatibility[overflow_code]"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_physical_schema_compatibility[empty]"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_row_codes_observed_without_rejecting_the_file[integral_float_code-representable]"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_row_codes_observed_without_rejecting_the_file[fractional_code-invalid]"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_row_codes_observed_without_rejecting_the_file[null_code-null]"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_row_codes_observed_without_rejecting_the_file[nan_code-invalid]"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_row_codes_observed_without_rejecting_the_file[infinite_code-invalid]"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_row_codes_observed_without_rejecting_the_file[overflow_code-invalid]"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_descriptor_rejects_duplicate_extra_column_names_and_timezone"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_nullable_values_do_not_make_required_columns_optional"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_manifest_local_and_official_modes_are_distinct"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_invalid_manifest_is_rejected_without_echoing_values[change0]"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_invalid_manifest_is_rejected_without_echoing_values[change1]"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_invalid_manifest_is_rejected_without_echoing_values[change2]"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_invalid_manifest_is_rejected_without_echoing_values[change3]"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_invalid_manifest_is_rejected_without_echoing_values[change4]"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_invalid_manifest_is_rejected_without_echoing_values[change5]"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_invalid_manifest_is_rejected_without_echoing_values[change6]"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_invalid_manifest_is_rejected_without_echoing_values[change7]"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_invalid_manifest_is_rejected_without_echoing_values[change8]"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_invalid_manifest_is_rejected_without_echoing_values[change9]"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_invalid_manifest_is_rejected_without_echoing_values[change10]"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_invalid_manifest_is_rejected_without_echoing_values[change11]"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_invalid_manifest_is_rejected_without_echoing_values[change12]"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_manifest_duplicate_physical_columns_fail"
+    },
+    {
+      "class": "tests.unit.test_data_contracts",
+      "name": "test_contract_files_are_valid_reproducible_and_current"
+    },
+    {
+      "class": "tests.unit.test_data_profile",
+      "name": "test_profile_is_complete_bounded_and_conserves_original"
+    },
+    {
+      "class": "tests.unit.test_data_profile",
+      "name": "test_null_nan_inf_and_all_null_have_distinct_counts"
+    },
+    {
+      "class": "tests.unit.test_data_profile",
+      "name": "test_category_limit_is_explicit_and_retained_counts_stay_exact"
+    },
+    {
+      "class": "tests.unit.test_data_profile",
+      "name": "test_extended_timestamp_does_not_require_python_datetime"
+    },
+    {
+      "class": "tests.unit.test_data_profile",
+      "name": "test_empty_profile_still_reports_schema"
+    },
+    {
+      "class": "tests.unit.test_data_profile",
+      "name": "test_rejects_invalid_batch_size[0]"
+    },
+    {
+      "class": "tests.unit.test_data_profile",
+      "name": "test_rejects_invalid_batch_size[50001]"
+    },
+    {
+      "class": "tests.unit.test_data_profile",
+      "name": "test_rejects_invalid_batch_size[True]"
+    },
+    {
+      "class": "tests.unit.test_data_profile",
+      "name": "test_rejects_invalid_batch_size[1.5]"
+    },
+    {
+      "class": "tests.unit.test_data_profile",
+      "name": "test_detects_source_change_during_scan"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_source_fixture_has_exact_physical_schema"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_each_schema_case_round_trips_as_small_parquet[valid]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_each_schema_case_round_trips_as_small_parquet[missing_required]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_each_schema_case_round_trips_as_small_parquet[missing_optional]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_each_schema_case_round_trips_as_small_parquet[extra_column]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_each_schema_case_round_trips_as_small_parquet[wrong_timestamp_type]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_each_schema_case_round_trips_as_small_parquet[integral_float_code]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_each_schema_case_round_trips_as_small_parquet[fractional_code]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_each_schema_case_round_trips_as_small_parquet[null_code]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_each_schema_case_round_trips_as_small_parquet[nan_code]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_each_schema_case_round_trips_as_small_parquet[infinite_code]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_each_schema_case_round_trips_as_small_parquet[overflow_code]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_each_schema_case_round_trips_as_small_parquet[empty]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_schema_cases_distinguish_contract_and_row_quality"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_cases_preserve_critical_boundaries_and_multiple_causes"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[valid]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[missing_pickup]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[missing_dropoff]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[zero_duration]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[negative_duration]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[before_month]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[after_month]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[cross_month]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[exact_24h]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[over_24h]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[null_distance]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[negative_distance]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[tiny_negative_distance]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[zero_distance]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[distance_200]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[distance_over_200]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[null_total]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[negative_total]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[nan_total]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[infinite_total]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[negative_fare_amount]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[negative_extra]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[negative_mta_tax]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[negative_tip_amount]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[negative_tolls_amount]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[negative_improvement_surcharge]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[negative_congestion_surcharge]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[negative_Airport_fee]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[null_component]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[null_zone]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[unresolved_zone]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[unknown_payment]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[unknown_vendor]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[unknown_rate]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[unknown_store_forward]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[passengers_null]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[passengers_zero]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[passengers_negative]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[passengers_seven]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[passengers_six]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[amount_exact_tolerance]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[amount_over_tolerance]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[multiple_critical]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_rows_can_be_encoded_without_changing_original_input[multiple_warnings]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_factories_do_not_share_mutable_rows"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_quality_gate_has_exact_and_above_five_percent_inputs"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_semantic_oracle_exact_tuples_and_independent_denominators"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_anomaly_cases_cover_each_rule_and_reference_boundaries"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_zone_csv_cases[valid]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_zone_csv_cases[duplicate_id]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_zone_csv_cases[missing_column]"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_parquet_is_deterministic_and_does_not_overwrite"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_writers_refuse_raw_directory"
+    },
+    {
+      "class": "tests.unit.test_fixture_builders",
+      "name": "test_ai_cases_are_data_without_live_provider"
+    },
+    {
+      "class": "tests.unit.test_health",
+      "name": "test_liveness_does_not_connect"
+    },
+    {
+      "class": "tests.unit.test_health",
+      "name": "test_readiness_does_not_expose_exceptions"
+    },
+    {
+      "class": "tests.unit.test_health",
+      "name": "test_request_has_correlated_json_log"
+    },
+    {
+      "class": "tests.unit.test_local_source",
+      "name": "test_local_file_preserved"
+    },
+    {
+      "class": "tests.unit.test_local_source",
+      "name": "test_reject_unsafe_names[../x.parquet]"
+    },
+    {
+      "class": "tests.unit.test_local_source",
+      "name": "test_reject_unsafe_names[/x.parquet]"
+    },
+    {
+      "class": "tests.unit.test_local_source",
+      "name": "test_reject_unsafe_names[C:\\\\x.parquet]"
+    },
+    {
+      "class": "tests.unit.test_local_source",
+      "name": "test_reject_unsafe_names[a/b.parquet]"
+    },
+    {
+      "class": "tests.unit.test_local_source",
+      "name": "test_reject_unsafe_names[a\\\\b.parquet]"
+    },
+    {
+      "class": "tests.unit.test_local_source",
+      "name": "test_reject_unsafe_names[x.csv]"
+    },
+    {
+      "class": "tests.unit.test_local_source",
+      "name": "test_reject_unsafe_names[x.parquet:stream]"
+    },
+    {
+      "class": "tests.unit.test_local_source",
+      "name": "test_reject_unsafe_names[]"
+    },
+    {
+      "class": "tests.unit.test_local_source",
+      "name": "test_reject_unsafe_names[None]"
+    },
+    {
+      "class": "tests.unit.test_local_source",
+      "name": "test_missing_source"
+    },
+    {
+      "class": "tests.unit.test_local_source",
+      "name": "test_link_outside_input"
+    },
+    {
+      "class": "tests.unit.test_migrations",
+      "name": "test_render_is_deterministic_and_references_canonical_sql"
+    },
+    {
+      "class": "tests.unit.test_migrations",
+      "name": "test_destructive_commands_refused_before_credentials_or_docker[clean]"
+    },
+    {
+      "class": "tests.unit.test_migrations",
+      "name": "test_destructive_commands_refused_before_credentials_or_docker[repair]"
+    },
+    {
+      "class": "tests.unit.test_migrations",
+      "name": "test_destructive_commands_refused_before_credentials_or_docker[baseline]"
+    },
+    {
+      "class": "tests.unit.test_migrations",
+      "name": "test_destructive_commands_refused_before_credentials_or_docker[undo]"
+    },
+    {
+      "class": "tests.unit.test_migrations",
+      "name": "test_destructive_commands_refused_before_credentials_or_docker[migrate;clean]"
+    },
+    {
+      "class": "tests.unit.test_migrations",
+      "name": "test_database_names_are_not_sql[TransitBI;DROP]"
+    },
+    {
+      "class": "tests.unit.test_migrations",
+      "name": "test_database_names_are_not_sql[../master]"
+    },
+    {
+      "class": "tests.unit.test_migrations",
+      "name": "test_database_names_are_not_sql[x]]"
+    },
+    {
+      "class": "tests.unit.test_migrations",
+      "name": "test_database_names_are_not_sql[a b]"
+    },
+    {
+      "class": "tests.unit.test_migrations",
+      "name": "test_database_names_are_not_sql[]"
+    },
+    {
+      "class": "tests.unit.test_migrations",
+      "name": "test_generated_files_cannot_escape_cache"
+    },
+    {
+      "class": "tests.unit.test_migrations",
+      "name": "test_deployment_does_not_bake_secrets_or_start_future_services"
+    },
+    {
+      "class": "tests.unit.test_package_imports.PackageImportTests",
+      "name": "test_imports_do_not_read_env_or_open_network"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_nonrepresentable_decimals[None]"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_nonrepresentable_decimals[nan]"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_nonrepresentable_decimals[inf]"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_nonrepresentable_decimals[-inf]"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_nonrepresentable_decimals[1e+40]"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_sql_decimal_half_and_code_bounds"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_local_seconds_count_boundaries"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_arrow_nanoseconds_without_pandas_keep_exact_hash_and_round_storage"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_quality_causes[changes0-DQ-001]"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_quality_causes[changes1-DQ-002]"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_quality_causes[changes2-DQ-003]"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_quality_causes[changes3-DQ-004]"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_quality_causes[changes4-DQ-005]"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_quality_causes[changes5-DQ-005]"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_quality_causes[changes6-DQ-006]"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_quality_causes[changes7-DQ-006]"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_quality_causes[changes8-DQ-007]"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_quality_causes[changes9-DQ-008]"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_quality_causes[changes10-DQ-009]"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_quality_causes[changes11-DQ-010]"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_quality_causes[changes12-DQ-010]"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_quality_causes[changes13-DQ-011]"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_quality_causes[changes14-DQ-013]"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_boundary_cross_month_unknown_zone_and_multiple_causes"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_missing_optional_not_imputed"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_invalid_settings[arguments0]"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_invalid_settings[arguments1]"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_invalid_settings[arguments2]"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_invalid_settings[arguments3]"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_invalid_settings[arguments4]"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_secret_redaction_and_stage_memory"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_memory_sampling_concurrent_stages"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_download_security_before_network[http://d37ci6vzurychx.cloudfront.net/x]"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_download_security_before_network[https://evil.example/x]"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_download_security_before_network[https://d37ci6vzurychx.cloudfront.net:444/x]"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_download_security_before_network[https://user@d37ci6vzurychx.cloudfront.net/x]"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_download_failure_does_not_publish"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_download_success_validates_and_keeps_original"
+    },
+    {
+      "class": "tests.unit.test_pipeline_rules",
+      "name": "test_redirect_and_stream_limit_are_checked"
+    },
+    {
+      "class": "tests.unit.test_quality_extensions",
+      "name": "test_five_percent_boundary_and_failure"
+    },
+    {
+      "class": "tests.unit.test_quality_extensions",
+      "name": "test_invalid_counts[-1]"
+    },
+    {
+      "class": "tests.unit.test_quality_extensions",
+      "name": "test_invalid_counts[1.5]"
+    },
+    {
+      "class": "tests.unit.test_quality_extensions",
+      "name": "test_invalid_counts[True]"
+    },
+    {
+      "class": "tests.unit.test_quality_extensions",
+      "name": "test_invalid_counts[None]"
+    },
+    {
+      "class": "tests.unit.test_quality_extensions",
+      "name": "test_amount_tolerance_and_missing_optional"
+    },
+    {
+      "class": "tests.unit.test_quality_extensions",
+      "name": "test_duplicate_hash_excludes_position_without_deleting"
+    },
+    {
+      "class": "tests.unit.test_quality_extensions",
+      "name": "test_kpi_nulls_zero_and_rejected_populations"
+    },
+    {
+      "class": "tests.unit.test_zones",
+      "name": "test_valid_and_special_zones"
+    },
+    {
+      "class": "tests.unit.test_zones",
+      "name": "test_invalid_csv_prevents_use[]"
+    },
+    {
+      "class": "tests.unit.test_zones",
+      "name": "test_invalid_csv_prevents_use[LocationID,Borough,Zone,service_zone\\n]"
+    },
+    {
+      "class": "tests.unit.test_zones",
+      "name": "test_invalid_csv_prevents_use[content2]"
+    },
+    {
+      "class": "tests.unit.test_zones",
+      "name": "test_invalid_csv_prevents_use[content3]"
+    },
+    {
+      "class": "tests.unit.test_zones",
+      "name": "test_invalid_csv_prevents_use[LocationID,Borough,Zone,service_zone\\n1,Test\\n264,Unknown,N/A,N/A\\n265,N/A,Outside of NYC,N/A\\n]"
+    },
+    {
+      "class": "tests.unit.test_zones",
+      "name": "test_invalid_csv_prevents_use[content5]"
+    },
+    {
+      "class": "tests.unit.test_zones",
+      "name": "test_invalid_csv_prevents_use[content6]"
+    },
+    {
+      "class": "tests.unit.test_zones",
+      "name": "test_invalid_csv_prevents_use[content7]"
+    },
+    {
+      "class": "tests.unit.test_zones",
+      "name": "test_invalid_csv_prevents_use[content8]"
+    },
+    {
+      "class": "tests.unit.test_zones",
+      "name": "test_invalid_csv_prevents_use[content9]"
+    },
+    {
+      "class": "tests.unit.test_zones",
+      "name": "test_invalid_csv_prevents_use[content10]"
+    },
+    {
+      "class": "tests.unit.test_zones",
+      "name": "test_invalid_csv_prevents_use[content11]"
+    },
+    {
+      "class": "tests.unit.test_zones",
+      "name": "test_invalid_csv_prevents_use[content12]"
+    },
+    {
+      "class": "tests.unit.test_zones",
+      "name": "test_invalid_csv_prevents_use[content13]"
+    },
+    {
+      "class": "tests.unit.test_zones",
+      "name": "test_invalid_csv_prevents_use[content14]"
+    },
+    {
+      "class": "tests.unit.test_zones",
+      "name": "test_invalid_csv_prevents_use[content15]"
+    },
+    {
+      "class": "tests.unit.test_zones",
+      "name": "test_invalid_csv_prevents_use[content16]"
+    },
+    {
+      "class": "tests.unit.test_zones",
+      "name": "test_bom_reordered_headers_and_preserved_text"
+    },
+    {
+      "class": "tests.unit.test_zones",
+      "name": "test_hash_guard"
+    },
+    {
+      "class": "tests.unit.test_zones",
+      "name": "test_atomic_acquisition_and_repeat_preserve_original"
+    },
+    {
+      "class": "tests.unit.test_zones",
+      "name": "test_invalid_download_never_published"
+    },
+    {
+      "class": "tests.unit.test_zones",
+      "name": "test_retries_are_bounded"
+    },
+    {
+      "class": "tests.unit.test_zones",
+      "name": "test_download_rejects_nonfixed_url_before_network[http://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv]"
+    },
+    {
+      "class": "tests.unit.test_zones",
+      "name": "test_download_rejects_nonfixed_url_before_network[https://example.com/zones.csv]"
+    },
+    {
+      "class": "tests.unit.test_zones",
+      "name": "test_download_rejects_nonfixed_url_before_network[https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv?x=1]"
+    },
+    {
+      "class": "tests.unit.test_zones",
+      "name": "test_download_rejects_nonfixed_url_before_network[None]"
+    },
+    {
+      "class": "tests.unit.test_zones",
+      "name": "test_contract_is_versioned"
+    },
+    {
+      "class": "tests.unit.test_zones",
+      "name": "test_redirect_cannot_escape_allowlist"
+    },
+    {
+      "class": "tests.unit.test_zones",
+      "name": "test_conflicting_content_address_never_overwritten"
+    }
+  ]
+}

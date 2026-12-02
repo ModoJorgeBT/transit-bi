@@ -72,3 +72,29 @@ backup/restauración sigue en T-078**, no fue ejecutada en esta fase.
 `python infra/docker/verify_phase_b.py` migra la base real, crea una base vacía
 de control y reinicia brevemente SQL; se ejecutó una vez para la evidencia de
 adopción. No necesita ejecutarse en cada import o arranque del producto.
+
+## Actualización: pipeline operativo
+
+T-025/T-029 ya verificaron salud y worker real. Se puede activar el perfil con
+`docker compose --profile application up -d api worker`. El migrador debe
+completar las quince versiones antes del arranque. La API expone salud pública y
+rutas de negocio `/api/v1` con bearer reader/operator; ver ADR-0012.
+
+Al construir la imagen, fijar `--build-arg TRANSIT_CODE_COMMIT=<commit probado>`.
+El valor queda en la imagen y en IngestionRun. El verificador runtime prepara
+únicamente el propietario UID 10001 del volumen processed antes del arranque;
+no elimina archivos ni monta SQL/raw en ese bootstrap. Imágenes verificadas e
+IDs locales constan en `docs/evidence/pipeline/runtime.json`.
+
+El pipeline mensual fue ejecutado por la cola/worker real. Se mantiene la tabla
+de hechos compatible con Power BI y se añaden snapshots y hechos de calidad.
+No ejecutar limpiezas de Bronze/Silver para reintentar: el cargador reanuda
+checkpoint y la clasificación actualiza/inserta conservando causas por run.
+
+## API y detección
+
+Las credenciales HTTP `API_READER_TOKEN` y `API_OPERATOR_TOKEN` están en `.env`; no son contraseñas de SQL ni se comparten con Power BI. La API usa transit_api; el worker transit_worker. Reader permite GET; operator también POST. Sin token: 401; reader en POST: 403. CORS permanece deshabilitado.
+
+Consultar `http://127.0.0.1:8000/docs`. Un POST nuevo requiere `Idempotency-Key` y devuelve 202/Location; repetirlo completo devuelve 200/reused. El worker aplica la configuración versionada anomaly-v1 al snapshot indicado. Referencia insuficiente produce not_evaluable y no una alerta. Una zona técnica -1 se excluye de detección y se informa su cobertura.
+
+La evidencia de runtime actual está en `docs/evidence/api-anomalies/runtime.json`; la de catorce migraciones en pipeline/runtime.json se conserva como registro histórico. `python infra/docker/verify_api_anomalies_runtime.py` construye y activa explícitamente las imágenes actuales y aplica únicamente migraciones versionadas pendientes; compara los conteos y total Gold antes/después. No ejecutar clean/repair ni reiniciar volúmenes para actualizar.

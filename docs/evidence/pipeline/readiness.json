@@ -1,0 +1,12 @@
+{
+  "result": "passed",
+  "verified_at_utc": "2026-12-01T23:20:57.098197+00:00",
+  "database": "TransitBI_readiness_9aeac8af",
+  "command": "python tests/integration/validate_readiness.py",
+  "live_without_provider": 200,
+  "pending_migration": 503,
+  "migrated_recovery": 200,
+  "missing_database": 503,
+  "real_sql_server": true,
+  "production_sql_stopped": false
+}

@@ -1,10 +1,14 @@
-# EV-T-047 ? vistas y auditor?a, avance verificado
+# T-047 — verificada
 
-- Objetivos: OB-002, OB-003, OB-004, OB-008.
-- Requisitos: PR-007, PR-016; referencia de promedios/sumas de vistas, no DAX/API completos; spec.md 4.1.0.
-- C?digo y hashes: [artifacts.json](../views/artifacts.json).
-- Fecha UTC: 2026-12-01T19:35:48.224636+00:00; entrada real enero 2024, file_id=1, hashes originales en validation.json.
-- Resultado: conciliaci?n OK, 2963720 registros Gold conservados y tres rollups con el mismo importe firmado; cero diferencias de trazabilidad.
-- Pruebas: 25 comprobaciones reales y 21 sint?ticas. [Informe y comandos](../views/README.md), [resultados](../views/validation.json), [controles negativos](../views/control-tests.json).
-- Evidencia de cierre limitada a la fase solicitada: no completa las vistas sem?nticas/alertas, DAX/API, snapshots ni CI contemplados por la tarea global del plan.
-- Estado: en_curso; no se declaran completos CA-002/CA-005/CA-011 ni todo el MVP por estos resultados.
+Objetivos: OB-004. Requisitos: BI-004 a BI-011, PR-007, PR-015 a PR-016.
+
+SQL independiente del oráculo 4/30/15/5÷3/25/5, filtros temporales/ambas zonas, participaciones, propinas, vacío y alertas sin multiplicación verificados.
+
+Límite: No se declara ejecución DAX en Desktop ni API de métricas; T-071/T-072/T-050 las contrastan después.
+
+Criterio: Oráculo produce 4 viajes, USD 30, promedio USD 15, 5/3 millas, 25 minutos y USD 5/milla, con tolerancias PR-016.
+
+Comandos, fecha, versiones, commit base y hashes en [validation.json](validation.json).
+Pruebas comunes: [pipeline](../pipeline/integration.json), [mensual](../pipeline/monthly-ingestion.json), [oráculo](../pipeline/metric-oracle.json), [runtime](../pipeline/runtime.json), [readiness](../pipeline/readiness.json).
+261 unitarias y 45 controles SQL aprobados; 25 controles de vistas.
+Originales y Gold mensual conservados. Decisión: [ADR-0011](../../adr/0011-modular-pipeline-adoption.md).

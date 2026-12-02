@@ -1,10 +1,14 @@
-# EV-T-046 ? vistas y auditor?a, avance verificado
+# T-046 — verificada
 
-- Objetivos: OB-002, OB-003, OB-004, OB-008.
-- Requisitos: RF-005, DW-016, DW-017, SEG-002; spec.md 4.1.0.
-- C?digo y hashes: [artifacts.json](../views/artifacts.json).
-- Fecha UTC: 2026-12-01T19:35:48.224636+00:00; entrada real enero 2024, file_id=1, hashes originales en validation.json.
-- Resultado: conciliaci?n OK, 2963720 registros Gold conservados y tres rollups con el mismo importe firmado; cero diferencias de trazabilidad.
-- Pruebas: 25 comprobaciones reales y 21 sint?ticas. [Informe y comandos](../views/README.md), [resultados](../views/validation.json), [controles negativos](../views/control-tests.json).
-- Evidencia de cierre limitada a la fase solicitada: no completa las vistas sem?nticas/alertas, DAX/API, snapshots ni CI contemplados por la tarea global del plan.
-- Estado: en_curso; no se declaran completos CA-002/CA-005/CA-011 ni todo el MVP por estos resultados.
+Objetivos: OB-003, OB-004, OB-006. Requisitos: RF-005, DW-016 a DW-018.
+
+Cuatro vistas 04 y 05 completo revalidados: 25 controles reales, controles sintéticos históricos y ausencia de diferencias de valores/grupos.
+
+Límite: Vistas semánticas adicionales y consumidores siguen sus tareas, conforme al alcance explícito T-046.
+
+Criterio: Grupos y rollups concilian sin duplicación; promedios correctos; guardas fallan ante corrupción sintética y se detectan diferencias por registro aunque las sumas cancelen. No se promete el resto de vistas por esta fase inicial.
+
+Comandos, fecha, versiones, commit base y hashes en [validation.json](validation.json).
+Pruebas comunes: [pipeline](../pipeline/integration.json), [mensual](../pipeline/monthly-ingestion.json), [oráculo](../pipeline/metric-oracle.json), [runtime](../pipeline/runtime.json), [readiness](../pipeline/readiness.json).
+261 unitarias y 45 controles SQL aprobados; 25 controles de vistas.
+Originales y Gold mensual conservados. Decisión: [ADR-0011](../../adr/0011-modular-pipeline-adoption.md).

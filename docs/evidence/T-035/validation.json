@@ -1,0 +1,303 @@
+{
+  "result": "passed",
+  "verified_at_utc": "2026-12-01T23:53:49.693777+00:00",
+  "baseline_commit": "809ab37e03fedfca981be15696a8f624828ab205",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "unit_tests_passed": 261,
+  "sql_checks": 45,
+  "monthly_rows_compared": 2964624,
+  "command": "python docs/evidence/pipeline/close_tasks.py",
+  "executed_commands": [
+    "python tests/integration/validate_pipeline.py",
+    "python tests/integration/test_metric_oracle.py",
+    "python tests/integration/validate_monthly_ingestion.py",
+    "python tests/integration/validate_readiness.py",
+    "python infra/docker/verify_pipeline_runtime.py",
+    "python tests/integration/validate_analytics_views.py",
+    "python -m pytest tests/unit -q --junitxml=.cache/pipeline-unit.xml",
+    "python -m ruff check src tests infra"
+  ],
+  "input_evidence": [
+    {
+      "path": "docs/evidence/pipeline/integration.json",
+      "sha256": "a89a7dfa204ee4ddcf1aa7e96ba78f14fd7b637a34155861f0e24f38ba29ca13"
+    },
+    {
+      "path": "docs/evidence/pipeline/metric-oracle.json",
+      "sha256": "d010ed55e43d36fa05ea265f0b9ee96535be88fd6b39d05ebc76a5a378a3e3da"
+    },
+    {
+      "path": "docs/evidence/pipeline/monthly-ingestion.json",
+      "sha256": "e1c7b2d5596d33b7108ff203706290811739d637f0abacc79bcb51115db63c88"
+    },
+    {
+      "path": "docs/evidence/pipeline/official-download.json",
+      "sha256": "08db3e1425caa6c1d3d1b73c8fc69e0375dba0b470783e1879dfd7d9723e00c6"
+    },
+    {
+      "path": "docs/evidence/pipeline/runtime.json",
+      "sha256": "9e1b65263d5fc858b96d02f0c1b8d82798891c3f8f38651f64accdf4e1eb2cc9"
+    },
+    {
+      "path": "docs/evidence/pipeline/readiness.json",
+      "sha256": "6df8b4f73f557047ac49e464f0372a52c40f47c62ec68052314302986d76cdcc"
+    },
+    {
+      "path": "docs/evidence/pipeline/monthly-publication.json",
+      "sha256": "b0f122e2f1ebb466e58cc6a9ccd300300775e623a801e0ad13096fca8e62d174"
+    },
+    {
+      "path": "docs/evidence/views/validation.json",
+      "sha256": "b85b5c160870d470f3b74088450c52ff98514866fe833eb9fadba41c2d84dcfe"
+    }
+  ],
+  "artifact_sha256": [
+    {
+      "path": "docker-compose.yml",
+      "sha256": "2b1ee9c4d4dd86dc02760f53d75135d99cfe11f2b83ee3529034190747490ef3"
+    },
+    {
+      "path": "docs/adr/0011-modular-pipeline-adoption.md",
+      "sha256": "47d96f4b0d5f0305b1eca16f503a985d9a79d17a8f484a3ff19f90696381e8e3"
+    },
+    {
+      "path": "docs/evidence/pipeline/close_tasks.py",
+      "sha256": "faafced4b9100c6451de030281bb47d79982f24b5f034f4a237af7ec4436e074"
+    },
+    {
+      "path": "infra/docker/Dockerfile",
+      "sha256": "c21ebb63cc49b5f77e66f625e3fe6b7d725a2118deaf7f15a2d817b58a5a1376"
+    },
+    {
+      "path": "infra/docker/config/quality-v1.json",
+      "sha256": "fe98aa714154919facc5a4cecd07156787e7a1612e5630636de68dad3ccfc9a7"
+    },
+    {
+      "path": "infra/docker/verify_pipeline_runtime.py",
+      "sha256": "a2d550f72ee550b67d7bc03e6b661ac58a42f6ce2d56034dc728bd04f2587df3"
+    },
+    {
+      "path": "sql/migrations/V001__schemas.sql",
+      "sha256": "680e20ac3cab5e87935a50da66067594f4cef06915e8ec14fc65695bbac46fd9"
+    },
+    {
+      "path": "sql/migrations/V002__roles.sql",
+      "sha256": "315c42791cfecb6241cd086a0014fb7fb19f6e6bb9d7a24635b3dc2631ca9530"
+    },
+    {
+      "path": "sql/migrations/V003__ops.sql",
+      "sha256": "0d0f2c9fccb25fb46209b29f0f4023780aa8540079735cb5d65d22ed6dac1fa7"
+    },
+    {
+      "path": "sql/migrations/V004__bronze.sql",
+      "sha256": "0c875790e29d6482185052a810bd08a39151da29f2550c31c6ba8c37e5fd8260"
+    },
+    {
+      "path": "sql/migrations/V005__silver.sql",
+      "sha256": "477808ac232f15cbf835b8fce235b3c19e2a3d53028819923920a651182b2405"
+    },
+    {
+      "path": "sql/migrations/V006__dimensional_core.sql",
+      "sha256": "6c35283d5027938a64f3ba9e738b6d5ddd3bf1868cd1205a15a5a13ac13c78c4"
+    },
+    {
+      "path": "sql/migrations/V007__catalogs.sql",
+      "sha256": "f3f8cc5afae2742351d5e6e676c2331f3d28f72c20ba478d2ea7c3289791d7e1"
+    },
+    {
+      "path": "sql/migrations/V008__facts.sql",
+      "sha256": "949e1dcbdaa7fd3e03b96c79f36812fdfaac7bb445986bcb27ad07653a558426"
+    },
+    {
+      "path": "sql/migrations/V009__alerts.sql",
+      "sha256": "b14e3e912d815ec81349bcab7596ee0236ab451d3b29ce904e89a6237a2b0959"
+    },
+    {
+      "path": "sql/migrations/V010__access.sql",
+      "sha256": "760eca550e14efae7e55b4d2210997e3a2969361f033438828f9ce0dc7ffb18a"
+    },
+    {
+      "path": "sql/migrations/V011__alert_contract.sql",
+      "sha256": "b73625ed2e2a20525024cba4f46b02406e4915595a96e4da7263f540d566c27c"
+    },
+    {
+      "path": "sql/migrations/V012__pipeline_state.sql",
+      "sha256": "f7252740d819a3ed02b6e444358dd8687cb397906f04881d7f6eba8026fe4ce5"
+    },
+    {
+      "path": "sql/migrations/V013__pipeline_publication.sql",
+      "sha256": "a5814d450c494b439b1bdb14614269141636f967d773dc6e1ff8a4b3834f14b8"
+    },
+    {
+      "path": "sql/migrations/V014__duplicate_groups.sql",
+      "sha256": "7947f148af78db75ac451975edb7ec63f1d8c37e0659f778fd6849fffd55f0c1"
+    },
+    {
+      "path": "src/api/__init__.py",
+      "sha256": "507c54d7f71b53d9152ffa2e63a1729edeb2f085867641a98129fe6a1e82d764"
+    },
+    {
+      "path": "src/api/app.py",
+      "sha256": "ddc3fa2aa0d9294b3c054cc966a3b33cea6ef39b109cbcbc18f791c7712a81bf"
+    },
+    {
+      "path": "src/api/settings.py",
+      "sha256": "1772604c60d92d816cdb229a29fb8904c178c0fe1ca916a7f61f5db5ea134ee7"
+    },
+    {
+      "path": "src/data_quality/__init__.py",
+      "sha256": "f4d79c18fe80aeeb1eb52338024d730d4097e5f9a6f120590ee8b8b79a5aecfd"
+    },
+    {
+      "path": "src/data_quality/amount_check.py",
+      "sha256": "c16a91c9302fdc06511e12b08a509328a62c5d3f70f1e7d22f85c802c25e60df"
+    },
+    {
+      "path": "src/data_quality/catalogs.py",
+      "sha256": "24163723b927406cc11457193b8cb68f56a2e7008157ef0bc4cc408fe6f0ab68"
+    },
+    {
+      "path": "src/data_quality/duplicates.py",
+      "sha256": "9c184132e25d14b4a253d16dd0e1a8ecb5d29cf5bf2ca203c7478ac905634fde"
+    },
+    {
+      "path": "src/data_quality/eligibility.py",
+      "sha256": "836ebf6802bcfca1294ab9301222df65267cbfc03c96c37af7e5000015082c6b"
+    },
+    {
+      "path": "src/data_quality/pipeline.py",
+      "sha256": "597ce5c4abf7a959faf82eef9bf8b682461e99b95467d1d732bce00c09e6e6f5"
+    },
+    {
+      "path": "src/data_quality/pipeline_audit.py",
+      "sha256": "8f06d3ce9d178ef16a9a1524a2bd0f13c69d17ee488388ca595c071447ec7d44"
+    },
+    {
+      "path": "src/data_quality/reconciliation.py",
+      "sha256": "33adbe356495b58048f7e4f150d74cd950dffa27442cd5c445b78653f0cbdc9b"
+    },
+    {
+      "path": "src/data_quality/view_checks.py",
+      "sha256": "ac1bf9482b6929c49e04d5020bdd3477761cb86589e8f03e97b2d0911184acc5"
+    },
+    {
+      "path": "src/ingestion/__init__.py",
+      "sha256": "4978de8d0fecc30fd45832c5f9a516c880a08b67061ceffc1b07edf694311608"
+    },
+    {
+      "path": "src/ingestion/bronze_loader.py",
+      "sha256": "775abd0fca0e03e5a8ba9cceaa79d51d8ea5e5408fa0cf82be89eb53118f02ce"
+    },
+    {
+      "path": "src/ingestion/contracts.py",
+      "sha256": "9fec20bd9e1b2470046f33ae4f41c14acd48049f3830c3fb1027b4b4de080277"
+    },
+    {
+      "path": "src/ingestion/downloader.py",
+      "sha256": "e87f9d85426938686d8e0e5ce9852837912fe45e6b780f2ff37474f7617b90ff"
+    },
+    {
+      "path": "src/ingestion/local_source.py",
+      "sha256": "8c8f69a186dae99e02c02798e2e33e871f703488f6adfd6bbcb65e6d3369cb23"
+    },
+    {
+      "path": "src/ingestion/profile.py",
+      "sha256": "3438ef2b1e8c5875d3b38573b9ffd3148033d76486b30a1dbb9206ed2f75b98d"
+    },
+    {
+      "path": "src/ingestion/registry.py",
+      "sha256": "c6ad730edaaa076ddf009560da88cde3a9ee03be855c73eef8e7cb9fb7cb6283"
+    },
+    {
+      "path": "src/ingestion/service.py",
+      "sha256": "b7959b25566e63f66ae9d511047e619a91239e037a42392e68aeb7d0b20dc95b"
+    },
+    {
+      "path": "src/ingestion/zones.py",
+      "sha256": "25c132ed460ae5b6bef2cc608bd7be7b0ef07b6fe7f0cc65e374225ef3b58f9c"
+    },
+    {
+      "path": "src/monitoring/__init__.py",
+      "sha256": "a5fd0a4c1b88e21133e9ce2c3e44ce94f90b338e3d066da6eb434776c827ab6d"
+    },
+    {
+      "path": "src/monitoring/jobs.py",
+      "sha256": "c5136f32987758bdfd195faaec6b02301de8ace5d369df46ce2f3e22b4453706"
+    },
+    {
+      "path": "src/monitoring/observability.py",
+      "sha256": "6076e44d979ea06b6a15678149a403d4389025ab59ec6017a656ae438d7e0acd"
+    },
+    {
+      "path": "src/monitoring/worker.py",
+      "sha256": "61b3237524ad5cdfcdf6767f6af46a3981c3fe1526ce60380a22ed600a0cdf03"
+    },
+    {
+      "path": "src/transformation/__init__.py",
+      "sha256": "fc4c38a3f7d501ee0e172b907d9d09e800c615035a37ec0216e6f2c3edcaa7d4"
+    },
+    {
+      "path": "src/transformation/canonical.py",
+      "sha256": "b4518e663a5ede6467732f8354576bc15df2efd9c705d903c7c94b5cbfaebacb"
+    },
+    {
+      "path": "src/transformation/service.py",
+      "sha256": "e1efd1860f505fd295e4b4164323c19d6547267e28c9601075b892211cb045f8"
+    },
+    {
+      "path": "src/transformation/warehouse/__init__.py",
+      "sha256": "70d4143fd45833a7532cc8ab784e77862f70b0a99cdcb9f269946e7f816d014f"
+    },
+    {
+      "path": "src/transformation/warehouse/dimensions.py",
+      "sha256": "20c5a772bf339ec61a573e7ecacfc00d054b815949ecdcda14b78a07ec97f490"
+    },
+    {
+      "path": "src/transformation/warehouse/publication.py",
+      "sha256": "ffde37fc8c5d08cfe37f5afd2bf922ef8e3ecc19610fcb229e9fa98fea68ebb6"
+    },
+    {
+      "path": "tests/integration/reference/alerts.sql",
+      "sha256": "fc1fab683d5b67491cab5e5e469135443decf96bc368c3fed8a7e44836f432b5"
+    },
+    {
+      "path": "tests/integration/reference/metrics.sql",
+      "sha256": "a73b07e54edff0dbed332973d21b8f83db7f8f0285631f61e8b0463449b03fe0"
+    },
+    {
+      "path": "tests/integration/reference/participations.sql",
+      "sha256": "e9bf1b000f18c9bbd9658ea912c9700297af0ff4afc375536532497e98b62d53"
+    },
+    {
+      "path": "tests/integration/test_metric_oracle.py",
+      "sha256": "bbb7ae6cadf9525f06a2edcf43679eae4084f9ce8ca646dc91a83a112cc5fdcd"
+    },
+    {
+      "path": "tests/integration/validate_monthly_ingestion.py",
+      "sha256": "0c778620dbc4f637a6fe6cb09cda551f8bbd451401b90614ff0a6a89650d756e"
+    },
+    {
+      "path": "tests/integration/validate_monthly_publication.py",
+      "sha256": "aba16c3a27d2699366ab875247d70b4e457538f394dbb9b342f2af9a93e304d1"
+    },
+    {
+      "path": "tests/integration/validate_official_download.py",
+      "sha256": "7768881e24c090274cc6a0f527032e9d4a5d2855152fcef2926de721899c40a6"
+    },
+    {
+      "path": "tests/integration/validate_pipeline.py",
+      "sha256": "92248758d2e101922c64e09d075eada9455a05eb2f21877607380faaadd126fa"
+    },
+    {
+      "path": "tests/integration/validate_readiness.py",
+      "sha256": "fb9b3af0da899dc023bface130f7e1d4e5d4d91ac0cfef1c3d27e517998c7ecd"
+    }
+  ],
+  "task": "T-035",
+  "objectives": "OB-002, OB-004",
+  "requirements": "DAT-010 a DAT-015",
+  "verified_scope": "Normalización modular de códigos, timestamps locales, DECIMAL(19,4), no finitos/fracciones/overflow y duración por límites de segundo probados.",
+  "remaining_scope": "Ninguno para su criterio de salida. El Parquet conserva la fuente sin pérdida; excepciones de representación también se registran en Bronze.",
+  "artifacts": "src/transformation/canonical.py;tests/unit/test_pipeline_rules.py",
+  "criterion": "Casos nulos, NaN, infinitos, fracciones y overflow verificados; mitad decimal y precisión cumplen el contrato."
+}

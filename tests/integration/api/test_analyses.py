@@ -102,9 +102,12 @@ def main():
         before=connection.cursor().execute('SELECT COUNT_BIG(*) FROM gold.FactAnomalyEvaluation WHERE analysis_id=?',created['analysis_id']).fetchone()[0]
         check('persisted_evaluation_count',before==2232)
         # A separate failed explanation attempt must not multiply deterministic alerts.
+        connection.cursor().execute("INSERT ops.AlertExplanation(alert_id,provider,model,prompt_version,prompt_hash,package_hash,state,explanation_json,latency_ms) VALUES(?,'synthetic','test','test',?,?,'succeeded',?,0)",seen[0],'0'*64,'0'*64,json.dumps({'origin':'synthetic_test_only','summary':'Controlled fixture'}))
         connection.cursor().execute("INSERT ops.AlertExplanation(alert_id,provider,model,prompt_version,prompt_hash,package_hash,state,latency_ms) VALUES(?,'template','test','test',?,?,'failed',0)",seen[0],'0'*64,'0'*64)
         connection.commit()
     check('multiple_explanations_do_not_duplicate_alerts',len(request(app,'/api/v1/alerts',token=reader,query=query)[1]['items'])==3)
+    preferred=request(app,'/api/v1/alerts/'+seen[0],token=reader)[1]
+    check('latest_valid_explanation_preferred_over_failure',preferred['explanation_state']=='succeeded' and preferred['explanation']['content']['origin']=='synthetic_test_only')
     original=pipeline.evaluate_month
     failed_config=deepcopy(config)
     failed_config['rules']['amount_hourly']['absolute_threshold']=7

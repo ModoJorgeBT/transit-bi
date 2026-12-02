@@ -66,3 +66,11 @@ def test_configuration_hash_canonical_and_sensitive():
     assert config_hash(changed)!=config_hash(CONFIG)
     assert config_hash(dict(reversed(list(CONFIG.items()))))==config_hash(CONFIG)
     assert schema()['additionalProperties'] is False
+
+
+def test_positive_mad_score_gate_and_exact_demand_median():
+    result=assess(30,[0,0,20,20,40,40],CONFIG['rules']['amount_hourly'],CONFIG)
+    assert result['absolute_deviation']==10 and result['relative_deviation']==Fraction(1,2)
+    assert result['mad']==20 and abs(result['score'])<3.5 and result['state']=='normal'
+    refs=[{'value':20,'support':20}]*6
+    assert evaluate_bucket({'value':0,'support':0},refs,'demand_hourly',CONFIG)['severity']=='high'

@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-12-01T22:44:32.791320+00:00",
+  "verified_at_utc": "2026-12-02T00:31:21.193127+00:00",
   "task": "T-001",
   "objective": "OB-008",
   "requirements": [
@@ -12,7 +12,7 @@
   "command": ".\\.venv\\Scripts\\python.exe docs/evidence/T-001/validate_sdd.py",
   "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
   "spec_version": "5.0.0",
-  "plan_version": "5.0.5",
+  "plan_version": "5.0.7",
   "result": "passed",
   "known_ids": 194,
   "task_count": 85,
@@ -38,7 +38,7 @@
   "artifact_sha256": {
     "intent.md": "ff331e8fb7877eb315d2432c44822fd79c62af5bbfe2a64576f22b35824f1193",
     "spec.md": "73d5bbaca8368ff7d203815303e333c614860a3de34599c6bf3686c77444f252",
-    "plan.md": "f34144e8111c804ee04fb20c96a57f4e711e0332f938a5a616481b50131d379b",
+    "plan.md": "a4ae9522c64691a4682a96af3051b8964543e97c17bbe7cd5b089badc9d970ad",
     "docs/evidence/template.md": "c921dbd40972e31cc189b91e5eaa5b67c8dce6df883b61f28598922477130c7b",
     "docs/adr/0008-sdd-unknown-zone-and-semantic-oracle.md": "11f62b271c6c98d97a149cf5293b4ceeb70050466880c6cb9dcb099d5566e406",
     "docs/adr/0009-flyway-migrations.md": "1db16a85f47c6da548eb2a6d017f11d6b292885504e2eece1e601b6364835fd2",
