@@ -95,5 +95,7 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: sql-results-${{ github.run_id }}
-          path: docs/evidence/final/
+          path: |
+            docs/evidence/final/
+            .cache/*-final.log
           retention-days: 7
