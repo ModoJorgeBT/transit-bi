@@ -23,13 +23,16 @@ class Result:
     attempts:int=1
 
 
+PROVIDERS={'copilot_native','azure_openai_responses'}
+
+
 def load_model(settings,config_id=None):
     registry=json.loads(Path(settings.ai_models_path).read_text(encoding='utf-8'))['models']
     identity=config_id or settings.ai_model_config_id
     if identity not in registry:
         raise ValueError('unknown_model_config')
     config=registry[identity]|{'model_config_id':identity}
-    if config['provider']!='copilot_native' or config['timeout_seconds']!=30 or not 0<config['max_output_tokens']<=800 or not 0<config['max_context_characters']<=6000 or config['max_attempts']!=3 or config['initial_explanations']!=20:
+    if config['provider'] not in PROVIDERS or (config['provider']=='azure_openai_responses' and not config.get('model')) or config['timeout_seconds']!=30 or not 0<config['max_output_tokens']<=800 or not 0<config['max_context_characters']<=6000 or config['max_attempts']!=3 or config['initial_explanations']!=20:
         raise ValueError('invalid_model_configuration')
     return config
 

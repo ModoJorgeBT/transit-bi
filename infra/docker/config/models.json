@@ -12,6 +12,20 @@
       "initial_explanations": 20,
       "billing": "GitHub Copilot subscription/quota; exact model and multiplier pending native selection",
       "cost_per_token_usd": null
+    },
+    "azure-foundry-gpt-4-1-mini-v1": {
+      "provider": "azure_openai_responses",
+      "model": "gpt-4.1-mini",
+      "status": "configured_pending_live_validation",
+      "timeout_seconds": 30,
+      "max_output_tokens": 800,
+      "max_context_characters": 6000,
+      "max_attempts": 3,
+      "initial_explanations": 20,
+      "billing": "Azure AI Foundry pay-as-you-go; precio por token pendiente de confirmar en la tarifa vigente",
+      "cost_per_token_usd": null,
+      "endpoint_env": "AI_ENDPOINT",
+      "api_key_env": "AI_API_KEY"
     }
   }
 }
