@@ -70,6 +70,8 @@ def enqueue(connection,endpoint,key,kind,body,*,config=None):
             raise ApiError(409,'idempotency_conflict') from None
         if 'snapshot_not_published' in str(failure):
             raise ApiError(409,'snapshot_not_published') from None
+        if 'alert_not_found' in str(failure):
+            raise ApiError(404,'alert_not_found') from None
         raise ApiError(503,'queue_unavailable') from None
 
 

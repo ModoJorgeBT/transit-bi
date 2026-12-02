@@ -26,7 +26,7 @@ def main():
     with closing(load(ROOT/'.env',identity='MIGRATOR',database=database).connect()) as connection:
         cursor=connection.cursor()
         assert cursor.execute('SELECT COUNT(*) FROM sys.foreign_keys WHERE is_disabled=1 OR is_not_trusted=1').fetchone()[0]==0
-        assert cursor.execute("SELECT COUNT(*) FROM flyway_history.flyway_schema_history WHERE type='SQL' AND success=1").fetchone()[0]==17
+        assert cursor.execute("SELECT COUNT(*) FROM flyway_history.flyway_schema_history WHERE type='SQL' AND success=1").fetchone()[0]==18
         cursor.execute('DBCC CHECKCONSTRAINTS WITH ALL_CONSTRAINTS,NO_INFOMSGS')
         if cursor.description:
             assert not cursor.fetchall()

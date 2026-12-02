@@ -135,6 +135,28 @@ def main():
     check('multiple_explanations_do_not_duplicate_alerts',len(request(app,'/api/v1/alerts',token=reader,query=query)[1]['items'])==3)
     preferred=request(app,'/api/v1/alerts/'+seen[0],token=reader)[1]
     check('latest_valid_explanation_preferred_over_failure',preferred['explanation_state']=='succeeded' and preferred['explanation']['content']['origin']=='synthetic_test_only')
+    explain_prompt=service.prompt_text()+'\n# T-067 endpoint checks'
+    explain_hash=hashlib.sha256(explain_prompt.encode()).hexdigest()
+    def explanation_handler(provider):
+        def handle(settings,parameters):
+            with closing(settings.connect()) as connection:
+                service.explain_alert(connection,parameters['alert_id'],provider,model,prompt=explain_prompt)
+        return handle
+    target=seen[1]
+    path='/api/v1/alerts/'+target+'/explanations'
+    status,first,headers=request(app,path,method='POST',body={'alert_id':target},token=operator,key='explain-1')
+    check('explanation_enqueues_202',status==202 and headers[b'location'].decode().endswith(first['job_id']))
+    check('explanation_reader_403',request(app,path,method='POST',body={'alert_id':target},token=reader,key='explain-reader')[0]==403)
+    check('explanation_missing_alert_404',request(app,'/api/v1/alerts/'+str(uuid4())+'/explanations',method='POST',body={},token=operator,key='explain-missing')[0]==404)
+    check('explanation_job_completes_on_provider_failure',base.worker.run_once(worker,handler=explanation_handler(ai.Simulated(failures=[ai.ProviderError('provider_failed')]))))
+    with closing(worker.connect()) as connection:
+        check('provider_failure_recorded_as_failed_row',connection.cursor().execute("SELECT COUNT(*) FROM ops.AlertExplanation WHERE alert_id=? AND prompt_hash=? AND state='failed'",target,explain_hash).fetchone()[0]==1)
+    retry_status,retry,headers=request(app,path,method='POST',body={'alert_id':target},token=operator,key='explain-2')
+    check('retry_enqueues_new_job_202',retry_status==202 and retry['job_id']!=first['job_id'])
+    check('same_key_reuses_job',request(app,path,method='POST',body={'alert_id':target},token=operator,key='explain-2')[1]['job_id']==retry['job_id'])
+    check('retry_job_completes',base.worker.run_once(worker,handler=explanation_handler(ai.Simulated())))
+    with closing(worker.connect()) as connection:
+        check('retry_recovers_without_new_alert',latest_states(connection,explain_prompt).get(target.upper())=='succeeded' and len(request(app,'/api/v1/alerts',token=reader,query=query)[1]['items'])==3)
     original=pipeline.evaluate_month
     failed_config=deepcopy(config)
     failed_config['rules']['amount_hourly']['absolute_threshold']=7

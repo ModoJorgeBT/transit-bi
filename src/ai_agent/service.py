@@ -1,12 +1,15 @@
 """T-066 / OB-007 / IA-007..010: budgeted, cached and auditable explanation generation."""
 
+from contextlib import closing
 from dataclasses import dataclass
 from pathlib import Path
+from types import SimpleNamespace
 import hashlib
+import os
 import time
 
 from ai_agent import evidence, validation
-from ai_agent.providers import EXPLANATION_JSON_SCHEMA, ProviderError, invoke
+from ai_agent.providers import AzureResponses, EXPLANATION_JSON_SCHEMA, ProviderError, invoke, load_model
 from api import repository as db
 
 PROMPT_PATH = Path(__file__).parent / 'prompts' / 'v1.txt'
@@ -60,20 +63,29 @@ def _has_pending(connection, alert_id, prompt_hash, package_hash, model):
 
 def explain_analysis(connection, analysis_id, provider, config, *, budget=None, prompt=None):
     """Generates or reuses explanations for every alert of an analysis; returns the decisions taken."""
+    alerts = [row['alert_id'] for row in db.many(connection, 'SELECT alert_id FROM ops.Alert WHERE analysis_id=? ORDER BY created_at_utc,alert_id', str(analysis_id))]
+    budget = config['initial_explanations'] if budget is None else budget
+    return _explain_alerts(connection, alerts, provider, config, budget, prompt)
+
+
+def explain_alert(connection, alert_id, provider, config, *, prompt=None):
+    """On-demand explanation of one alert: budget of one call; cache and retry rules are the same as for analyses."""
+    return _explain_alerts(connection, [str(alert_id)], provider, config, 1, prompt)
+
+
+def _explain_alerts(connection, alerts, provider, config, budget, prompt):
     prompt = prompt or prompt_text()
     prompt_hash = _text_digest(prompt)
     model = config.get('model') or config['provider']
-    budget = config['initial_explanations'] if budget is None else budget
-    alerts = [row['alert_id'] for row in db.many(connection, 'SELECT alert_id FROM ops.Alert WHERE analysis_id=? ORDER BY created_at_utc,alert_id', str(analysis_id))]
     packages, keys = {}, []
     for alert_id in alerts:
         package = evidence.build(connection, alert_id, max_characters=config['max_context_characters'])
         packages[alert_id] = package
         keys.append((alert_id, evidence.digest(package)))
-    cached = {(row['alert_id'], row['package_hash']) for row in db.many(
+    cached = {key for key in keys if db.one(
         connection,
-        "SELECT DISTINCT alert_id,package_hash FROM ops.AlertExplanation WHERE state='succeeded' AND prompt_hash=? AND model=? AND alert_id IN (SELECT alert_id FROM ops.Alert WHERE analysis_id=?)",
-        prompt_hash, model, str(analysis_id))}
+        "SELECT TOP(1) explanation_id FROM ops.AlertExplanation WHERE alert_id=? AND package_hash=? AND prompt_hash=? AND model=? AND state='succeeded'",
+        key[0], key[1], prompt_hash, model, required=False) is not None}
     decisions = plan(keys, cached, budget)
     for decision in decisions:
         package = packages[decision.alert_id]
@@ -96,3 +108,26 @@ def explain_analysis(connection, analysis_id, provider, config, *, budget=None, 
                     payload=evidence.serialize(evidence.template(package)), error_code=code,
                     latency_ms=int((time.monotonic() - started) * 1000))
     return decisions
+
+
+AI_MODEL_CONFIG_ID = 'azure-foundry-gpt-4-1-mini-v1'
+MODELS_PATH = Path(__file__).parents[2] / 'infra' / 'docker' / 'config' / 'models.json'
+
+
+def provider_from_environment(environ):
+    if environ.get('AI_ENABLED') != 'true':
+        raise ValueError('ai_disabled')
+    config = load_model(SimpleNamespace(ai_models_path=MODELS_PATH, ai_model_config_id=environ.get('AI_MODEL_CONFIG_ID') or AI_MODEL_CONFIG_ID))
+    if config['provider'] != 'azure_openai_responses':
+        raise ValueError('ai_not_configured')
+    endpoint, api_key = environ.get(config['endpoint_env'], ''), environ.get(config['api_key_env'], '')
+    if not endpoint or not api_key:
+        raise ValueError('ai_not_configured')
+    return AzureResponses(endpoint, api_key), config
+
+
+def run_explanation_job(settings, parameters):
+    provider, config = provider_from_environment(os.environ)
+    with closing(settings.connect()) as connection:
+        explain_alert(connection, parameters['alert_id'], provider, config)
+

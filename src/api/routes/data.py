@@ -140,3 +140,9 @@ def detail(alert_id:UUID,connection=Depends(connection)):
         row['explanation_state']=explanation['state']
         explanation['content']=json.loads(explanation.pop('explanation_json') or '{}')
     return row
+
+
+@router.post('/alerts/{alert_id}/explanations',status_code=202,response_model=Enqueued,responses={200:{'model':Enqueued}})
+def explain(alert_id:UUID,response:Response,idempotency_key:str=Header(min_length=1,max_length=128),connection=Depends(connection)):
+    return post_result(db.enqueue(connection,f'/api/v1/alerts/{alert_id}/explanations',idempotency_key,'explanation',{'alert_id':str(alert_id)}),response)
+

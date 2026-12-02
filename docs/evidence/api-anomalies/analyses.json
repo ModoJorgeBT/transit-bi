@@ -1,8 +1,8 @@
 {
   "result": "passed",
-  "database": "TransitBI_analysis_5bf7474d",
-  "snapshot_id": "cf605754-c8e7-49ef-ae06-fa134e479817",
-  "analysis_id": "aa54b894-d71c-4a63-a9c1-1742d2780b52",
+  "database": "TransitBI_analysis_e4df2560",
+  "snapshot_id": "f010b50f-52cc-4941-9f54-4593548c280e",
+  "analysis_id": "7b5a197d-2420-4065-9b36-cfcd397b5b1c",
   "input_rows": 3031,
   "summary": {
     "normal": 88,
@@ -168,6 +168,42 @@
       "passed": true
     },
     {
+      "name": "explanation_enqueues_202",
+      "passed": true
+    },
+    {
+      "name": "explanation_reader_403",
+      "passed": true
+    },
+    {
+      "name": "explanation_missing_alert_404",
+      "passed": true
+    },
+    {
+      "name": "explanation_job_completes_on_provider_failure",
+      "passed": true
+    },
+    {
+      "name": "provider_failure_recorded_as_failed_row",
+      "passed": true
+    },
+    {
+      "name": "retry_enqueues_new_job_202",
+      "passed": true
+    },
+    {
+      "name": "same_key_reuses_job",
+      "passed": true
+    },
+    {
+      "name": "retry_job_completes",
+      "passed": true
+    },
+    {
+      "name": "retry_recovers_without_new_alert",
+      "passed": true
+    },
+    {
       "name": "failed_analysis_rolls_back_evaluations",
       "passed": true
     },
@@ -176,7 +212,7 @@
       "passed": true
     }
   ],
-  "check_count": 39,
+  "check_count": 48,
   "real_sql_server": true,
   "llm_called": false,
   "command": "python tests/integration/api/test_analyses.py",

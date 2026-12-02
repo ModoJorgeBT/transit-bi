@@ -96,6 +96,10 @@ services:
       JOB_LEASE_SECONDS: "120"
       JOB_HEARTBEAT_SECONDS: "30"
       JOB_MAX_ATTEMPTS: "3"
+      AI_ENABLED: ${AI_ENABLED:-false}
+      AI_MODEL_CONFIG_ID: ${AI_MODEL_CONFIG_ID:-azure-foundry-gpt-4-1-mini-v1}
+      AI_ENDPOINT: ${AI_ENDPOINT:-}
+      AI_API_KEY: ${AI_API_KEY:-}
     volumes:
       - ./data/raw:/data/raw
       - processed_data:/data/processed

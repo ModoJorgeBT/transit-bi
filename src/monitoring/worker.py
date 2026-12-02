@@ -39,12 +39,15 @@ def run_once(settings, *, handler=None):
             elif job['kind']=='analysis':
                 from monitoring.anomalies.pipeline import analyse
                 analyse(settings,job['parameters'],job_context=(job['job_id'],owner))
+            elif job['kind']=='explanation':
+                from ai_agent.service import run_explanation_job
+                run_explanation_job(settings,job['parameters'])
             else:
                 raise ValueError("unsupported_job_type")
     except SourceConflict:
         error,retry = "source_period_conflict",False
     except ValueError as failure:
-        error = str(failure) if str(failure) in {"quality_gate_failed","reconciliation_failed","zone_catalog_missing"} else "invalid_source"
+        error = str(failure) if str(failure) in {"quality_gate_failed","reconciliation_failed","zone_catalog_missing","ai_disabled","ai_not_configured","context_limit","unknown_model_config","invalid_model_configuration"} else "invalid_source"
         retry = False
     except Exception:
         error = "processing_failed"
