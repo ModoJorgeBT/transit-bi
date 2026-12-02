@@ -1,0 +1,155 @@
+{
+  "result": "passed",
+  "database": "TransitBI_multimonth_f478dbc6",
+  "real_sql_server": true,
+  "command": "python tests/integration/test_multimonth.py",
+  "checks": [
+    {
+      "name": "enqueue_2024-01",
+      "passed": true
+    },
+    {
+      "name": "dispatch_2024-01",
+      "passed": true
+    },
+    {
+      "name": "worker_succeeded_2024-01",
+      "passed": true
+    },
+    {
+      "name": "publication_2024-01",
+      "passed": true
+    },
+    {
+      "name": "only_this_month_2024-01",
+      "passed": true
+    },
+    {
+      "name": "replay_same_key_2024-01",
+      "passed": true
+    },
+    {
+      "name": "new_key_dispatch_2024-01",
+      "passed": true
+    },
+    {
+      "name": "new_key_no_new_snapshot_2024-01",
+      "passed": true
+    },
+    {
+      "name": "official_cache_scoped_2024-01",
+      "passed": true
+    },
+    {
+      "name": "enqueue_2024-02",
+      "passed": true
+    },
+    {
+      "name": "dispatch_2024-02",
+      "passed": true
+    },
+    {
+      "name": "worker_succeeded_2024-02",
+      "passed": true
+    },
+    {
+      "name": "publication_2024-02",
+      "passed": true
+    },
+    {
+      "name": "only_this_month_2024-02",
+      "passed": true
+    },
+    {
+      "name": "replay_same_key_2024-02",
+      "passed": true
+    },
+    {
+      "name": "new_key_dispatch_2024-02",
+      "passed": true
+    },
+    {
+      "name": "new_key_no_new_snapshot_2024-02",
+      "passed": true
+    },
+    {
+      "name": "official_cache_scoped_2024-02",
+      "passed": true
+    },
+    {
+      "name": "enqueue_2032-12",
+      "passed": true
+    },
+    {
+      "name": "dispatch_2032-12",
+      "passed": true
+    },
+    {
+      "name": "worker_succeeded_2032-12",
+      "passed": true
+    },
+    {
+      "name": "publication_2032-12",
+      "passed": true
+    },
+    {
+      "name": "only_this_month_2032-12",
+      "passed": true
+    },
+    {
+      "name": "replay_same_key_2032-12",
+      "passed": true
+    },
+    {
+      "name": "new_key_dispatch_2032-12",
+      "passed": true
+    },
+    {
+      "name": "new_key_no_new_snapshot_2032-12",
+      "passed": true
+    },
+    {
+      "name": "official_cache_scoped_2032-12",
+      "passed": true
+    },
+    {
+      "name": "snapshots_distinct",
+      "passed": true
+    },
+    {
+      "name": "all_months_visible",
+      "passed": true
+    },
+    {
+      "name": "period_pagination_no_duplicates",
+      "passed": true
+    },
+    {
+      "name": "same_hash_other_month_rejected",
+      "passed": true
+    },
+    {
+      "name": "bad_period_422",
+      "passed": true
+    },
+    {
+      "name": "calendar_not_mixed",
+      "passed": true
+    },
+    {
+      "name": "all_six_dimensional_roles_preserved",
+      "passed": true
+    },
+    {
+      "name": "shared_zone_catalog_once",
+      "passed": true
+    }
+  ],
+  "check_count": 35,
+  "snapshots": {
+    "2024-01": "702d86b6-ca35-4d1b-bcd8-cd933da2cfe4",
+    "2024-02": "963b9cc0-df12-4009-8730-2e5304f5bf9b",
+    "2032-12": "72b1517d-1d1b-45c5-81b9-f635c89fa10a"
+  },
+  "new_provider_calls": 0
+}

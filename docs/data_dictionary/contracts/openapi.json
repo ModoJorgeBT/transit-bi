@@ -432,8 +432,8 @@
             "in": "query",
             "required": false,
             "schema": {
-              "const": "2024-01",
               "type": "string",
+              "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$",
               "default": "2024-01",
               "title": "Period"
             }
@@ -446,6 +446,119 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PublicationResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/periods": {
+      "get": {
+        "summary": "Periods",
+        "operationId": "periods_api_v1_periods_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 100,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PeriodPage"
                 }
               }
             }
@@ -1199,6 +1312,16 @@
             }
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExplanationRequest"
+              }
+            }
+          }
+        },
         "responses": {
           "202": {
             "description": "Successful Response",
@@ -1384,6 +1507,70 @@
                 }
               ],
               "title": "Analysis Id"
+            }
+          },
+          {
+            "name": "severity",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "high",
+                    "medium"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Severity"
+            }
+          },
+          {
+            "name": "rule_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "demand_hourly",
+                    "amount_hourly",
+                    "duration_hourly"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Rule Id"
+            }
+          },
+          {
+            "name": "explanation_status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "pending",
+                    "pending_budget",
+                    "succeeded",
+                    "failed",
+                    "skipped_disabled"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Explanation Status"
             }
           }
         ],
@@ -2038,6 +2225,11 @@
             "type": "array",
             "title": "Alerts"
           },
+          "alert_counts": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Alert Counts"
+          },
           "alert_filters_exclude": {
             "items": {
               "type": "string"
@@ -2069,6 +2261,7 @@
           "quality_file",
           "analysis",
           "alerts",
+          "alert_counts",
           "alert_filters_exclude",
           "limitations"
         ],
@@ -2175,6 +2368,27 @@
         ],
         "title": "ErrorResponse"
       },
+      "ExplanationRequest": {
+        "properties": {
+          "prompt_version": {
+            "type": "string",
+            "const": "v1",
+            "title": "Prompt Version"
+          },
+          "model_config_id": {
+            "type": "string",
+            "const": "azure-foundry-gpt-4-1-mini-v1",
+            "title": "Model Config Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "prompt_version",
+          "model_config_id"
+        ],
+        "title": "ExplanationRequest"
+      },
       "Ingestion": {
         "properties": {
           "service": {
@@ -2184,7 +2398,7 @@
           },
           "period": {
             "type": "string",
-            "const": "2024-01",
+            "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$",
             "title": "Period"
           },
           "source_mode": {
@@ -2514,6 +2728,36 @@
           "denominators"
         ],
         "title": "MetricsResult"
+      },
+      "PeriodPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "items",
+          "next_cursor"
+        ],
+        "title": "PeriodPage"
       },
       "PublicationResult": {
         "properties": {

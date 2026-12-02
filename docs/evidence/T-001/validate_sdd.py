@@ -40,7 +40,7 @@ def main():
         covered |= ids(cells[2])
         objectives |= ids(cells[1])
         tasks[cells[0]] = ids(cells[4])
-    assert len(tasks) == 85 and covered == inventory
+    assert len(tasks) == 86 and covered == inventory
     assert objectives == {f"OB-{i:03d}" for i in range(1, 9)}
     for dependencies in tasks.values():
         assert dependencies <= tasks.keys()
@@ -75,9 +75,9 @@ def main():
     assert sum(t for _, _, t in fixture) / len(fixture) == 25
     assert sum(a for a, _ in pairs) / sum(d for _, d in pairs) == 5
     paths = ["intent.md", "spec.md", "plan.md", "docs/evidence/template.md", "docs/adr/0008-sdd-unknown-zone-and-semantic-oracle.md", "docs/adr/0009-flyway-migrations.md", "docs/evidence/T-001/validate_sdd.py"]
-    report = {"verified_at_utc": datetime.now(timezone.utc).isoformat(), "task": "T-001", "objective": "OB-008", "requirements": [f"SDD-{i:03d}" for i in range(1, 6)], "command": ".\\.venv\\Scripts\\python.exe docs/evidence/T-001/validate_sdd.py", "python": sys.version, "spec_version": "5.0.0", "plan_version": re.search(r"Versión:\*\* ([0-9.]+)", plan)[1].rstrip("."), "result": "passed", "known_ids": 194, "task_count": 85, "objectives_covered": sorted(objectives), "dependency_graph": "acyclic", "semantic_review": ["Tareas se mantienen en el alcance de intent y conservan IDs", "Evidencia parcial separada de requisitos/PR completos y pendientes", "Desconocido -1 alineado en DW, detector, API y tareas", "PR-015 aislado del pipeline; DQ-005 conserva rechazo NULL", "Flyway JDBC separado de Python/ODBC; implementación posterior pendiente"], "business_decisions": "Aprobación humana registrada en ADR-0008/0009", "artifact_sha256": {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in paths}, "not_executed": ["SQL/ETL", "Medidas DAX en Power BI", "Detector/IA/API/CI"], "scope": "Cierre de base documental T-001; no aceptación del MVP ni cierre T-085"}
-    (ROOT / "docs/evidence/T-001/validation.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print("T-001: 194 IDs, 85 tareas, 8 objetivos, grafo sin ciclos y decisiones coherentes: OK")
+    report = {"verified_at_utc": datetime.now(timezone.utc).isoformat(), "task": "T-001", "objective": "OB-008", "requirements": [f"SDD-{i:03d}" for i in range(1, 6)], "command": ".\\.venv\\Scripts\\python.exe docs/evidence/T-001/validate_sdd.py", "python": sys.version, "spec_version": "5.2.0", "plan_version": re.search(r"Versión:\*\* ([0-9.]+)", plan)[1].rstrip("."), "result": "passed", "known_ids": 194, "task_count": len(tasks), "objectives_covered": sorted(objectives), "dependency_graph": "acyclic", "semantic_review": ["Tareas se mantienen en el alcance de intent y conservan IDs", "Evidencia parcial separada de requisitos/PR completos y pendientes", "Desconocido -1 alineado en DW, detector, API y tareas", "PR-015 aislado del pipeline; DQ-005 conserva rechazo NULL", "Flyway JDBC separado de Python/ODBC; implementación posterior pendiente"], "business_decisions": "Aprobación humana registrada en ADR-0008/0009", "artifact_sha256": {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in paths}, "not_executed": ["SQL/ETL", "Medidas DAX en Power BI", "Detector/IA/API/CI"], "scope": "Cierre de base documental T-001; no aceptación del MVP ni cierre T-085"}
+    (ROOT / "docs/evidence/T-086/sdd.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("T-001: 194 IDs, 86 tareas, 8 objetivos, grafo sin ciclos y decisiones coherentes: OK")
 
 
 if __name__ == "__main__":

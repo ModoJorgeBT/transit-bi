@@ -304,6 +304,11 @@ for _task,_review in FINAL.items():
     assert _proof["result"]=="passed" and _proof["closure_contract"]=="5.1.0"
     E[f"C{_n}"]=(_review["proof"],"SQL/CI/UI/DAX real; simulated AI tests and persisted real AI",_proof["verified_scope"],f"docs/evidence/{_task}/evidence.md",_proof["artifacts"],"PR-001 a PR-016")
     assess(_n,f"C{_n}",_proof["verified_scope"],_proof["remaining_scope"],"terminada")
+# T-086 is an additive 5.2 closure; the 85 baseline closures retain 5.1 evidence.
+_proof=json.loads(read("docs/evidence/T-086/validation.json"))
+assert _proof["result"]=="passed" and _proof["closure_contract"]=="5.2.0"
+E["C86"]=("docs/evidence/T-086/validation.json","SQL real/multimes/API/UI",_proof["verified_scope"],"docs/evidence/T-086/evidence.md",_proof["artifacts"],"PR-001;PR-002;PR-003;PR-007;PR-012;PR-015;PR-016")
+assess(86,"C86",_proof["verified_scope"],_proof["remaining_scope"],"terminada")
 ACCEPTANCE=json.loads(read("docs/evidence/final/acceptance.json"))
 assert len(ACCEPTANCE["criteria"])==11
 
@@ -343,13 +348,13 @@ def main():
         task = dict(task_id=tid, status=status, owner="Codex" if status == "en_curso" else "", date=DATE, evidence=";".join(E[e][0] for e in eids), notes="Cierre técnico 5.1 verificado; ver límites y acta" if status == "terminada" else "Estado parcial; ver alcance y pendientes", verified_scope=verified, remaining_scope=remaining, verification_type=";".join(sorted({E[e][1] for e in eids})) or "inspección actual: sin evidencia funcional", objectives=objectives, requirements=requirements, dependencies=deps, expected_artifacts=artifact, acceptance_check=criterion)
         task["_eids"] = eids
         tasks.append(task)
-    assert len(tasks) == 85 and len({t['task_id'] for t in tasks}) == 85
+    assert len(tasks) == 86 and len({t['task_id'] for t in tasks}) == 86
     all_task_ids = {t['task_id'] for t in tasks}
     assert set(ASSESS) <= all_task_ids
     covered = set()
     done = {t["task_id"] for t in tasks if t["status"] == "terminada"}
-    assert done == {f"T-{n:03d}" for n in set(range(1,86))}
-    assert all(json.loads(read(E[f"C{n}"][0]))["result"] == "passed" for n in set(range(1,86)))
+    assert done == {f"T-{n:03d}" for n in set(range(1,87))}
+    assert all(json.loads(read(E[f"C{n}"][0]))["result"] == "passed" for n in set(range(1,87)))
     github = json.loads(read("docs/evidence/T-006/github-run.json"))
     assert github["conclusion"] == "success" and github["status"] == "completed"
     for t in tasks:
@@ -475,7 +480,7 @@ def main():
             assert dest.exists() or dest.relative_to(ROOT).as_posix() in future, (path, target)
     outputs = doc_paths + ['docs/task-status.csv','docs/traceability.csv','docs/evidence/reconciliation/reconcile.py']
     evidence_inputs = sorted({v[0] for k,v in E.items() if k != 'R'})
-    report = dict(verified_at_utc=datetime.now(timezone.utc).isoformat(), date_local=DATE, command='.\\.venv\\Scripts\\python.exe docs/evidence/reconciliation/reconcile.py', python=sys.version, platform=platform.platform(), objective='OB-008', tasks=['T-001','T-085'], spec_version=spec_version, plan_version=plan_version, result='passed', inventory_count=len(inventory), requirement_count=188, decision_count=6, task_count=len(tasks), relation_count=len(matrix), task_states=counts, task_closures=len(done), acceptance_criteria_accepted=11, checks=['194 IDs conocidos con tarea; sin IDs inventados','85 tareas únicas y dependencias conservadas','CSV y matrices consistentes; 85 tareas cerradas con evidencia y dependencias satisfechas','Enlaces locales existentes','Reportes históricos de controles aprobados inspeccionados; no reejecutados','Hashes históricos coinciden o tienen equivalencia AST T-006 explícita; diferencias documentales identificadas','Power BI Desktop confirmado por usuario; PBIP vacío declarado fuera de entrega HTML','Git ignora cuatro rutas locales y no sigue .env/Parquet/PBIX'], source_code_hash_checks=hash_checks, input_evidence_sha256={p:sha(p) for p in evidence_inputs}, output_sha256={p:sha(p) for p in outputs}, not_executed=['No se repiten suites al regenerar la matriz','No nuevas llamadas pagadas','No apertura/refresh de un reporte PBIP nativo'], baseline='docs/evidence/reconciliation/baseline.json')
+    report = dict(verified_at_utc=datetime.now(timezone.utc).isoformat(), date_local=DATE, command='.\\.venv\\Scripts\\python.exe docs/evidence/reconciliation/reconcile.py', python=sys.version, platform=platform.platform(), objective='OB-008', tasks=['T-001','T-085'], spec_version=spec_version, plan_version=plan_version, result='passed', inventory_count=len(inventory), requirement_count=188, decision_count=6, task_count=len(tasks), relation_count=len(matrix), task_states=counts, task_closures=len(done), acceptance_criteria_accepted=11, checks=['194 IDs conocidos con tarea; sin IDs inventados','86 tareas únicas y dependencias conservadas','CSV y matrices consistentes; 86 tareas cerradas con evidencia y dependencias satisfechas','Enlaces locales existentes','Reportes históricos de controles aprobados inspeccionados; no reejecutados','Hashes históricos coinciden o tienen equivalencia AST T-006 explícita; diferencias documentales identificadas','Power BI Desktop confirmado por usuario; PBIP vacío declarado fuera de entrega HTML','Git ignora cuatro rutas locales y no sigue .env/Parquet/PBIX'], source_code_hash_checks=hash_checks, input_evidence_sha256={p:sha(p) for p in evidence_inputs}, output_sha256={p:sha(p) for p in outputs}, not_executed=['No se repiten suites al regenerar la matriz','No nuevas llamadas pagadas','No apertura/refresh de un reporte PBIP nativo'], baseline='docs/evidence/reconciliation/baseline.json')
     (OUT / 'validation.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(json.dumps({k:report[k] for k in ('result','inventory_count','task_count','relation_count','task_states','task_closures')}, ensure_ascii=False, indent=2))
 

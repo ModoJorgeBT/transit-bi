@@ -1,0 +1,32 @@
+{
+  "result": "passed",
+  "verified_at_utc": "2026-12-02T07:27:42.932796+00:00",
+  "command": "python infra/bi/verify_runtime.py",
+  "code_commit": "cb81cea2b1ef7a530313a5116051dc5193bae529",
+  "images": {
+    "TRANSIT_PYTHON_IMAGE": "sha256:14a26776d40ab12fb19a3312542752b2396a6085b7e26e165c93273544351909",
+    "TRANSIT_MIGRATE_IMAGE": "sha256:dce07e317f494c137a0cb2c8734eefb3ce43482731b94f265c98aa36e2d564ec"
+  },
+  "migrations": 19,
+  "before": {
+    "bronze": 2964624,
+    "silver": 2964624,
+    "gold": 2963720,
+    "signed_total": "79411248.8500"
+  },
+  "after_restart": {
+    "bronze": 2964624,
+    "silver": 2964624,
+    "gold": 2963720,
+    "signed_total": "79411248.8500"
+  },
+  "snapshot_id": "d0c49243-cb28-4253-867d-8f69161c1bdb",
+  "analysis_id": "aa515bd9-82f0-4cba-9994-f557a81508e4",
+  "alert_count": 1793,
+  "services_recovered": true,
+  "data_volumes_reset": false,
+  "html_dashboard": 200,
+  "new_provider_calls": 0,
+  "worker_ai_enabled": false,
+  "ai_phase": "persisted explanations displayed; no paid calls authorized during closure"
+}

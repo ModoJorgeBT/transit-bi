@@ -105,5 +105,6 @@ jobs:
           name: sql-results-${{ github.run_id }}
           path: |
             docs/evidence/final/
+            docs/evidence/T-086/integration.json
             .cache/ci-results/
           retention-days: 7
