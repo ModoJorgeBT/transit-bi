@@ -90,6 +90,8 @@ jobs:
           docker build -f infra/docker/Flyway.Dockerfile -t transit-bi-migrate:13.13.0 .cache/flyway
       - name: Suites completas sobre bases vacías SQL Server
         run: python tests/integration/test_warehouse.py
+      - name: Presupuesto IA sin llamadas externas
+        run: python tests/integration/test_ai_budget.py
       - name: Verificar backup y restauración aislada
         run: python tests/integration/test_restore.py
       - name: Construir imagen de aplicación

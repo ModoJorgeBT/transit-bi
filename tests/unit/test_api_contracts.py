@@ -103,3 +103,13 @@ def test_idempotency_header_required_and_bounded(key):
 def test_cors_disabled_by_default():
     response=request(app(),'/health/live')
     assert b'access-control-allow-origin' not in response[2]
+
+
+@pytest.mark.parametrize('body',[
+    {},{'prompt_version':'invented','model_config_id':'azure-foundry-gpt-4-1-mini-v1'},
+    {'prompt_version':'v1','model_config_id':'invented'},
+    {'prompt_version':'v1','model_config_id':'azure-foundry-gpt-4-1-mini-v1','sql':'select secret'},
+])
+def test_explanation_body_is_registered_and_strict(body):
+    path='/api/v1/alerts/'+str(uuid4())+'/explanations'
+    assert request(app(),path,method='POST',body=body,token='synthetic-operator',key='explain')[0]==422

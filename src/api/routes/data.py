@@ -10,7 +10,7 @@ from fastapi import APIRouter,Depends,Header,Query,Request,Response
 
 from api.errors import ApiError
 from api import pagination,repository as db
-from api.schemas import (Analysis,Ingestion,ErrorResponse,Enqueued,JobResult,RunResult,
+from api.schemas import (Analysis,Ingestion,ExplanationRequest,ErrorResponse,Enqueued,JobResult,RunResult,
     QualityResult,PublicationResult,MetricsResult,AnalysisResult,AlertPage,AlertDetail)
 from api.security import authorize
 from monitoring.anomalies.config import load
@@ -143,6 +143,6 @@ def detail(alert_id:UUID,connection=Depends(connection)):
 
 
 @router.post('/alerts/{alert_id}/explanations',status_code=202,response_model=Enqueued,responses={200:{'model':Enqueued}})
-def explain(alert_id:UUID,response:Response,idempotency_key:str=Header(min_length=1,max_length=128),connection=Depends(connection)):
-    return post_result(db.enqueue(connection,f'/api/v1/alerts/{alert_id}/explanations',idempotency_key,'explanation',{'alert_id':str(alert_id)}),response)
+def explain(alert_id:UUID,body:ExplanationRequest,response:Response,idempotency_key:str=Header(min_length=1,max_length=128),connection=Depends(connection)):
+    return post_result(db.enqueue(connection,f'/api/v1/alerts/{alert_id}/explanations',idempotency_key,'explanation',{'alert_id':str(alert_id),**body.model_dump()}),response)
 

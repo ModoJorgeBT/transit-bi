@@ -68,9 +68,13 @@ def _has_pending(connection, alert_id, prompt_hash, package_hash, model):
 
 def explain_analysis(connection, analysis_id, provider, config, *, budget=None, prompt=None):
     """Generates or reuses explanations for every alert of an analysis; returns the decisions taken."""
-    alerts = [row['alert_id'] for row in db.many(connection, 'SELECT alert_id FROM ops.Alert WHERE analysis_id=? ORDER BY created_at_utc,alert_id', str(analysis_id))]
+    alerts = [row['alert_id'] for row in db.many(connection, """SELECT a.alert_id FROM ops.Alert a
+        JOIN gold.FactAnomalyEvaluation e ON e.analysis_id=a.analysis_id AND e.rule_id=a.rule_id
+        AND e.bucket_start_local=a.bucket_start_local AND e.pickup_zone_key=a.pickup_zone_key
+        WHERE a.analysis_id=? ORDER BY CASE a.severity WHEN 'high' THEN 0 ELSE 1 END,
+        e.relative_deviation DESC,a.bucket_start_local,a.pickup_zone_key,a.rule_id,a.alert_id""", str(analysis_id))]
     budget = config['initial_explanations'] if budget is None else budget
-    return _explain_alerts(connection, alerts, provider, config, budget, prompt)
+    return _explain_alerts(connection, alerts, provider, config, budget, prompt,initial=True)
 
 
 def explain_alert(connection, alert_id, provider, config, *, prompt=None):
@@ -78,13 +82,19 @@ def explain_alert(connection, alert_id, provider, config, *, prompt=None):
     return _explain_alerts(connection, [str(alert_id)], provider, config, 1, prompt)
 
 
-def _explain_alerts(connection, alerts, provider, config, budget, prompt):
+def _explain_alerts(connection, alerts, provider, config, budget, prompt,*,initial=False):
     prompt = prompt or prompt_text()
     prompt_hash = _text_digest(prompt)
     model = config.get('model') or config['provider']
     packages, keys = {}, []
     for alert_id in alerts:
-        package = evidence.build(connection, alert_id, max_characters=config['max_context_characters'])
+        try:
+            package = evidence.build(connection, alert_id, max_characters=config['max_context_characters'])
+        except ValueError:
+            error_hash=_text_digest('context_limit:'+alert_id)
+            if db.one(connection,"SELECT TOP(1) explanation_id FROM ops.AlertExplanation WHERE alert_id=? AND prompt_hash=? AND package_hash=? AND model=? AND state='failed'",alert_id,prompt_hash,error_hash,model,required=False) is None:
+                _insert(connection,alert_id,config,prompt_hash,error_hash,'failed',payload=evidence.serialize({'origin':'template','summary':'La evidencia excede el contexto permitido; revisar el paquete sin enviarlo al proveedor.','package_hash_origin':'context_limit_error_sentinel'}),error_code='context_limit')
+            continue
         packages[alert_id] = package
         keys.append((alert_id, evidence.digest(package)))
     cached = {key for key in keys if db.one(
@@ -92,6 +102,9 @@ def _explain_alerts(connection, alerts, provider, config, budget, prompt):
         "SELECT TOP(1) explanation_id FROM ops.AlertExplanation WHERE alert_id=? AND package_hash=? AND prompt_hash=? AND model=? AND state='succeeded'",
         key[0], key[1], prompt_hash, model, required=False) is not None}
     decisions = plan(keys, cached, budget)
+    if initial:
+        selected={key[0] for key in keys[:budget]}
+        decisions=[Decision(d.alert_id,d.package_hash,'pending_budget') if d.action=='call' and d.alert_id not in selected else d for d in decisions]
     for decision in decisions:
         package = packages[decision.alert_id]
         if decision.action == 'cache_hit':
@@ -100,7 +113,10 @@ def _explain_alerts(connection, alerts, provider, config, budget, prompt):
             if not _has_pending(connection, decision.alert_id, prompt_hash, decision.package_hash, model):
                 _insert(connection, decision.alert_id, config, prompt_hash, decision.package_hash, 'pending_budget')
             continue
+        if initial and db.one(connection,"SELECT TOP(1) explanation_id FROM ops.AlertExplanation WHERE alert_id=? AND prompt_hash=? AND package_hash=? AND model=? AND state='failed'",decision.alert_id,prompt_hash,decision.package_hash,model,required=False):
+            continue  # Invalid output/authentication needs an explicit individual retry.
         started = time.monotonic()
+        result=None
         try:
             result = invoke(provider, prompt, package, EXPLANATION_JSON_SCHEMA, config)
             parsed = validation.validate(result.text, package)
@@ -111,7 +127,8 @@ def _explain_alerts(connection, alerts, provider, config, budget, prompt):
             code = failure.code if isinstance(failure, ProviderError) else _validation_code(failure)
             _insert(connection, decision.alert_id, config, prompt_hash, decision.package_hash, 'failed',
                     payload=evidence.serialize(evidence.template(package)), error_code=code,
-                    latency_ms=int((time.monotonic() - started) * 1000))
+                    latency_ms=int((time.monotonic() - started) * 1000),
+                    input_tokens=result.input_tokens if result else None,output_tokens=result.output_tokens if result else None)
     return decisions
 
 
@@ -133,6 +150,8 @@ def provider_from_environment(environ):
 
 def run_explanation_job(settings, parameters):
     provider, config = provider_from_environment(os.environ)
+    if parameters.get('model_config_id',config['model_config_id'])!=config['model_config_id'] or parameters.get('prompt_version',PROMPT_VERSION)!=PROMPT_VERSION:
+        raise ValueError('unknown_model_config')
     with closing(settings.connect()) as connection:
         explain_alert(connection, parameters['alert_id'], provider, config)
 

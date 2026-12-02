@@ -1,9 +1,11 @@
 # Intent — Transit BI
 
-**Estado:** propuesta inicial para validación académica y de negocio.  
+**Estado:** entrega académica en validación final; visualización principal HTML autorizada y modelo/DAX conservados.  
 **Metodología:** Spec-Driven Development (SDD).  
 **Referencia:** `docs/architecture/Arquitectura Proyecto.jpeg`.  
 **Fuente inicial disponible:** `data/raw/yellow_tripdata_2024-01.parquet`.
+
+La entrega visual principal son dos dashboards HTML sobre Gold/API, por decisión del usuario; Power BI mantiene el modelo, consultas M y DAX. El reporte PBIP nativo no forma parte de esta entrega visual. Decisión: [ADR-0013](docs/adr/0013-html-primary-bi.md).
 
 ## 1. Contexto y justificación del proyecto
 

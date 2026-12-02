@@ -2,6 +2,7 @@
 
 from datetime import date
 from uuid import UUID
+from typing import Literal
 
 from fastapi import Depends
 
@@ -25,12 +26,13 @@ class DashboardResult(StrictBody):
     quality_file:dict
     analysis:dict|None
     alerts:list[dict]
+    alert_counts:dict
     alert_filters_exclude:list[str]
     limitations:list[str]
 
 
 @router.get('/bi/dashboard',response_model=DashboardResult)
-def dashboard(snapshot_id:UUID,date_from:date|None=None,date_to:date|None=None,pickup_location_id:int|None=None,dropoff_location_id:int|None=None,analysis_id:UUID|None=None,connection=Depends(connection)):
+def dashboard(snapshot_id:UUID,date_from:date|None=None,date_to:date|None=None,pickup_location_id:int|None=None,dropoff_location_id:int|None=None,analysis_id:UUID|None=None,severity:Literal['high','medium']|None=None,rule_id:Literal['demand_hourly','amount_hourly','duration_hourly']|None=None,connection=Depends(connection)):
     metrics=db.metrics(connection,snapshot_id,date_from,date_to,pickup_location_id,dropoff_location_id)
     selected=metrics['filters']
     where='snapshot_id=? AND pickup_at>=? AND pickup_at<?'
@@ -69,12 +71,18 @@ def dashboard(snapshot_id:UUID,date_from:date|None=None,date_to:date|None=None,p
     else:
         analysis=db.one(connection,"SELECT TOP(1) analysis_id,snapshot_id,state,summary_json FROM ops.AnalysisRun WHERE snapshot_id=? AND state='succeeded' ORDER BY finished_at_utc DESC,analysis_id DESC",str(snapshot_id),required=False)
     alerts=[]
+    alert_counts={'total':0,'high':0,'medium':0}
     if analysis and analysis['state']=='succeeded':
         awhere='analysis_id=? AND bucket_start_local>=? AND bucket_start_local<?'
         aargs=[analysis['analysis_id'],selected['date_from'],selected['date_to']]
         if pickup_location_id is not None:
             awhere+=' AND pickup_zone_key=?'
             aargs.append(pickup_location_id)
+        for column,value in [('severity',severity),('rule_id',rule_id)]:
+            if value is not None:
+                awhere+=' AND '+column+'=?'
+                aargs.append(value)
+        alert_counts=db.one(connection,f"SELECT COUNT_BIG(*) AS total,COUNT_BIG(CASE WHEN severity='high' THEN 1 END) AS high,COUNT_BIG(CASE WHEN severity='medium' THEN 1 END) AS medium FROM gold.vw_fact_alert WHERE {awhere}",*aargs)
         alerts=db.many(connection,f'SELECT TOP(100) alert_id,rule_id,bucket_start_local,pickup_zone_key,severity,observed_value,baseline_median,relative_deviation,explanation_state FROM gold.vw_fact_alert WHERE {awhere} ORDER BY CASE severity WHEN \'high\' THEN 0 ELSE 1 END,bucket_start_local,pickup_zone_key,rule_id',*aargs)
         import json
         analysis['summary']=json.loads(analysis.pop('summary_json') or '{}')
@@ -82,5 +90,5 @@ def dashboard(snapshot_id:UUID,date_from:date|None=None,date_to:date|None=None,p
             'daily':grouped('pickup_date_key','pickup_date_key'),'hourly':grouped('pickup_time_key','pickup_time_key'),
             'heatmap':grouped('pickup_date_key,pickup_time_key','pickup_date_key,pickup_time_key'),
             'origins':origins,'destinations':destinations,'routes':routes,'payments':payments,
-            'quality_file':quality,'analysis':analysis,'alerts':alerts,'alert_filters_exclude':['dropoff_location_id','payment','vendor','rate'],
-            'limitations':['Enero no demuestra estacionalidad anual.','Importes registrados no equivalen a utilidad.','Propinas: cobertura exclusiva de tarjeta.','IA en espera; resumen determinista.','Calidad por regla corresponde al archivo completo.']}
+            'quality_file':quality,'analysis':analysis,'alerts':alerts,'alert_counts':alert_counts,'alert_filters_exclude':['dropoff_location_id','payment','vendor','rate'],
+            'limitations':['Enero no demuestra estacionalidad anual.','Importes registrados no equivalen a utilidad.','Propinas: cobertura exclusiva de tarjeta.','IA: se muestran explicaciones persistidas, sin llamadas nuevas.','Calidad por regla corresponde al archivo completo.']}

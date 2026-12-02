@@ -38,7 +38,7 @@ def main():
     for path in reports:
         (suites/(Path(path).parent.name+'-'+Path(path).name)).write_bytes((ROOT/path).read_bytes())
         (ROOT/path).write_bytes(originals[path])
-    report={'result':'passed','command':'python tests/integration/test_warehouse.py','database':database,'real_sql_server':True,'fresh_databases':True,'migrations':17,'fk_disabled_or_untrusted':0,'constraints':'passed','executed_suites':commands,'pipeline_checks':pipeline['check_count'],'recovery_concurrency_gate_checks':[item for item in pipeline['checks'] if any(word in item['name'] for word in ('lease','heartbeat','recover','attempt','claim','concurrent','rollback','gate','retry','repeated'))],'ai_phase':'standby; no explanation endpoint claimed'}
+    report={'result':'passed','command':'python tests/integration/test_warehouse.py','database':database,'real_sql_server':True,'fresh_databases':True,'migrations':18,'fk_disabled_or_untrusted':0,'constraints':'passed','executed_suites':commands,'pipeline_checks':pipeline['check_count'],'recovery_concurrency_gate_checks':[item for item in pipeline['checks'] if any(word in item['name'] for word in ('lease','heartbeat','recover','attempt','claim','concurrent','rollback','gate','retry','repeated'))],'ai_phase':'explanation endpoint tested with simulated provider; no paid calls'}
     (out/'warehouse.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({'result':'passed','suites':len(commands),'pipeline_checks':pipeline['check_count']}))
 

@@ -48,6 +48,11 @@ class ErrorDetail(StrictBody):
     details:list[dict]
 
 
+class ExplanationRequest(StrictBody):
+    prompt_version:Literal['v1']
+    model_config_id:Literal['azure-foundry-gpt-4-1-mini-v1']
+
+
 class ErrorResponse(StrictBody):
     error:ErrorDetail
     request_id:str

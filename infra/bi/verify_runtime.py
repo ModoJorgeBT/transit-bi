@@ -3,6 +3,7 @@
 from datetime import datetime,timezone
 import importlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -20,6 +21,8 @@ migrations=importlib.import_module('migrate')
 
 
 def main():
+    # Closing the delivery reuses persisted explanations; no new paid calls.
+    os.environ['AI_ENABLED']='false'
     before=helpers.fingerprint()
     commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     migrations.render()
@@ -63,7 +66,7 @@ def main():
     assert restored['analysis']['summary']['alerts']==data['analysis']['summary']['alerts']
     states=[json.loads(line) for line in helpers.run(['docker','compose','--profile','application','ps','--format','json']).splitlines() if line.strip()]
     assert all(any(row['Service']==name and row['State']=='running' for row in states) for name in ('sqlserver','api','worker'))
-    report={'result':'passed','verified_at_utc':datetime.now(timezone.utc).isoformat(),'command':'python infra/bi/verify_runtime.py','code_commit':commit,'images':images,'migrations':17,'before':before,'after_restart':after,'snapshot_id':publication['snapshot_id'],'analysis_id':analysis_id,'alert_count':data['analysis']['summary']['alerts'],'services_recovered':True,'data_volumes_reset':False,'html_dashboard':200,'ai_phase':'standby'}
+    report={'result':'passed','verified_at_utc':datetime.now(timezone.utc).isoformat(),'command':'python infra/bi/verify_runtime.py','code_commit':commit,'images':images,'migrations':18,'before':before,'after_restart':after,'snapshot_id':publication['snapshot_id'],'analysis_id':analysis_id,'alert_count':data['analysis']['summary']['alerts'],'services_recovered':True,'data_volumes_reset':False,'html_dashboard':200,'new_provider_calls':0,'worker_ai_enabled':False,'ai_phase':'persisted explanations displayed; no paid calls authorized during closure'}
     (ROOT/'docs/evidence/final/runtime.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({'result':'passed','restart_persistence':True,'dashboard':200}))
 

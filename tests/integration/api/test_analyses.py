@@ -103,10 +103,10 @@ def main():
         check('budget_overflow_is_pending',sorted(latest_states(connection,prompt).values())==['pending_budget','succeeded','succeeded'])
         second=ai.Simulated()
         service.explain_analysis(connection,created['analysis_id'],second,model,budget=2)
-        check('cache_hits_do_not_consume_budget',second.calls==1 and set(latest_states(connection,prompt).values())=={'succeeded'})
+        check('initial_replay_does_not_expand_budget',second.calls==0 and sorted(latest_states(connection,prompt).values())==['pending_budget','succeeded','succeeded'])
         third=ai.Simulated()
         service.explain_analysis(connection,created['analysis_id'],third,model,budget=20)
-        check('cached_reanalysis_makes_no_calls',third.calls==0)
+        check('explicit_larger_test_budget_explains_remaining',third.calls==1)
         failing=prompt+'\n# fallo controlado'
         broken=ai.Simulated(failures=[ai.ProviderError('provider_failed')])
         service.explain_analysis(connection,created['analysis_id'],broken,model,budget=1,prompt=failing)
@@ -114,6 +114,9 @@ def main():
         check('failure_keeps_template_evidence',evidence_kept==1 and broken.calls==1)
         recovered=ai.Simulated()
         service.explain_analysis(connection,created['analysis_id'],recovered,model,budget=20,prompt=failing)
+        check('invalid_failure_requires_explicit_retry',recovered.calls==2)
+        failed_id=connection.cursor().execute("SELECT TOP(1) e.alert_id FROM ops.AlertExplanation e JOIN ops.Alert a ON a.alert_id=e.alert_id WHERE a.analysis_id=? AND e.prompt_hash=? AND e.state='failed'",created['analysis_id'],hashlib.sha256(failing.encode()).hexdigest()).fetchone()[0]
+        service.explain_alert(connection,failed_id,recovered,model,prompt=failing)
         check('failed_explanation_recovers_without_new_alerts',recovered.calls==3 and set(latest_states(connection,failing).values())=={'succeeded'} and len(request(app,'/api/v1/alerts',token=reader,query=query)[1]['items'])==3)
     check('invalid_limit_cursor_422',request(app,'/api/v1/alerts',token=reader,query=query+'&limit=101')[0]==422 and request(app,'/api/v1/alerts',token=reader,query=query+'&cursor=invalid')[0]==422)
     check('missing_analysis_and_alert_404',request(app,'/api/v1/analyses/'+str(uuid4()),token=reader)[0]==404 and request(app,'/api/v1/alerts/'+str(uuid4()),token=reader)[0]==404)
@@ -144,16 +147,17 @@ def main():
         return handle
     target=seen[1]
     path='/api/v1/alerts/'+target+'/explanations'
-    status,first,headers=request(app,path,method='POST',body={'alert_id':target},token=operator,key='explain-1')
+    explanation_body={'prompt_version':'v1','model_config_id':'azure-foundry-gpt-4-1-mini-v1'}
+    status,first,headers=request(app,path,method='POST',body=explanation_body,token=operator,key='explain-1')
     check('explanation_enqueues_202',status==202 and headers[b'location'].decode().endswith(first['job_id']))
-    check('explanation_reader_403',request(app,path,method='POST',body={'alert_id':target},token=reader,key='explain-reader')[0]==403)
-    check('explanation_missing_alert_404',request(app,'/api/v1/alerts/'+str(uuid4())+'/explanations',method='POST',body={},token=operator,key='explain-missing')[0]==404)
+    check('explanation_reader_403',request(app,path,method='POST',body=explanation_body,token=reader,key='explain-reader')[0]==403)
+    check('explanation_missing_alert_404',request(app,'/api/v1/alerts/'+str(uuid4())+'/explanations',method='POST',body=explanation_body,token=operator,key='explain-missing')[0]==404)
     check('explanation_job_completes_on_provider_failure',base.worker.run_once(worker,handler=explanation_handler(ai.Simulated(failures=[ai.ProviderError('provider_failed')]))))
     with closing(worker.connect()) as connection:
         check('provider_failure_recorded_as_failed_row',connection.cursor().execute("SELECT COUNT(*) FROM ops.AlertExplanation WHERE alert_id=? AND prompt_hash=? AND state='failed'",target,explain_hash).fetchone()[0]==1)
-    retry_status,retry,headers=request(app,path,method='POST',body={'alert_id':target},token=operator,key='explain-2')
+    retry_status,retry,headers=request(app,path,method='POST',body=explanation_body,token=operator,key='explain-2')
     check('retry_enqueues_new_job_202',retry_status==202 and retry['job_id']!=first['job_id'])
-    check('same_key_reuses_job',request(app,path,method='POST',body={'alert_id':target},token=operator,key='explain-2')[1]['job_id']==retry['job_id'])
+    check('same_key_reuses_job',request(app,path,method='POST',body=explanation_body,token=operator,key='explain-2')[1]['job_id']==retry['job_id'])
     check('retry_job_completes',base.worker.run_once(worker,handler=explanation_handler(ai.Simulated())))
     with closing(worker.connect()) as connection:
         check('retry_recovers_without_new_alert',latest_states(connection,explain_prompt).get(target.upper())=='succeeded' and len(request(app,'/api/v1/alerts',token=reader,query=query)[1]['items'])==3)
