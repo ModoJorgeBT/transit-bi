@@ -47,6 +47,11 @@ def _text_digest(text):
     return hashlib.sha256(text.encode('utf-8')).hexdigest()
 
 
+def _validation_code(failure):
+    code = str(failure.args[0]) if failure.args else ''
+    return code if code in {'invalid_output', 'invalid_evidence_reference', 'unsupported_prose_claim'} else 'invalid_output'
+
+
 def _insert(connection, alert_id, config, prompt_hash, package_hash, state, *, payload=None, error_code=None, latency_ms=0, input_tokens=None, output_tokens=None):
     cursor = connection.cursor()
     cursor.execute(
@@ -103,7 +108,7 @@ def _explain_alerts(connection, alerts, provider, config, budget, prompt):
                     payload=evidence.serialize(parsed), latency_ms=int((time.monotonic() - started) * 1000),
                     input_tokens=result.input_tokens, output_tokens=result.output_tokens)
         except (ProviderError, ValueError) as failure:
-            code = failure.code if isinstance(failure, ProviderError) else 'invalid_output'
+            code = failure.code if isinstance(failure, ProviderError) else _validation_code(failure)
             _insert(connection, decision.alert_id, config, prompt_hash, decision.package_hash, 'failed',
                     payload=evidence.serialize(evidence.template(package)), error_code=code,
                     latency_ms=int((time.monotonic() - started) * 1000))

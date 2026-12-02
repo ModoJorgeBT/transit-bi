@@ -1,0 +1,584 @@
+{
+  "task": "T-068",
+  "generated_at_utc": "2026-12-02T04:12:42+00:00",
+  "source": "ops.AlertExplanation (TransitBI)",
+  "provider": "azure_openai_responses",
+  "model_config_id": "azure-foundry-gpt-4-1-mini-v1",
+  "model": "gpt-4.1-mini",
+  "pricing_tier": "Standard Global",
+  "price_usd_per_million": {
+    "input": 0.4,
+    "output": 1.6
+  },
+  "provider_calls": 11,
+  "succeeded": 7,
+  "failed": 4,
+  "covered_rule_direction": [
+    {
+      "rule_id": "amount_hourly",
+      "direction": "decrease"
+    },
+    {
+      "rule_id": "amount_hourly",
+      "direction": "increase"
+    },
+    {
+      "rule_id": "demand_hourly",
+      "direction": "decrease"
+    },
+    {
+      "rule_id": "demand_hourly",
+      "direction": "increase"
+    },
+    {
+      "rule_id": "duration_hourly",
+      "direction": "decrease"
+    },
+    {
+      "rule_id": "duration_hourly",
+      "direction": "increase"
+    }
+  ],
+  "total_cost_usd_recorded": 0.0056688,
+  "cost_note": "Las llamadas fallidas no registran tokens; el costo real puede ser ligeramente mayor.",
+  "calls": [
+    {
+      "alert_id": "6E04F307-BE2C-4D3F-8182-FBEE10B38ACA",
+      "rule_id": "amount_hourly",
+      "direction": "increase",
+      "severity": "high",
+      "bucket_start_local": "2024-01-07 07:00:00",
+      "pickup_zone_key": 230,
+      "observed_value": 54.0602631579,
+      "reference_value": 31.4602941176,
+      "state": "succeeded",
+      "error_code": null,
+      "input_tokens": 818,
+      "output_tokens": 306,
+      "cost_usd": 0.0008168,
+      "latency_ms": 3324,
+      "prompt_version": "v1",
+      "prompt_hash": "0c12187210ecb16e5c5dc7226ad09767aba1ab7ee4e0a6852e1933afdd2a89ab",
+      "package_hash": "4b04c50017e25f0e495164526e49274fb7cc136b58deb41721ae3982f460e8b1",
+      "model": "gpt-4.1-mini",
+      "created_at_utc": "2026-12-02T03:58:39.407786",
+      "explanation": {
+        "alert_id": "6e04f307-be2c-4d3f-8182-fbee10b38aca",
+        "evidence_refs": [
+          "rule_id",
+          "ruleset_version",
+          "bucket_start_local",
+          "bucket_end_local",
+          "location_id",
+          "metric",
+          "unit",
+          "observed_value",
+          "baseline_median",
+          "baseline_mad",
+          "robust_score",
+          "absolute_deviation",
+          "relative_deviation",
+          "observed_support",
+          "reference_support",
+          "reference_bucket_count",
+          "direction",
+          "severity",
+          "attention_level",
+          "analysis_mode",
+          "thresholds"
+        ],
+        "hypotheses": [
+          "El aumento en el importe promedio podría deberse a variaciones estacionales o eventos especiales en la zona.",
+          "Podría reflejar cambios en patrones de consumo o tarifas.",
+          "La variación podría estar influenciada por un cambio temporal en la dinámica del tránsito o la demanda."
+        ],
+        "limitations": [
+          "Este análisis es retrospectivo y heurístico, basado en datos históricos.",
+          "No permite confirmar la causa exacta del aumento observado.",
+          "No se identifica si fue un evento aislado o parte de una tendencia mayor."
+        ],
+        "recommended_checks": [
+          "Verificar la calidad y consistencia de los datos de viajes aceptados en el periodo indicado.",
+          "Confirmar si hubo eventos especiales, condiciones climáticas o cambios de tarifas durante el periodo.",
+          "Comparar con zonas cercanas para detectar si el comportamiento es local o general.",
+          "Revisar información adicional de contexto que pueda influir en el importe promedio."
+        ],
+        "summary": "Se detectó un aumento significativo en el promedio del importe total de viajes aceptados durante un periodo horario específico en la zona indicada."
+      }
+    },
+    {
+      "alert_id": "2D7C99AE-BA05-4185-87EB-511B189A1ED2",
+      "rule_id": "amount_hourly",
+      "direction": "decrease",
+      "severity": "medium",
+      "bucket_start_local": "2024-01-15 19:00:00",
+      "pickup_zone_key": 231,
+      "observed_value": 17.5866666667,
+      "reference_value": 25.8399701323,
+      "state": "succeeded",
+      "error_code": null,
+      "input_tokens": 822,
+      "output_tokens": 322,
+      "cost_usd": 0.000844,
+      "latency_ms": 2997,
+      "prompt_version": "v1",
+      "prompt_hash": "0c12187210ecb16e5c5dc7226ad09767aba1ab7ee4e0a6852e1933afdd2a89ab",
+      "package_hash": "73aa047044cc9337b6e669e84aa7ff70ad29c496f916415f12dada1731eec410",
+      "model": "gpt-4.1-mini",
+      "created_at_utc": "2026-12-02T03:58:42.577760",
+      "explanation": {
+        "alert_id": "2d7c99ae-ba05-4185-87eb-511b189a1ed2",
+        "evidence_refs": [
+          "rule_id",
+          "ruleset_version",
+          "bucket_start_local",
+          "bucket_end_local",
+          "location_id",
+          "metric",
+          "unit",
+          "observed_value",
+          "baseline_median",
+          "baseline_mad",
+          "robust_score",
+          "absolute_deviation",
+          "relative_deviation",
+          "observed_support",
+          "reference_support",
+          "reference_bucket_count",
+          "direction",
+          "severity",
+          "attention_level",
+          "analysis_mode",
+          "thresholds"
+        ],
+        "hypotheses": [
+          "Podría deberse a variaciones estacionales o en la demanda durante la hora observada.",
+          "Posible impacto de eventos locales o cambios temporales en la actividad económica de la zona.",
+          "Influencia de factores externos no contemplados, como clima o alteraciones en el transporte."
+        ],
+        "limitations": [
+          "Análisis retrospectivo basado en heurísticas sin posibilidad de confirmar causas específicas.",
+          "No se puede establecer causalidad ni descartar posibles errores en los datos.",
+          "La alerta se basa en comparaciones estadísticas que no consideran todos los factores operativos o externos."
+        ],
+        "recommended_checks": [
+          "Verificar la calidad y completitud de los datos de viajes para la hora y zona indicadas.",
+          "Comparar con zonas cercanas para identificar si la disminución es localizada o generalizada.",
+          "Revisar eventos locales o cambios recientes en políticas que puedan afectar el importe de viajes.",
+          "Consultar con expertos locales o fuentes adicionales para obtener contexto sobre la disminución observada."
+        ],
+        "summary": "Se detectó una disminución significativa en el promedio del importe total de viajes aceptados en la zona especificada durante el intervalo analizado."
+      }
+    },
+    {
+      "alert_id": "E8863742-4A57-4BF7-909E-D2BFDA035862",
+      "rule_id": "demand_hourly",
+      "direction": "increase",
+      "severity": "high",
+      "bucket_start_local": "2024-01-04 21:00:00",
+      "pickup_zone_key": 142,
+      "observed_value": 667.0,
+      "reference_value": 210.5,
+      "state": "failed",
+      "error_code": "invalid_output",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 2918,
+      "prompt_version": "v1",
+      "prompt_hash": "0c12187210ecb16e5c5dc7226ad09767aba1ab7ee4e0a6852e1933afdd2a89ab",
+      "package_hash": "3fa65ddb14737b82fa345e91feab24a8ad74f02a3c2be82dab21bbbca7441a13",
+      "model": "gpt-4.1-mini",
+      "created_at_utc": "2026-12-02T03:58:45.614608",
+      "explanation": {
+        "alert_id": "e8863742-4a57-4bf7-909e-d2bfda035862",
+        "origin": "template",
+        "summary": "Regla demand_hourly: observado 667.0; referencia 210.5; severidad high. Análisis retrospectivo; requiere revisión."
+      }
+    },
+    {
+      "alert_id": "A1AF1655-9FB3-4DBA-A793-C9F3410597D1",
+      "rule_id": "demand_hourly",
+      "direction": "decrease",
+      "severity": "high",
+      "bucket_start_local": "2024-01-01 15:00:00",
+      "pickup_zone_key": 236,
+      "observed_value": 128.0,
+      "reference_value": 449.5,
+      "state": "failed",
+      "error_code": "invalid_output",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 3193,
+      "prompt_version": "v1",
+      "prompt_hash": "0c12187210ecb16e5c5dc7226ad09767aba1ab7ee4e0a6852e1933afdd2a89ab",
+      "package_hash": "d25b7a5d9e2b93cbec397c2d8bb0baec9104baae6aa98fae8c860ffc9b8edd07",
+      "model": "gpt-4.1-mini",
+      "created_at_utc": "2026-12-02T03:58:48.942405",
+      "explanation": {
+        "alert_id": "a1af1655-9fb3-4dba-a793-c9f3410597d1",
+        "origin": "template",
+        "summary": "Regla demand_hourly: observado 128.0; referencia 449.5; severidad high. Análisis retrospectivo; requiere revisión."
+      }
+    },
+    {
+      "alert_id": "D0471CD8-3F2B-42C5-A4DE-8977088111A1",
+      "rule_id": "duration_hourly",
+      "direction": "decrease",
+      "severity": "high",
+      "bucket_start_local": "2024-01-01 08:00:00",
+      "pickup_zone_key": 132,
+      "observed_value": 25.0899527187,
+      "reference_value": 50.4213265306,
+      "state": "failed",
+      "error_code": "invalid_output",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 3428,
+      "prompt_version": "v1",
+      "prompt_hash": "0c12187210ecb16e5c5dc7226ad09767aba1ab7ee4e0a6852e1933afdd2a89ab",
+      "package_hash": "098231d435a7e3da404ded603ad86382d9ffaacd76e2818547ac2e937f62209b",
+      "model": "gpt-4.1-mini",
+      "created_at_utc": "2026-12-02T03:58:52.559155",
+      "explanation": {
+        "alert_id": "d0471cd8-3f2b-42c5-a4de-8977088111a1",
+        "origin": "template",
+        "summary": "Regla duration_hourly: observado 25.0899527187; referencia 50.4213265306; severidad high. Análisis retrospectivo; requiere revisión."
+      }
+    },
+    {
+      "alert_id": "A44EB7ED-882F-4EE9-B73D-C900C7C7060C",
+      "rule_id": "amount_hourly",
+      "direction": "increase",
+      "severity": "high",
+      "bucket_start_local": "2024-01-16 11:00:00",
+      "pickup_zone_key": 230,
+      "observed_value": 51.8265384615,
+      "reference_value": 30.6576839827,
+      "state": "succeeded",
+      "error_code": null,
+      "input_tokens": 820,
+      "output_tokens": 254,
+      "cost_usd": 0.0007344,
+      "latency_ms": 2975,
+      "prompt_version": "v1",
+      "prompt_hash": "0c12187210ecb16e5c5dc7226ad09767aba1ab7ee4e0a6852e1933afdd2a89ab",
+      "package_hash": "de15e2adecf6d8817299e63217eabd5c46641658d9d231e301c871820b9164aa",
+      "model": "gpt-4.1-mini",
+      "created_at_utc": "2026-12-02T03:59:43.323642",
+      "explanation": {
+        "alert_id": "a44eb7ed-882f-4ee9-b73d-c900c7c7060c",
+        "evidence_refs": [
+          "rule_id",
+          "ruleset_version",
+          "bucket_start_local",
+          "bucket_end_local",
+          "location_id",
+          "metric",
+          "unit",
+          "observed_value",
+          "baseline_median",
+          "baseline_mad",
+          "robust_score",
+          "absolute_deviation",
+          "relative_deviation",
+          "observed_support",
+          "reference_support",
+          "reference_bucket_count",
+          "direction",
+          "severity",
+          "attention_level",
+          "analysis_mode",
+          "thresholds"
+        ],
+        "hypotheses": [
+          "El incremento puede ser resultado de una mayor demanda o viajes con importes más altos en la zona monitoreada."
+        ],
+        "limitations": [
+          "Análisis retrospectivo basado en datos heurísticos que no permite confirmar la causalidad del cambio observado.",
+          "La ausencia de datos externos adicionales limita la explicación completa del fenómeno."
+        ],
+        "recommended_checks": [
+          "Verificar la calidad y consistencia de los datos de viaje para ese intervalo horario.",
+          "Revisar eventos locales o cambios en la zona que puedan haber influido en el aumento del importe promedio.",
+          "Comparar con datos históricos y zonas cercanas para identificar patrones similares."
+        ],
+        "summary": "Se detectó un aumento significativo en el promedio del importe total de viajes aceptados en la ubicación especificada durante el período analizado."
+      }
+    },
+    {
+      "alert_id": "E8863742-4A57-4BF7-909E-D2BFDA035862",
+      "rule_id": "demand_hourly",
+      "direction": "increase",
+      "severity": "high",
+      "bucket_start_local": "2024-01-04 21:00:00",
+      "pickup_zone_key": 142,
+      "observed_value": 667.0,
+      "reference_value": 210.5,
+      "state": "failed",
+      "error_code": "unsupported_prose_claim",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 3073,
+      "prompt_version": "v1",
+      "prompt_hash": "0c12187210ecb16e5c5dc7226ad09767aba1ab7ee4e0a6852e1933afdd2a89ab",
+      "package_hash": "3fa65ddb14737b82fa345e91feab24a8ad74f02a3c2be82dab21bbbca7441a13",
+      "model": "gpt-4.1-mini",
+      "created_at_utc": "2026-12-02T03:59:46.500558",
+      "explanation": {
+        "alert_id": "e8863742-4a57-4bf7-909e-d2bfda035862",
+        "origin": "template",
+        "summary": "Regla demand_hourly: observado 667.0; referencia 210.5; severidad high. Análisis retrospectivo; requiere revisión."
+      }
+    },
+    {
+      "alert_id": "A1AF1655-9FB3-4DBA-A793-C9F3410597D1",
+      "rule_id": "demand_hourly",
+      "direction": "decrease",
+      "severity": "high",
+      "bucket_start_local": "2024-01-01 15:00:00",
+      "pickup_zone_key": 236,
+      "observed_value": 128.0,
+      "reference_value": 449.5,
+      "state": "succeeded",
+      "error_code": null,
+      "input_tokens": 804,
+      "output_tokens": 299,
+      "cost_usd": 0.0008,
+      "latency_ms": 2867,
+      "prompt_version": "v1",
+      "prompt_hash": "0c12187210ecb16e5c5dc7226ad09767aba1ab7ee4e0a6852e1933afdd2a89ab",
+      "package_hash": "d25b7a5d9e2b93cbec397c2d8bb0baec9104baae6aa98fae8c860ffc9b8edd07",
+      "model": "gpt-4.1-mini",
+      "created_at_utc": "2026-12-02T03:59:49.463835",
+      "explanation": {
+        "alert_id": "a1af1655-9fb3-4dba-a793-c9f3410597d1",
+        "evidence_refs": [
+          "rule_id",
+          "ruleset_version",
+          "bucket_start_local",
+          "bucket_end_local",
+          "location_id",
+          "metric",
+          "unit",
+          "observed_value",
+          "baseline_median",
+          "baseline_mad",
+          "robust_score",
+          "absolute_deviation",
+          "relative_deviation",
+          "observed_support",
+          "reference_support",
+          "reference_bucket_count",
+          "direction",
+          "severity",
+          "attention_level",
+          "analysis_mode",
+          "thresholds"
+        ],
+        "hypotheses": [
+          "Puede ser resultado de una menor demanda o cambios operativos en la zona durante el período reportado.",
+          "Factores externos temporales como eventos, clima o restricciones locales pueden haber influido en la reducción del número de viajes."
+        ],
+        "limitations": [
+          "Análisis retrospectivo basado en heurísticas que no permite confirmar la causa exacta de la anomalía.",
+          "No es posible determinar la validez de la hipótesis sin información adicional o validación externa."
+        ],
+        "recommended_checks": [
+          "Revisar la calidad y completitud de los datos recibidos en el intervalo y zonas cercanas.",
+          "Verificar registros operacionales y eventos relevantes que puedan explicar la caída en la actividad.",
+          "Comparar con datos de zonas colindantes para identificar si la anomalía es localizada o generalizada."
+        ],
+        "summary": "Se detecta una disminución significativa en la métrica de viajes aceptados registrados durante el intervalo analizado en la ubicación especificada, con una desviación significativa respecto a la referencia histórica."
+      }
+    },
+    {
+      "alert_id": "D0471CD8-3F2B-42C5-A4DE-8977088111A1",
+      "rule_id": "duration_hourly",
+      "direction": "decrease",
+      "severity": "high",
+      "bucket_start_local": "2024-01-01 08:00:00",
+      "pickup_zone_key": 132,
+      "observed_value": 25.0899527187,
+      "reference_value": 50.4213265306,
+      "state": "succeeded",
+      "error_code": null,
+      "input_tokens": 813,
+      "output_tokens": 336,
+      "cost_usd": 0.0008628,
+      "latency_ms": 3275,
+      "prompt_version": "v1",
+      "prompt_hash": "0c12187210ecb16e5c5dc7226ad09767aba1ab7ee4e0a6852e1933afdd2a89ab",
+      "package_hash": "098231d435a7e3da404ded603ad86382d9ffaacd76e2818547ac2e937f62209b",
+      "model": "gpt-4.1-mini",
+      "created_at_utc": "2026-12-02T03:59:52.862932",
+      "explanation": {
+        "alert_id": "d0471cd8-3f2b-42c5-a4de-8977088111a1",
+        "evidence_refs": [
+          "rule_id",
+          "ruleset_version",
+          "bucket_start_local",
+          "bucket_end_local",
+          "location_id",
+          "metric",
+          "unit",
+          "observed_value",
+          "baseline_median",
+          "baseline_mad",
+          "robust_score",
+          "absolute_deviation",
+          "relative_deviation",
+          "observed_support",
+          "reference_support",
+          "reference_bucket_count",
+          "direction",
+          "severity",
+          "attention_level",
+          "analysis_mode",
+          "thresholds"
+        ],
+        "hypotheses": [
+          "Podría tratarse de una variación temporal normal o un cambio en las condiciones de tránsito o flujo vehicular.",
+          "Es posible que hayan ocurrido cambios operativos, como alteraciones en rutas o modos de transporte que impactan la duración media de los viajes."
+        ],
+        "limitations": [
+          "Análisis retrospectivo basado en heurísticas; no permite establecer causalidad.",
+          "Las hipótesis son conjeturas no confirmadas y requieren validación con datos adicionales o contexto operacional.",
+          "La alerta no distingue la causa específica detrás de la desviación detectada."
+        ],
+        "recommended_checks": [
+          "Revisar la calidad y completitud de los datos para el período analizado, incluyendo filas observadas y aceptadas.",
+          "Verificar si hubo eventos especiales o condiciones externas que pudieran afectar la duración de los viajes en la zona durante la hora evaluada.",
+          "Comparar con métricas similares en ubicaciones cercanas para determinar si la disminución es un fenómeno localizado o generalizado."
+        ],
+        "summary": "Se detectó una disminución significativa en la duración media de viajes aceptados en la ubicación especificada durante el intervalo horario analizado, con un valor observado mucho menor al valor de referencia."
+      }
+    },
+    {
+      "alert_id": "E8863742-4A57-4BF7-909E-D2BFDA035862",
+      "rule_id": "demand_hourly",
+      "direction": "increase",
+      "severity": "high",
+      "bucket_start_local": "2024-01-04 21:00:00",
+      "pickup_zone_key": 142,
+      "observed_value": 667.0,
+      "reference_value": 210.5,
+      "state": "succeeded",
+      "error_code": null,
+      "input_tokens": 799,
+      "output_tokens": 296,
+      "cost_usd": 0.0007932,
+      "latency_ms": 2868,
+      "prompt_version": "v1",
+      "prompt_hash": "0c12187210ecb16e5c5dc7226ad09767aba1ab7ee4e0a6852e1933afdd2a89ab",
+      "package_hash": "3fa65ddb14737b82fa345e91feab24a8ad74f02a3c2be82dab21bbbca7441a13",
+      "model": "gpt-4.1-mini",
+      "created_at_utc": "2026-12-02T04:03:10.413842",
+      "explanation": {
+        "alert_id": "e8863742-4a57-4bf7-909e-d2bfda035862",
+        "evidence_refs": [
+          "rule_id",
+          "ruleset_version",
+          "bucket_start_local",
+          "bucket_end_local",
+          "location_id",
+          "metric",
+          "unit",
+          "observed_value",
+          "baseline_median",
+          "baseline_mad",
+          "robust_score",
+          "absolute_deviation",
+          "relative_deviation",
+          "observed_support",
+          "reference_support",
+          "reference_bucket_count",
+          "direction",
+          "severity",
+          "attention_level",
+          "analysis_mode",
+          "thresholds"
+        ],
+        "hypotheses": [
+          "El incremento puede deberse a un evento especial o cambio temporal en la demanda dentro de la zona indicada.",
+          "Cambios en la operación o en la oferta del servicio también podrían explicar el aumento observado."
+        ],
+        "limitations": [
+          "El análisis es retrospectivo y basado en heurísticas, por lo que no puede confirmar causas específicas o la causalidad del aumento detectado.",
+          "No se puede descartar que factores externos no registrados hayan influido en la variación observada."
+        ],
+        "recommended_checks": [
+          "Revisar eventos locales o condiciones especiales en la zona y horario afectados.",
+          "Verificar la calidad y consistencia de los datos registrados en el periodo.",
+          "Comparar con datos de zonas cercanas para identificar patrones similares o anomalías específicas.",
+          "Consultar con el equipo operativo sobre posibles cambios en el servicio o en las rutas durante el periodo de la alerta."
+        ],
+        "summary": "Se detectó un aumento significativo en el número de viajes registrados en el intervalo horario analizado respecto al nivel de referencia."
+      }
+    },
+    {
+      "alert_id": "937048D8-2A99-4A50-9D19-ABC4F3B45076",
+      "rule_id": "duration_hourly",
+      "direction": "increase",
+      "severity": "high",
+      "bucket_start_local": "2024-01-19 10:00:00",
+      "pickup_zone_key": 100,
+      "observed_value": 73.3357142857,
+      "reference_value": 17.0781287683,
+      "state": "succeeded",
+      "error_code": null,
+      "input_tokens": 812,
+      "output_tokens": 308,
+      "cost_usd": 0.0008176,
+      "latency_ms": 3174,
+      "prompt_version": "v1",
+      "prompt_hash": "0c12187210ecb16e5c5dc7226ad09767aba1ab7ee4e0a6852e1933afdd2a89ab",
+      "package_hash": "27bf120ac16a6d7d98760cd59fb468aaf1379ba2b88cd63035b85d6f6cd92aa4",
+      "model": "gpt-4.1-mini",
+      "created_at_utc": "2026-12-02T04:03:13.718175",
+      "explanation": {
+        "alert_id": "937048d8-2a99-4a50-9d19-abc4f3b45076",
+        "evidence_refs": [
+          "rule_id",
+          "ruleset_version",
+          "bucket_start_local",
+          "bucket_end_local",
+          "location_id",
+          "metric",
+          "unit",
+          "observed_value",
+          "baseline_median",
+          "baseline_mad",
+          "robust_score",
+          "absolute_deviation",
+          "relative_deviation",
+          "observed_support",
+          "reference_support",
+          "reference_bucket_count",
+          "direction",
+          "severity",
+          "attention_level",
+          "analysis_mode",
+          "thresholds"
+        ],
+        "hypotheses": [
+          "El aumento en la duración media podría deberse a condiciones temporales como tráfico elevado, incidentes viales o alteraciones en el servicio de transporte.",
+          "Cambios en la demanda o rutas durante el periodo observado podrían haber afectado la duración de los viajes."
+        ],
+        "limitations": [
+          "Este análisis es retrospectivo y basado en heurísticas, por lo que no permite confirmar causalidad.",
+          "No se dispone de información directa sobre causas externas que expliquen la desviación observada."
+        ],
+        "recommended_checks": [
+          "Verificar eventos locales o incidentes que hayan podido afectar el tráfico en la zona y periodo mencionado.",
+          "Revisar datos de calidad para confirmar la integridad y consistencia de los registros durante el intervalo de tiempo.",
+          "Analizar patrones en zonas cercanas para determinar si el aumento es generalizado o aislado."
+        ],
+        "summary": "Se detectó un incremento significativo en la duración media de los viajes en la zona indicada durante el periodo analizado, superando ampliamente la mediana de referencia y los umbrales establecidos."
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 """T-066 / IA-007: budget and cache planning are pure and deterministic."""
 
-from ai_agent.service import plan
+from ai_agent.service import _validation_code, plan
 
 
 def test_budget_limits_new_calls_and_cache_hits_are_free():
@@ -12,6 +12,12 @@ def test_budget_limits_new_calls_and_cache_hits_are_free():
 def test_changed_package_hash_is_not_a_cache_hit():
     decisions=plan([('a1','new-hash')],{('a1','old-hash')},budget=20)
     assert decisions[0].action=='call'
+
+
+def test_validation_failures_keep_their_specific_code():
+    assert _validation_code(ValueError('unsupported_prose_claim')) == 'unsupported_prose_claim'
+    assert _validation_code(ValueError('invalid_evidence_reference')) == 'invalid_evidence_reference'
+    assert _validation_code(ValueError('algo inesperado')) == 'invalid_output'
 
 
 def test_budget_zero_never_calls_the_provider():
