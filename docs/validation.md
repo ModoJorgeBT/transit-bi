@@ -1,8 +1,8 @@
 # Matriz conciliada de trazabilidad — TRANSIT BI
 
-Corte documental: 2026-12-02. Contrato **spec.md 5.1.0**; plan **5.1.0**. Inventario: **188 requisitos/criterios/pruebas + 6 decisiones = 194 IDs**, enlazados a **85 tareas**. La cobertura de relaciones es documental; no significa que los requisitos estén implementados o aceptados.
+Corte documental: 2026-12-02. Contrato **spec.md 5.2.0**; plan **5.2.0**. Inventario: **188 requisitos/criterios/pruebas + 6 decisiones = 194 IDs**, enlazados a **85 tareas**. La cobertura de relaciones es documental; no significa que los requisitos estén implementados o aceptados.
 
-Estado de tareas: **0 en curso, 0 pendientes, 0 bloqueada, 85 terminadas**. Once CA acreditados para contrato 5.1; CA-010 conserva un riesgo aceptado explícito. Se preservan IDs, dependencias y evidencias históricas; las decisiones contractuales aprobadas constan en ADR.
+Estado de tareas: **0 en curso, 0 pendientes, 0 bloqueada, 86 terminadas**. Once CA acreditados para contrato 5.1; CA-010 conserva un riesgo aceptado explícito. Se preservan IDs, dependencias y evidencias históricas; las decisiones contractuales aprobadas constan en ADR.
 
 - [Desglose por las 85 tareas](task-reconciliation.md): verificado, faltante, dependencias y criterio de salida.
 - [Registro estructurado](task-status.csv): una fila por tarea, con alcances y tipo de evidencia.
@@ -147,6 +147,7 @@ Comandos históricos y entradas constan en los informes enlazados; no fueron eje
 | C83 | SQL/CI/UI/DAX real; simulated AI tests and persisted real AI | Recorrido: snapshot mensual coherente SQL/API/HTML, explicación real existente revisada en navegador; reinicio de SQL/API/worker con conteos, alertas y publicación persistentes. | [Resultado](evidence/T-083/validation.json); [pasos/contexto](evidence/T-083/evidence.md) |
 | C84 | SQL/CI/UI/DAX real; simulated AI tests and persisted real AI | Ocho preguntas enlazadas a visual, filtro, respuesta y limitación con datos del snapshot real; guion de demostración actualizado. | [Resultado](evidence/T-084/validation.json); [pasos/contexto](evidence/T-084/evidence.md) |
 | C85 | SQL/CI/UI/DAX real; simulated AI tests and persisted real AI | Auditoría de 194 IDs/85 tareas, dependencias, evidencias y once CA bajo contrato 5.1; acta y entregables con límites y riesgo aceptado explícitos. | [Resultado](evidence/T-085/validation.json); [pasos/contexto](evidence/T-085/evidence.md) |
+| C86 | SQL real/multimes/API/UI | Período calendario genérico, DQ-003 mensual, manifiesto v2 y URL oficial, aislamiento de caché/snapshot y selector HTML. 350 unitarias, 39 controles SQL con detector 2032, febrero real conciliado, enero preservado y navegador real; 19 migraciones y CI verde. | [Resultado](evidence/T-086/validation.json); [pasos/contexto](evidence/T-086/evidence.md) |
 
 ## Cobertura del inventario
 

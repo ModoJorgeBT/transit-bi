@@ -1,0 +1,287 @@
+{
+  "conclusion": "success",
+  "databaseId": 46835736080,
+  "headSha": "e663f2bb4fb2e407f3f2c0c9b8716c00ac89ecd0",
+  "jobs": [
+    {
+      "completedAt": "2026-12-02T07:50:23Z",
+      "conclusion": "success",
+      "databaseId": 143303596943,
+      "name": "Python 3.14 \u2014 lint, fixtures y secretos",
+      "startedAt": "2026-12-02T07:48:47Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-02T07:48:49Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-02T07:48:48Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T07:48:57Z",
+          "conclusion": "success",
+          "name": "Checkout sin credenciales persistidas",
+          "number": 2,
+          "startedAt": "2026-12-02T07:48:49Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T07:49:42Z",
+          "conclusion": "success",
+          "name": "Python fijado",
+          "number": 3,
+          "startedAt": "2026-12-02T07:48:57Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T07:49:43Z",
+          "conclusion": "success",
+          "name": "Verificar pol\u00edtica de archivos",
+          "number": 4,
+          "startedAt": "2026-12-02T07:49:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T07:50:05Z",
+          "conclusion": "success",
+          "name": "Instalar dependencias con hashes",
+          "number": 5,
+          "startedAt": "2026-12-02T07:49:43Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T07:50:06Z",
+          "conclusion": "success",
+          "name": "Verificar dependencias",
+          "number": 6,
+          "startedAt": "2026-12-02T07:50:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T07:50:06Z",
+          "conclusion": "success",
+          "name": "Lint completo del c\u00f3digo",
+          "number": 7,
+          "startedAt": "2026-12-02T07:50:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T07:50:07Z",
+          "conclusion": "success",
+          "name": "Preparar directorios de prueba en checkout limpio",
+          "number": 8,
+          "startedAt": "2026-12-02T07:50:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T07:50:11Z",
+          "conclusion": "success",
+          "name": "Pruebas unitarias con fixtures sint\u00e9ticos",
+          "number": 9,
+          "startedAt": "2026-12-02T07:50:07Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T07:50:12Z",
+          "conclusion": "success",
+          "name": "Construir paquete sin red",
+          "number": 10,
+          "startedAt": "2026-12-02T07:50:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T07:50:13Z",
+          "conclusion": "success",
+          "name": "Preparar esc\u00e1ner fijado y verificar checksum",
+          "number": 11,
+          "startedAt": "2026-12-02T07:50:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T07:50:18Z",
+          "conclusion": "success",
+          "name": "Escanear historial y candidatos con control positivo",
+          "number": 12,
+          "startedAt": "2026-12-02T07:50:13Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T07:50:19Z",
+          "conclusion": "success",
+          "name": "Conservar solo resultados sanitizados",
+          "number": 13,
+          "startedAt": "2026-12-02T07:50:18Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T07:50:19Z",
+          "conclusion": "success",
+          "name": "Post Python fijado",
+          "number": 25,
+          "startedAt": "2026-12-02T07:50:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T07:50:21Z",
+          "conclusion": "success",
+          "name": "Post Checkout sin credenciales persistidas",
+          "number": 26,
+          "startedAt": "2026-12-02T07:50:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T07:50:21Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 27,
+          "startedAt": "2026-12-02T07:50:21Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/ModoJorgeBT/transit-bi/actions/runs/46835736080/job/143303596943"
+    },
+    {
+      "completedAt": "2026-12-02T07:51:09Z",
+      "conclusion": "success",
+      "databaseId": 143303601531,
+      "name": "SQL Server real \u2014 migraciones y contratos",
+      "startedAt": "2026-12-02T07:48:48Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-02T07:48:50Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-02T07:48:49Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T07:48:52Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+          "number": 2,
+          "startedAt": "2026-12-02T07:48:50Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T07:49:01Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "number": 3,
+          "startedAt": "2026-12-02T07:48:52Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T07:49:13Z",
+          "conclusion": "success",
+          "name": "Instalar ODBC fijado",
+          "number": 4,
+          "startedAt": "2026-12-02T07:49:01Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T07:49:23Z",
+          "conclusion": "success",
+          "name": "Dependencias Linux con hashes",
+          "number": 5,
+          "startedAt": "2026-12-02T07:49:13Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T07:49:46Z",
+          "conclusion": "success",
+          "name": "SQL ef\u00edmero con secretos generados",
+          "number": 6,
+          "startedAt": "2026-12-02T07:49:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T07:49:57Z",
+          "conclusion": "success",
+          "name": "Renderizar migraciones y construir imagen Flyway local",
+          "number": 7,
+          "startedAt": "2026-12-02T07:49:46Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T07:50:26Z",
+          "conclusion": "success",
+          "name": "Suites completas sobre bases vac\u00edas SQL Server",
+          "number": 8,
+          "startedAt": "2026-12-02T07:49:57Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T07:50:26Z",
+          "conclusion": "success",
+          "name": "Presupuesto IA sin llamadas externas",
+          "number": 9,
+          "startedAt": "2026-12-02T07:50:26Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T07:50:35Z",
+          "conclusion": "success",
+          "name": "Multimes calendario y snapshots aislados",
+          "number": 10,
+          "startedAt": "2026-12-02T07:50:26Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T07:50:36Z",
+          "conclusion": "success",
+          "name": "Verificar backup y restauraci\u00f3n aislada",
+          "number": 11,
+          "startedAt": "2026-12-02T07:50:35Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T07:51:05Z",
+          "conclusion": "success",
+          "name": "Construir imagen de aplicaci\u00f3n",
+          "number": 12,
+          "startedAt": "2026-12-02T07:50:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T07:51:06Z",
+          "conclusion": "success",
+          "name": "Conservar resultados sint\u00e9ticos sanitizados",
+          "number": 13,
+          "startedAt": "2026-12-02T07:51:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T07:51:07Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "number": 25,
+          "startedAt": "2026-12-02T07:51:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T07:51:07Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+          "number": 26,
+          "startedAt": "2026-12-02T07:51:07Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T07:51:07Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 27,
+          "startedAt": "2026-12-02T07:51:07Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/ModoJorgeBT/transit-bi/actions/runs/46835736080/job/143303601531"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/ModoJorgeBT/transit-bi/actions/runs/46835736080"
+}

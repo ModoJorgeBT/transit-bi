@@ -1,0 +1,56 @@
+{
+  "task": "T-086",
+  "result": "passed",
+  "closure_contract": "5.2.0",
+  "verified_at_utc": "2026-12-02T07:52:08.653791+00:00",
+  "command": "python docs/evidence/T-086/close.py",
+  "code_commit": "e663f2bb4fb2e407f3f2c0c9b8716c00ac89ecd0",
+  "python": "3.14.7",
+  "runtime_code_commit": "e663f2bb4fb2e407f3f2c0c9b8716c00ac89ecd0",
+  "verified_scope": "Período calendario genérico, DQ-003 mensual, manifiesto v2 y URL oficial, aislamiento de caché/snapshot y selector HTML. 350 unitarias, 39 controles SQL con detector 2032, febrero real conciliado, enero preservado y navegador real; 19 migraciones y CI verde.",
+  "remaining_scope": "Ninguno para T-086. Esquemas nuevos requieren contrato explícito; sin agregación intermensual. El análisis de cada nuevo snapshot se solicita explícitamente y no se generan explicaciones IA al cargar.",
+  "objectives": [
+    "OB-001",
+    "OB-002",
+    "OB-003",
+    "OB-004",
+    "OB-005",
+    "OB-006",
+    "OB-008"
+  ],
+  "artifacts": "src/ingestion/periods.py;src/ingestion/contracts.py;src/ingestion/registry.py;src/ingestion/downloader.py;src/ingestion/service.py;src/data_quality/pipeline.py;src/transformation/service.py;src/transformation/warehouse/dimensions.py;src/api/schemas.py;src/api/routes/data.py;src/api/static/dashboard.js;sql/migrations/V019__multimonth.sql;tests/unit/test_multimonth.py;tests/integration/test_multimonth.py;infra/bi/browser_multimonth.mjs;docs/adr/0014-multimonth.md",
+  "evidence_sha256": {
+    "browser.json": "f890e9a86629f94f0f2139f657d6523a7683b567ef2afd173bcd80f830caa9a9",
+    "github-run.json": "d9ee503f51fc7afb8a34b1a8d8479eae148e05c8684aed181efc44c0c37343af",
+    "integration.json": "5a76b3613cec65c560b7c34704bf986692497f62b56586054d9efc47ada21850",
+    "real-job.json": "95827a13d984c9a4acb3ad8adb33c3252ccd9f2fdbe2ac9b16ccc62cdf6bdfda",
+    "real-month.json": "201be01101a81ff1495095fc701407889375daf646541b93a30ff3757d9e6b81",
+    "runtime.json": "22f4ba7963513452bd07308c3cd3d00c321b3c47f719d4e6fc7ea8837f263385",
+    "sdd.json": "b6cfcff8859b1646f7eb2887750c7fd322df2f54338e9fe9a5572ac902741e87",
+    "unit.json": "f344ede605aea1c3368050252cc98d148fd82140e52e52404697726251f60a08"
+  },
+  "artifact_sha256": {
+    "src/ingestion/periods.py": "434e16e6dbb74e57dfcff57d98f463f37a42ad534c2ec2092fa4a13fba71c3de",
+    "src/ingestion/contracts.py": "04274a31414916b17167231964229931bde7daa8a383ad5413c91e132bc1ca5d",
+    "src/ingestion/registry.py": "747db86c472a80f85412aa71204f0d6bf167ca65ba2c2bdb8b4ccf0c163cbbd3",
+    "src/ingestion/downloader.py": "e10ebb4c27671ca634227027123e6f8e22375e1f230e58d7ddde91c58d930581",
+    "src/ingestion/service.py": "70291f8ab1ab03b1341efacc985dc415ca6fdefd8ddad4ee32cd399bc8e772ea",
+    "src/data_quality/pipeline.py": "2f263c8c798bf978fd3e73a78d2cce2a2cee588a9e7d00192e762a39efcdd958",
+    "src/transformation/service.py": "3b560233dcdbd59defdfbae3ecde67975da1a394df145338b7ba9bbcb19a407f",
+    "src/transformation/warehouse/dimensions.py": "f0eb9cd92b4aadb02dbcfa66e9caffcd3565b2e5a0497462f07f523244d23798",
+    "src/api/schemas.py": "0752bc34e0ee8d5e9152c0c85b314fce9b6634ec71b97a6aca71f1320e5369f0",
+    "src/api/routes/data.py": "a295a8f59cd27323d99f60719117ec2299d166ea54a7a10be7dc82a69dc76862",
+    "src/api/static/dashboard.js": "303fe48430156cea441cc2ad797c94b6a9f1fc0e3963703693178fa9d34ef1cb",
+    "sql/migrations/V019__multimonth.sql": "c330def6e20a93098a4dd5f295939ca7a9a0bad04e7414a1fcf6a462fb4d4bca",
+    "tests/unit/test_multimonth.py": "dbaf268fe4102b4fa2af72b708a0c05649df699c429ceb3dfeb14c72a8ae6578",
+    "tests/integration/test_multimonth.py": "6ef111dce572612acc8aac8ecf50162a12eb959ec39b0dd6480b569e1cd8cd28",
+    "infra/bi/browser_multimonth.mjs": "b83fbed948958b1c6e352d80ce4b672283ca0f7520340e6c674f311561ef0473",
+    "docs/adr/0014-multimonth.md": "e874c88ce227f3a870de9150edc9a52b26e9f690d7383955591660c5068ca458"
+  },
+  "new_provider_calls": 0,
+  "limits": [
+    "Baseline T-001..085 y DAX nativo conservados; no se afirma reejecución de Desktop",
+    "Febrero local mantiene procedencia local_unverified; no se afirma descarga oficial",
+    "Los informes finales 5.1 y entregables originales son históricos"
+  ]
+}

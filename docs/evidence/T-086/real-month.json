@@ -1,0 +1,213 @@
+{
+  "result": "passed",
+  "verified_at_utc": "2026-12-02T07:45:10.548444+00:00",
+  "command": "python infra/bi/verify_multimonth.py 2024-02",
+  "code_commit": "607aa2e0d3c0cbdd3ab1f27d514cfd48db9fb8ae",
+  "period": "2024-02",
+  "source_sha256": "c76c43c18c6c6664080dd920baab4928988d5786a6b65980792ca7cd796f9f20",
+  "parquet_rows": 3007526,
+  "run": {
+    "run_id": "f51e143a-ea24-4133-b189-fb39c83213db",
+    "source_file_id": "e0463617-2f3d-47eb-8218-288b241bd089",
+    "job_id": "e576f678-e5a0-4466-acbb-ab303bcec832",
+    "state": "succeeded",
+    "transformation_version": "canonical-v1",
+    "quality_version": "quality-month-v2",
+    "code_commit": "cb81cea2b1ef7a530313a5116051dc5193bae529",
+    "received_rows": 3007526,
+    "silver_rows": 3007526,
+    "accepted_rows": 3006696,
+    "rejected_rows": 830,
+    "observed_rows": 911091,
+    "gold_trip_rows": 3006696,
+    "started_at_utc": "2026-12-02T07:34:53.473175Z",
+    "finished_at_utc": "2026-12-02T07:45:08.206884Z",
+    "file_name": "yellow_tripdata_2024-02.parquet",
+    "sha256": "c76c43c18c6c6664080dd920baab4928988d5786a6b65980792ca7cd796f9f20",
+    "service": "yellow",
+    "period": "2024-02-01",
+    "provenance": "local_unverified",
+    "bytes": 50349284,
+    "contract_version": "yellow-2024-v1",
+    "snapshot_id": "35b208ba-4583-4553-a2bc-572513df2845",
+    "is_active": true,
+    "published_at_utc": "2026-12-02T07:43:44.548783Z"
+  },
+  "quality": {
+    "run_id": "f51e143a-ea24-4133-b189-fb39c83213db",
+    "received_rows": 3007526,
+    "accepted_rows": 3006696,
+    "rejected_rows": 830,
+    "observed_rows": 911091,
+    "rejection_rate": 0.000275974339041458,
+    "reconciled": true,
+    "rules": [
+      {
+        "rule_id": "DQ-002",
+        "severity": "REJECT",
+        "affected_rows": 803
+      },
+      {
+        "rule_id": "DQ-003",
+        "severity": "REJECT",
+        "affected_rows": 15
+      },
+      {
+        "rule_id": "DQ-004",
+        "severity": "REJECT",
+        "affected_rows": 12
+      },
+      {
+        "rule_id": "DQ-006",
+        "severity": "WARN",
+        "affected_rows": 68269
+      },
+      {
+        "rule_id": "DQ-007",
+        "severity": "WARN",
+        "affected_rows": 36080
+      },
+      {
+        "rule_id": "DQ-008",
+        "severity": "WARN",
+        "affected_rows": 221694
+      },
+      {
+        "rule_id": "DQ-010",
+        "severity": "WARN",
+        "affected_rows": 215716
+      },
+      {
+        "rule_id": "DQ-011",
+        "severity": "WARN",
+        "affected_rows": 219724
+      },
+      {
+        "rule_id": "DQ-012",
+        "severity": "WARN",
+        "affected_rows": 2
+      },
+      {
+        "rule_id": "DQ-013",
+        "severity": "WARN",
+        "affected_rows": 631433
+      }
+    ]
+  },
+  "publication": {
+    "snapshot_id": "35b208ba-4583-4553-a2bc-572513df2845",
+    "run_id": "f51e143a-ea24-4133-b189-fb39c83213db",
+    "published_at_utc": "2026-12-02T07:43:44.548783Z",
+    "catalog_version": "zones-sha256-1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed",
+    "transformation_version": "canonical-v1",
+    "quality_version": "quality-month-v2",
+    "analysis": null
+  },
+  "january_before": {
+    "publication": {
+      "snapshot_id": "d0c49243-cb28-4253-867d-8f69161c1bdb",
+      "run_id": "8df4a0b2-a623-4223-89a0-d048e0e5c5b4",
+      "published_at_utc": "2026-12-01T23:52:16.864133Z",
+      "catalog_version": "zones-sha256-1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed",
+      "transformation_version": "canonical-v1",
+      "quality_version": "quality-v1",
+      "analysis": {
+        "analysis_id": "aa515bd9-82f0-4cba-9994-f557a81508e4",
+        "state": "succeeded",
+        "rules_version": "anomaly-v1"
+      }
+    },
+    "metrics": {
+      "snapshot_id": "d0c49243-cb28-4253-867d-8f69161c1bdb",
+      "filters": {
+        "date_from": "2024-01-01",
+        "date_to": "2024-02-01",
+        "pickup_location_id": null,
+        "dropoff_location_id": null
+      },
+      "units": {
+        "amount": "USD",
+        "distance": "miles",
+        "duration": "minutes"
+      },
+      "metrics": {
+        "registered_rows": 2964606,
+        "accepted_trips": 2963720,
+        "rejected_rows": 886,
+        "observed_rows": 869191,
+        "quality_issue_rate": 0.293189381658136,
+        "amount_eligible_trips": 2928222,
+        "total_amount_usd": 80304521.64,
+        "average_amount_usd": 27.424328360349726,
+        "average_distance_miles": 3.6529862976259566,
+        "average_duration_minutes": 15.602895307903918,
+        "amount_per_mile_usd": 7.322006988573431,
+        "card_tips_usd": 9668448.37,
+        "card_tip_rate": 0.2247219790884075
+      },
+      "denominators": {
+        "quality_issue_rate": 2964606,
+        "average_amount_usd": 2928222,
+        "average_distance_miles": 2963720,
+        "average_duration_minutes": 2963720,
+        "amount_per_mile_usd": 10718559.48,
+        "card_tip_rate": 43024044.24
+      }
+    }
+  },
+  "january_after": {
+    "publication": {
+      "snapshot_id": "d0c49243-cb28-4253-867d-8f69161c1bdb",
+      "run_id": "8df4a0b2-a623-4223-89a0-d048e0e5c5b4",
+      "published_at_utc": "2026-12-01T23:52:16.864133Z",
+      "catalog_version": "zones-sha256-1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed",
+      "transformation_version": "canonical-v1",
+      "quality_version": "quality-v1",
+      "analysis": {
+        "analysis_id": "aa515bd9-82f0-4cba-9994-f557a81508e4",
+        "state": "succeeded",
+        "rules_version": "anomaly-v1"
+      }
+    },
+    "metrics": {
+      "snapshot_id": "d0c49243-cb28-4253-867d-8f69161c1bdb",
+      "filters": {
+        "date_from": "2024-01-01",
+        "date_to": "2024-02-01",
+        "pickup_location_id": null,
+        "dropoff_location_id": null
+      },
+      "units": {
+        "amount": "USD",
+        "distance": "miles",
+        "duration": "minutes"
+      },
+      "metrics": {
+        "registered_rows": 2964606,
+        "accepted_trips": 2963720,
+        "rejected_rows": 886,
+        "observed_rows": 869191,
+        "quality_issue_rate": 0.293189381658136,
+        "amount_eligible_trips": 2928222,
+        "total_amount_usd": 80304521.64,
+        "average_amount_usd": 27.424328360349726,
+        "average_distance_miles": 3.6529862976259566,
+        "average_duration_minutes": 15.602895307903918,
+        "amount_per_mile_usd": 7.322006988573431,
+        "card_tips_usd": 9668448.37,
+        "card_tip_rate": 0.2247219790884075
+      },
+      "denominators": {
+        "quality_issue_rate": 2964606,
+        "average_amount_usd": 2928222,
+        "average_distance_miles": 2963720,
+        "average_duration_minutes": 2963720,
+        "amount_per_mile_usd": 10718559.48,
+        "card_tip_rate": 43024044.24
+      }
+    }
+  },
+  "same_key_replay": true,
+  "original_unchanged": true,
+  "new_provider_calls": 0
+}

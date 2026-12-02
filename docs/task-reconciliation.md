@@ -1,6 +1,6 @@
 # Desglose conciliado por tarea
 
-Corte documental: 2026-12-02. Plan 5.1.0; contrato spec.md 5.1.0. 85 tareas: 0 en curso, 0 pendientes, 0 bloqueada y 85 terminadas. No es un porcentaje de avance del MVP.
+Corte documental: 2026-12-02. Plan 5.2.0; contrato spec.md 5.2.0. 86 tareas: 0 en curso, 0 pendientes, 0 bloqueada y 86 terminadas. No es un porcentaje de avance del MVP.
 
 Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas por requisito/tarea/prueba prevista en [traceability.csv](traceability.csv). Evidencias históricas inspeccionadas; las suites SQL/Power BI/IA no se reejecutaron en esta conciliación.
 
@@ -855,3 +855,13 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Dependencias:** T-001, T-084. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `docs/validation.md`, `docs/acceptance.md`, `docs/task-status.csv`. Su existencia aislada no prueba funcionamiento.
 - **Evidencia disponible:** [C85](evidence/T-085/validation.json) — SQL/CI/UI/DAX real; simulated AI tests and persisted real AI. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
+
+## T-086 — terminada
+
+- **Objetivos / requisitos:** OB-001, OB-002, OB-003, OB-004, OB-005, OB-006, OB-008; RF-001 a RF-003, DAT-001 a DAT-006, DQ-003, API-002, API-009, API-013, API-014, BI-001, BI-014.
+- **Verificado o inspeccionado:** Período calendario genérico, DQ-003 mensual, manifiesto v2 y URL oficial, aislamiento de caché/snapshot y selector HTML. 350 unitarias, 39 controles SQL con detector 2032, febrero real conciliado, enero preservado y navegador real; 19 migraciones y CI verde.
+- **Falta:** Ninguno para T-086. Esquemas nuevos requieren contrato explícito; sin agregación intermensual. El análisis de cada nuevo snapshot se solicita explícitamente y no se generan explicaciones IA al cargar.
+- **Criterio de salida contractual:** Meses arbitrarios, bisiesto/cambio de año, idempotencia y conflicto de hash/mes probados en SQL; febrero real conciliado y enero preservado; selector funcional sin nuevas llamadas IA.
+- **Dependencias:** T-085. **Sin cierre:** Ninguna.
+- **Artefactos previstos:** src/ingestion/periods.py, módulos de pipeline/API/BI y migración aditiva. Su existencia aislada no prueba funcionamiento.
+- **Evidencia disponible:** [C86](evidence/T-086/validation.json) — SQL real/multimes/API/UI. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).

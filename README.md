@@ -22,6 +22,15 @@ Sustituye `YYYY-MM` por el mes calendario del archivo. Para descargar desde la f
 
 Recarga el dashboard y selecciona el mes publicado. Los límites de fecha se ajustan al calendario, incluyendo febrero bisiesto y cambio de año. Cada selección consulta su propio snapshot; no suma meses. Un archivo con columnas o tipos nuevos requiere revisar su contrato. La mera copia del archivo no dispara una carga. El detector se ejecuta explícitamente con `POST /api/v1/analyses` y el `snapshot_id` del mes; las explicaciones IA permanecen deshabilitadas.
 
+## Meses publicados — T-086
+
+| Mes | Bronze/Silver | Aceptados en Gold | Rechazados de Gold |
+| --- | ---: | ---: | ---: |
+| 2024-01 | 2.964.624 | 2.963.720 | 904 |
+| 2024-02 | 3.007.526 | 3.006.696 | 830 |
+
+Enero conserva su snapshot y métricas. Febrero usa su propio snapshot, con 911.091 filas observadas por calidad; las observaciones se conservan y pueden coexistir. El análisis determinista de febrero no se ha solicitado: el dashboard distingue ese estado de la ausencia de anomalías. La prueba SQL aislada sí verifica el detector en diciembre de 2032, sin llamadas IA.
+
 ## Baseline verificado de enero
 
 Bronze/Silver conservan **2.964.624** filas; Gold contiene **2.963.720** aceptadas y **904** rechazadas. El detector produjo **580.320 evaluaciones** y **1.793 alertas**. Siete explicaciones reales existentes cubren tres reglas en alza/caída; consultar el producto no genera llamadas nuevas.

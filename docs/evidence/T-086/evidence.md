@@ -20,3 +20,7 @@ La implementación recibe un período calendario `YYYY-MM`. Construye límites i
 Enviar la ingesta autenticada como se explica en README; copiar el archivo no dispara el pipeline. Recargar el dashboard para descubrir los meses publicados y elegir uno. No se agregan varios meses ni se realizan comparaciones intermensuales en esta ampliación. El modelo/DAX se conserva y consume snapshots seleccionados explícitamente; no se afirma un PBIP visual terminado.
 
 El esquema físico debe ser compatible con el contrato Yellow existente. Un mes con nuevas columnas/tipos/catálogos requiere revisión contractual; no se interpreta automáticamente. Las horas son locales de origen y no distinguen las dos ocurrencias de una hora durante el cambio de horario. Las anomalías se calculan por snapshot con una solicitud explícita de análisis; la carga no implica análisis ni explicaciones IA nuevas. No se realizaron llamadas pagadas ni se publicaron datos originales.
+
+## Resultado real
+
+Febrero: 3.007.526 recibidos y conservados en Bronze/Silver; 3.006.696 aceptados, 830 rechazados de Gold y 911.091 observados. Snapshot `35b208ba-4583-4553-a2bc-572513df2845`. Las métricas y snapshot de enero coinciden exactamente antes/después. Repetición con la misma clave reutilizada sin duplicados. Edge aprobó siete controles de navegación mensual. El análisis real de febrero queda como operación explícita del usuario, no como trabajo ejecutado.

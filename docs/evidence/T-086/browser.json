@@ -1,0 +1,41 @@
+{
+  "result": "passed",
+  "verified_at_utc": "2026-12-02T07:51:21.796Z",
+  "command": "python tests/integration/test_browser_multimonth.py",
+  "checks": [
+    {
+      "name": "public_shell_renders",
+      "passed": true
+    },
+    {
+      "name": "january_baseline",
+      "passed": true
+    },
+    {
+      "name": "both_periods_selectable",
+      "passed": true
+    },
+    {
+      "name": "leap_month_bounds",
+      "passed": true
+    },
+    {
+      "name": "february_real_file",
+      "passed": true
+    },
+    {
+      "name": "january_restored",
+      "passed": true
+    },
+    {
+      "name": "no_javascript_exceptions",
+      "passed": true
+    }
+  ],
+  "check_count": 7,
+  "february": {
+    "accepted": 3006696,
+    "received": 3007526
+  },
+  "new_provider_calls": 0
+}

@@ -26,3 +26,7 @@ Resultado: entrega técnica aceptada con el riesgo expresamente asumido por el u
 
 ## Entregables
 Documento técnico final, manual/runbook, presentación ejecutiva y guion en `docs/entregables/`. Modelo, consultas y DAX en `powerbi/`. Matriz y desglose por tarea en `docs/validation.md` y `docs/task-status.csv`. La auditoría reproducible verifica los IDs, dependencias y pruebas; no sustituye una evaluación académica externa.
+
+## Ampliación posterior — T-086, contrato 5.2.0
+
+La entrega 5.1 y sus once criterios conservan sus evidencias históricas. T-086 añade períodos mensuales compatibles, con validación de bisiestos/cambio de año, aislamiento e idempotencia, catálogo compartido y selector HTML. Febrero de 2024 fue cargado y conciliado sin alterar enero. Su estado y límites se acreditan en [el cierre T-086](evidence/T-086/validation.json); el CSV y la matriz incorporan la tarea 86. No se atribuyen nuevas llamadas IA, un análisis real de febrero ni un reporte PBIP nativo a esta ampliación. Los entregables binarios originales corresponden al cierre 5.1.

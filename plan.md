@@ -6,7 +6,7 @@
 **Intención de negocio:** [intent.md](intent.md).  
 **Estado:** cierre técnico conciliado mediante evidencias por tarea y acta. Ver [aceptación](docs/acceptance.md), [desglose](docs/task-reconciliation.md) y [matriz](docs/validation.md). HTML es la entrega visual principal; no se afirma un reporte PBIP nativo.
 
-**Seguimiento 2026-12-02:** 330 unitarias en CI y SQL Server real con dieciocho migraciones; diecisiete medidas DAX nativas; dashboards HTML/SQL y explicaciones reales persistidas revisados; backup/restore y reinicio sin pérdida. No hubo llamadas pagadas nuevas. La clave Azure no fue rotada por decisión expresa, registrada como riesgo aceptado. Evidencia vigente: [cierre](docs/evidence/final/README.md).
+**Baseline de entrega 5.1, 2026-12-02:** 330 unitarias en CI y SQL Server real con dieciocho migraciones; diecisiete medidas DAX nativas; dashboards HTML/SQL y explicaciones reales persistidas revisados; backup/restore y reinicio sin pérdida. No hubo llamadas pagadas nuevas. La clave Azure no fue rotada por decisión expresa, registrada como riesgo aceptado. Evidencia vigente: [cierre](docs/evidence/final/README.md).
 
 ## 1. Propósito y reglas de ejecución
 
@@ -301,3 +301,5 @@ Una simulación de IA no cerrará su integración real; un fixture no sustituir�
 | Tarea | Objetivo | Requisitos | Descripción y resultado esperado | Dependencia | Código o artefacto previsto | Verificación de salida |
 | --- | --- | --- | --- | --- | --- | --- |
 | T-086 | OB-001, OB-002, OB-003, OB-004, OB-005, OB-006, OB-008 | RF-001 a RF-003, DAT-001 a DAT-006, DQ-003, API-002, API-009, API-013, API-014, BI-001, BI-014 | Parametrizar el período en adquisición/manifiesto/calidad/publicación y selección BI; conservar enero. | T-085 | src/ingestion/periods.py, módulos de pipeline/API/BI y migración aditiva | Meses arbitrarios, bisiesto/cambio de año, idempotencia y conflicto de hash/mes probados en SQL; febrero real conciliado y enero preservado; selector funcional sin nuevas llamadas IA. |
+
+**Cierre T-086 (contrato 5.2.0):** período mensual parametrizado, 350 unitarias, 39 controles SQL multimes, 19 migraciones y siete controles en Edge. Febrero real: 3.007.526 recibidos = 3.006.696 aceptados + 830 rechazados; enero preservado. Ver [evidencia](docs/evidence/T-086/evidence.md) y `docs/evidence/T-086/validation.json`. No se realizaron nuevas llamadas IA.
