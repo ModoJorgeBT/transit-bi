@@ -1,0 +1,763 @@
+{
+  "name": "TransitBI",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "es-ES",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "FactTrip",
+        "columns": [
+          {
+            "name": "file_id",
+            "dataType": "int64",
+            "sourceColumn": "file_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_row",
+            "dataType": "int64",
+            "sourceColumn": "source_row",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "pickup_date_key",
+            "dataType": "int64",
+            "sourceColumn": "pickup_date_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "pickup_time_key",
+            "dataType": "int64",
+            "sourceColumn": "pickup_time_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "pickup_zone_key",
+            "dataType": "int64",
+            "sourceColumn": "pickup_zone_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "dropoff_zone_key",
+            "dataType": "int64",
+            "sourceColumn": "dropoff_zone_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "payment_key",
+            "dataType": "int64",
+            "sourceColumn": "payment_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "vendor_key",
+            "dataType": "int64",
+            "sourceColumn": "vendor_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rate_key",
+            "dataType": "int64",
+            "sourceColumn": "rate_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "total_amount",
+            "dataType": "double",
+            "sourceColumn": "total_amount",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "distance_miles",
+            "dataType": "double",
+            "sourceColumn": "distance_miles",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "duration_minutes",
+            "dataType": "double",
+            "sourceColumn": "duration_minutes",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "tip_amount",
+            "dataType": "double",
+            "sourceColumn": "tip_amount",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fare_amount",
+            "dataType": "double",
+            "sourceColumn": "fare_amount",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_amount_eligible",
+            "dataType": "boolean",
+            "sourceColumn": "is_amount_eligible",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_distance_eligible",
+            "dataType": "boolean",
+            "sourceColumn": "is_distance_eligible",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_duration_eligible",
+            "dataType": "boolean",
+            "sourceColumn": "is_duration_eligible",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_amount_distance_eligible",
+            "dataType": "boolean",
+            "sourceColumn": "is_amount_distance_eligible",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_tip_eligible",
+            "dataType": "boolean",
+            "sourceColumn": "is_tip_eligible",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactTrip",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n Source=Sql.Database(SqlServer,Database),\n Data=Value.NativeQuery(Source,\"SELECT file_id,source_row,pickup_date_key,pickup_time_key,pickup_zone_key,dropoff_zone_key,payment_key,vendor_key,rate_key,total_amount,distance_miles,duration_minutes,tip_amount,fare_amount,is_amount_eligible,is_distance_eligible,is_duration_eligible,is_amount_distance_eligible,is_tip_eligible FROM gold.vw_fact_trip WHERE snapshot_id=@SnapshotId\",[SnapshotId=SnapshotId],[EnableFolding=true])\nin Data"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Viajes válidos",
+            "expression": "COALESCE(COUNTROWS(FactTrip), 0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Viajes registrados",
+            "expression": "COALESCE(COUNTROWS(FactQualityRow), 0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Viajes rechazados",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactQualityRow), FactQualityRow[is_accepted] = FALSE()), 0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Filas observadas",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactQualityRow), FactQualityRow[has_quality_issue] = TRUE()), 0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Tasa observaciones",
+            "expression": "DIVIDE([Filas observadas], [Viajes registrados])",
+            "formatString": "0.00%;-0.00%;0.00%"
+          },
+          {
+            "name": "Viajes con importe",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactTrip), FactTrip[is_amount_eligible] = TRUE()), 0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Importe total USD",
+            "expression": "CALCULATE(SUM(FactTrip[total_amount]), FactTrip[is_amount_eligible] = TRUE())",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Importe promedio USD",
+            "expression": "DIVIDE([Importe total USD], [Viajes con importe])",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Distancia promedio millas",
+            "expression": "DIVIDE(\n        CALCULATE(SUM(FactTrip[distance_miles]), FactTrip[is_distance_eligible] = TRUE()),\n        CALCULATE(COUNTROWS(FactTrip), FactTrip[is_distance_eligible] = TRUE())\n    )",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Duración promedio minutos",
+            "expression": "DIVIDE(\n        CALCULATE(SUM(FactTrip[duration_minutes]), FactTrip[is_duration_eligible] = TRUE()),\n        CALCULATE(COUNTROWS(FactTrip), FactTrip[is_duration_eligible] = TRUE())\n    )",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Importe por milla USD",
+            "expression": "DIVIDE(\n        CALCULATE(SUM(FactTrip[total_amount]), FactTrip[is_amount_distance_eligible] = TRUE()),\n        CALCULATE(SUM(FactTrip[distance_miles]), FactTrip[is_amount_distance_eligible] = TRUE())\n    )",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Participación origen",
+            "expression": "DIVIDE(\n        [Viajes válidos],\n        CALCULATE([Viajes válidos], ALLSELECTED(DimPickupZone))\n    )",
+            "formatString": "0.00%;-0.00%;0.00%"
+          },
+          {
+            "name": "Propinas tarjeta USD",
+            "expression": "CALCULATE(SUM(FactTrip[tip_amount]), FactTrip[is_tip_eligible] = TRUE())",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Tasa propina tarjeta",
+            "expression": "DIVIDE(\n        [Propinas tarjeta USD],\n        CALCULATE(SUM(FactTrip[fare_amount]), FactTrip[is_tip_eligible] = TRUE())\n    )",
+            "formatString": "0.00%;-0.00%;0.00%"
+          },
+          {
+            "name": "Participación método pago",
+            "expression": "DIVIDE(\n        [Viajes válidos],\n        CALCULATE([Viajes válidos], ALLSELECTED(DimPayment))\n    )",
+            "formatString": "0.00%;-0.00%;0.00%"
+          }
+        ]
+      },
+      {
+        "name": "FactQualityRow",
+        "columns": [
+          {
+            "name": "pickup_date_key",
+            "dataType": "int64",
+            "sourceColumn": "pickup_date_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "pickup_time_key",
+            "dataType": "int64",
+            "sourceColumn": "pickup_time_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "pickup_zone_key",
+            "dataType": "int64",
+            "sourceColumn": "pickup_zone_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "dropoff_zone_key",
+            "dataType": "int64",
+            "sourceColumn": "dropoff_zone_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_accepted",
+            "dataType": "boolean",
+            "sourceColumn": "is_accepted",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "has_quality_issue",
+            "dataType": "boolean",
+            "sourceColumn": "has_quality_issue",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactQualityRow",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n Source=Sql.Database(SqlServer,Database),\n Data=Value.NativeQuery(Source,\"SELECT pickup_date_key,pickup_time_key,pickup_zone_key,dropoff_zone_key,is_accepted,has_quality_issue FROM gold.vw_fact_quality WHERE snapshot_id=@SnapshotId\",[SnapshotId=SnapshotId],[EnableFolding=true])\nin Data"
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactAlert",
+        "columns": [
+          {
+            "name": "alert_id",
+            "dataType": "string",
+            "sourceColumn": "alert_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "pickup_date_key",
+            "dataType": "int64",
+            "sourceColumn": "pickup_date_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "pickup_time_key",
+            "dataType": "int64",
+            "sourceColumn": "pickup_time_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "pickup_zone_key",
+            "dataType": "int64",
+            "sourceColumn": "pickup_zone_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "severity",
+            "dataType": "string",
+            "sourceColumn": "severity",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rule_id",
+            "dataType": "string",
+            "sourceColumn": "rule_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "observed_value",
+            "dataType": "double",
+            "sourceColumn": "observed_value",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "baseline_median",
+            "dataType": "double",
+            "sourceColumn": "baseline_median",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "explanation_state",
+            "dataType": "string",
+            "sourceColumn": "explanation_state",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "explanation_origin",
+            "dataType": "string",
+            "sourceColumn": "explanation_origin",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "explanation_text",
+            "dataType": "string",
+            "sourceColumn": "explanation_text",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactAlert",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n Source=Sql.Database(SqlServer,Database),\n Data=Value.NativeQuery(Source,\"SELECT alert_id,pickup_date_key,pickup_time_key,pickup_zone_key,severity,rule_id,observed_value,baseline_median,explanation_state,explanation_origin,explanation_text FROM gold.vw_fact_alert WHERE analysis_id=@AnalysisId\",[AnalysisId=AnalysisId],[EnableFolding=true])\nin Data"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Alertas N1",
+            "expression": "COALESCE(COUNTROWS(FactAlert), 0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Alertas altas",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(FactAlert), FactAlert[severity] = \"high\"), 0)",
+            "formatString": "#,0"
+          }
+        ]
+      },
+      {
+        "name": "DimDate",
+        "columns": [
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "calendar_date",
+            "dataType": "dateTime",
+            "sourceColumn": "calendar_date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "calendar_year",
+            "dataType": "int64",
+            "sourceColumn": "calendar_year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "calendar_month",
+            "dataType": "int64",
+            "sourceColumn": "calendar_month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "iso_weekday",
+            "dataType": "int64",
+            "sourceColumn": "iso_weekday",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimDate",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n Source=Sql.Database(SqlServer,Database),\n Data=Value.NativeQuery(Source,\"SELECT date_key,calendar_date,calendar_year,calendar_month,iso_weekday FROM gold.vw_dim_date\",null,[EnableFolding=true])\nin Data"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimHour",
+        "columns": [
+          {
+            "name": "time_key",
+            "dataType": "int64",
+            "sourceColumn": "time_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "hour_label",
+            "dataType": "string",
+            "sourceColumn": "hour_label",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "day_part",
+            "dataType": "string",
+            "sourceColumn": "day_part",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimHour",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n Source=Sql.Database(SqlServer,Database),\n Data=Value.NativeQuery(Source,\"SELECT time_key,hour_label,day_part FROM gold.vw_dim_hour\",null,[EnableFolding=true])\nin Data"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimPickupZone",
+        "columns": [
+          {
+            "name": "zone_key",
+            "dataType": "int64",
+            "sourceColumn": "zone_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "zone_name",
+            "dataType": "string",
+            "sourceColumn": "zone_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "borough",
+            "dataType": "string",
+            "sourceColumn": "borough",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimPickupZone",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n Source=Sql.Database(SqlServer,Database),\n Data=Value.NativeQuery(Source,\"SELECT zone_key,zone_name,borough FROM gold.vw_dim_zone\",null,[EnableFolding=true])\nin Data"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimDropoffZone",
+        "columns": [
+          {
+            "name": "zone_key",
+            "dataType": "int64",
+            "sourceColumn": "zone_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "zone_name",
+            "dataType": "string",
+            "sourceColumn": "zone_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "borough",
+            "dataType": "string",
+            "sourceColumn": "borough",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimDropoffZone",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n Source=Sql.Database(SqlServer,Database),\n Data=Value.NativeQuery(Source,\"SELECT zone_key,zone_name,borough FROM gold.vw_dim_zone\",null,[EnableFolding=true])\nin Data"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimPayment",
+        "columns": [
+          {
+            "name": "payment_key",
+            "dataType": "int64",
+            "sourceColumn": "payment_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "payment_name",
+            "dataType": "string",
+            "sourceColumn": "payment_name",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimPayment",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n Source=Sql.Database(SqlServer,Database),\n Data=Value.NativeQuery(Source,\"SELECT payment_key,payment_name FROM gold.vw_dim_payment\",null,[EnableFolding=true])\nin Data"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimVendor",
+        "columns": [
+          {
+            "name": "vendor_key",
+            "dataType": "int64",
+            "sourceColumn": "vendor_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "vendor_name",
+            "dataType": "string",
+            "sourceColumn": "vendor_name",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimVendor",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n Source=Sql.Database(SqlServer,Database),\n Data=Value.NativeQuery(Source,\"SELECT vendor_key,vendor_name FROM gold.vw_dim_vendor\",null,[EnableFolding=true])\nin Data"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimRate",
+        "columns": [
+          {
+            "name": "rate_key",
+            "dataType": "int64",
+            "sourceColumn": "rate_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rate_name",
+            "dataType": "string",
+            "sourceColumn": "rate_name",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimRate",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n Source=Sql.Database(SqlServer,Database),\n Data=Value.NativeQuery(Source,\"SELECT rate_key,rate_name FROM gold.vw_dim_rate\",null,[EnableFolding=true])\nin Data"
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "489b1a25-24db-5756-be54-ef5d758e4f42",
+        "fromTable": "FactTrip",
+        "fromColumn": "pickup_date_key",
+        "toTable": "DimDate",
+        "toColumn": "date_key",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true,
+        "fromCardinality": "many",
+        "toCardinality": "one"
+      },
+      {
+        "name": "7707869c-502c-5e80-ac31-080eda58853f",
+        "fromTable": "FactTrip",
+        "fromColumn": "pickup_time_key",
+        "toTable": "DimHour",
+        "toColumn": "time_key",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true,
+        "fromCardinality": "many",
+        "toCardinality": "one"
+      },
+      {
+        "name": "9995043f-597e-5487-b476-b2a626df46cc",
+        "fromTable": "FactTrip",
+        "fromColumn": "pickup_zone_key",
+        "toTable": "DimPickupZone",
+        "toColumn": "zone_key",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true,
+        "fromCardinality": "many",
+        "toCardinality": "one"
+      },
+      {
+        "name": "e17884ae-6feb-5643-9b6d-00bb96d91910",
+        "fromTable": "FactTrip",
+        "fromColumn": "dropoff_zone_key",
+        "toTable": "DimDropoffZone",
+        "toColumn": "zone_key",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true,
+        "fromCardinality": "many",
+        "toCardinality": "one"
+      },
+      {
+        "name": "7dffa8e1-4b2e-592b-bdf3-7f8a3ac27728",
+        "fromTable": "FactQualityRow",
+        "fromColumn": "pickup_date_key",
+        "toTable": "DimDate",
+        "toColumn": "date_key",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true,
+        "fromCardinality": "many",
+        "toCardinality": "one"
+      },
+      {
+        "name": "ecb3c39c-8f1a-51aa-bbeb-3fd29fd71862",
+        "fromTable": "FactQualityRow",
+        "fromColumn": "pickup_time_key",
+        "toTable": "DimHour",
+        "toColumn": "time_key",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true,
+        "fromCardinality": "many",
+        "toCardinality": "one"
+      },
+      {
+        "name": "44efdc71-4b4c-5e1e-bc4d-2e122d886576",
+        "fromTable": "FactQualityRow",
+        "fromColumn": "pickup_zone_key",
+        "toTable": "DimPickupZone",
+        "toColumn": "zone_key",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true,
+        "fromCardinality": "many",
+        "toCardinality": "one"
+      },
+      {
+        "name": "071780e4-e91d-50df-a144-9f5195fb07cd",
+        "fromTable": "FactQualityRow",
+        "fromColumn": "dropoff_zone_key",
+        "toTable": "DimDropoffZone",
+        "toColumn": "zone_key",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true,
+        "fromCardinality": "many",
+        "toCardinality": "one"
+      },
+      {
+        "name": "fe3b7211-385a-5d37-b6ed-d4294fe5f426",
+        "fromTable": "FactAlert",
+        "fromColumn": "pickup_date_key",
+        "toTable": "DimDate",
+        "toColumn": "date_key",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true,
+        "fromCardinality": "many",
+        "toCardinality": "one"
+      },
+      {
+        "name": "669b6580-6e13-5cb5-8e56-74200492716b",
+        "fromTable": "FactAlert",
+        "fromColumn": "pickup_time_key",
+        "toTable": "DimHour",
+        "toColumn": "time_key",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true,
+        "fromCardinality": "many",
+        "toCardinality": "one"
+      },
+      {
+        "name": "d96669a0-3d9b-5085-b542-8274e1afc171",
+        "fromTable": "FactAlert",
+        "fromColumn": "pickup_zone_key",
+        "toTable": "DimPickupZone",
+        "toColumn": "zone_key",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true,
+        "fromCardinality": "many",
+        "toCardinality": "one"
+      },
+      {
+        "name": "01ae65d1-a158-535b-9ef7-cf0c4846a15e",
+        "fromTable": "FactTrip",
+        "fromColumn": "payment_key",
+        "toTable": "DimPayment",
+        "toColumn": "payment_key",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true,
+        "fromCardinality": "many",
+        "toCardinality": "one"
+      },
+      {
+        "name": "3eaafb71-f165-5a2a-8a6f-43722d9f416c",
+        "fromTable": "FactTrip",
+        "fromColumn": "vendor_key",
+        "toTable": "DimVendor",
+        "toColumn": "vendor_key",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true,
+        "fromCardinality": "many",
+        "toCardinality": "one"
+      },
+      {
+        "name": "3b8b5e52-30d6-5cbc-9ffc-d8f769f157d1",
+        "fromTable": "FactTrip",
+        "fromColumn": "rate_key",
+        "toTable": "DimRate",
+        "toColumn": "rate_key",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true,
+        "fromCardinality": "many",
+        "toCardinality": "one"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "SqlServer",
+        "kind": "m",
+        "expression": "\"tcp:127.0.0.1,14330\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      },
+      {
+        "name": "Database",
+        "kind": "m",
+        "expression": "\"TransitBI\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      },
+      {
+        "name": "SnapshotId",
+        "kind": "m",
+        "expression": "\"d0c49243-cb28-4253-867d-8f69161c1bdb\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      },
+      {
+        "name": "AnalysisId",
+        "kind": "m",
+        "expression": "\"aa515bd9-82f0-4cba-9994-f557a81508e4\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ]
+  }
+}

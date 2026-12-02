@@ -1,12 +1,15 @@
 """T-025: minimal service health; business endpoints stay in later tasks."""
 
 from contextlib import closing
+from pathlib import Path
 import time
 import uuid
 
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException
 import pyodbc
 
@@ -14,10 +17,11 @@ from api.settings import load_settings
 from monitoring.observability import event
 from api.errors import ApiError,error_body
 from api.routes.data import router
+from api.routes import bi as _bi  # noqa: F401 -- registers dashboard route before include_router
 from api.security import authorize
 from fastapi.security import HTTPAuthorizationCredentials
 
-EXPECTED_MIGRATIONS = 15
+EXPECTED_MIGRATIONS = 17
 
 
 def migrations_ready(connection):
@@ -28,6 +32,11 @@ def create_app(settings_factory=load_settings):
     app = FastAPI(title="Transit BI")
     app.state.settings_factory=settings_factory
     app.include_router(router)
+    assets=Path(__file__).parent/'static'
+    app.mount('/assets',StaticFiles(directory=assets),name='assets')
+    @app.get('/',include_in_schema=False)
+    def dashboard_page():
+        return FileResponse(assets/'index.html',headers={'Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self' vscode-webview:"})
     @app.exception_handler(ApiError)
     async def api_error(request,error):
         return JSONResponse(status_code=error.status,content=error_body(request,error.code,error.message))

@@ -31,6 +31,10 @@ where = ["src"]
 include = ["transit_bi*", "ingestion*", "transformation*", "data_quality*", "api*", "monitoring*", "ai_agent*"]
 namespaces = false
 
+[tool.setuptools.package-data]
+api = ["static/*.html", "static/*.css", "static/*.js"]
+ai_agent = ["prompts/*.txt"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests/unit"]
 pythonpath = ["src"]

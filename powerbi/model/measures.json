@@ -1,0 +1,70 @@
+[
+  {
+    "name": "Viajes válidos",
+    "expression": "COALESCE(COUNTROWS(FactTrip), 0)"
+  },
+  {
+    "name": "Viajes registrados",
+    "expression": "COALESCE(COUNTROWS(FactQualityRow), 0)"
+  },
+  {
+    "name": "Viajes rechazados",
+    "expression": "COALESCE(CALCULATE(COUNTROWS(FactQualityRow), FactQualityRow[is_accepted] = FALSE()), 0)"
+  },
+  {
+    "name": "Filas observadas",
+    "expression": "COALESCE(CALCULATE(COUNTROWS(FactQualityRow), FactQualityRow[has_quality_issue] = TRUE()), 0)"
+  },
+  {
+    "name": "Tasa observaciones",
+    "expression": "DIVIDE([Filas observadas], [Viajes registrados])"
+  },
+  {
+    "name": "Viajes con importe",
+    "expression": "COALESCE(CALCULATE(COUNTROWS(FactTrip), FactTrip[is_amount_eligible] = TRUE()), 0)"
+  },
+  {
+    "name": "Importe total USD",
+    "expression": "CALCULATE(SUM(FactTrip[total_amount]), FactTrip[is_amount_eligible] = TRUE())"
+  },
+  {
+    "name": "Importe promedio USD",
+    "expression": "DIVIDE([Importe total USD], [Viajes con importe])"
+  },
+  {
+    "name": "Distancia promedio millas",
+    "expression": "DIVIDE(\n        CALCULATE(SUM(FactTrip[distance_miles]), FactTrip[is_distance_eligible] = TRUE()),\n        CALCULATE(COUNTROWS(FactTrip), FactTrip[is_distance_eligible] = TRUE())\n    )"
+  },
+  {
+    "name": "Duración promedio minutos",
+    "expression": "DIVIDE(\n        CALCULATE(SUM(FactTrip[duration_minutes]), FactTrip[is_duration_eligible] = TRUE()),\n        CALCULATE(COUNTROWS(FactTrip), FactTrip[is_duration_eligible] = TRUE())\n    )"
+  },
+  {
+    "name": "Importe por milla USD",
+    "expression": "DIVIDE(\n        CALCULATE(SUM(FactTrip[total_amount]), FactTrip[is_amount_distance_eligible] = TRUE()),\n        CALCULATE(SUM(FactTrip[distance_miles]), FactTrip[is_amount_distance_eligible] = TRUE())\n    )"
+  },
+  {
+    "name": "Participación origen",
+    "expression": "DIVIDE(\n        [Viajes válidos],\n        CALCULATE([Viajes válidos], ALLSELECTED(DimPickupZone))\n    )"
+  },
+  {
+    "name": "Propinas tarjeta USD",
+    "expression": "CALCULATE(SUM(FactTrip[tip_amount]), FactTrip[is_tip_eligible] = TRUE())"
+  },
+  {
+    "name": "Tasa propina tarjeta",
+    "expression": "DIVIDE(\n        [Propinas tarjeta USD],\n        CALCULATE(SUM(FactTrip[fare_amount]), FactTrip[is_tip_eligible] = TRUE())\n    )"
+  },
+  {
+    "name": "Participación método pago",
+    "expression": "DIVIDE(\n        [Viajes válidos],\n        CALCULATE([Viajes válidos], ALLSELECTED(DimPayment))\n    )"
+  },
+  {
+    "name": "Alertas N1",
+    "expression": "COALESCE(COUNTROWS(FactAlert), 0)"
+  },
+  {
+    "name": "Alertas altas",
+    "expression": "COALESCE(CALCULATE(COUNTROWS(FactAlert), FactAlert[severity] = \"high\"), 0)"
+  }
+]

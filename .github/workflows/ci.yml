@@ -60,3 +60,40 @@ jobs:
           path: .cache/ci-results/
           if-no-files-found: ignore
           retention-days: 7
+
+  sql-integration:
+    name: SQL Server real — migraciones y contratos
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.14.7"
+      - name: Instalar ODBC fijado
+        run: |
+          curl -fsSLo /tmp/packages-microsoft-prod.deb https://packages.microsoft.com/config/ubuntu/24.04/packages-microsoft-prod.deb
+          sudo dpkg -i /tmp/packages-microsoft-prod.deb
+          sudo apt-get update -qq
+          sudo ACCEPT_EULA=Y apt-get install -y msodbcsql18=18.6.1.1-1 unixodbc
+      - name: Dependencias Linux con hashes
+        run: python -m pip --isolated install --only-binary=:all: --require-hashes -r requirements-linux-py314.lock
+      - name: SQL efímero con secretos generados
+        run: python infra/ci/prepare_integration.py
+      - name: Suites completas sobre bases vacías SQL Server
+        run: python tests/integration/test_warehouse.py
+      - name: Verificar backup y restauración aislada
+        run: python tests/integration/test_restore.py
+      - name: Construir imagen de aplicación
+        run: docker build -f infra/docker/Dockerfile --build-arg TRANSIT_CODE_COMMIT=${{ github.sha }} -t transit-bi-ci:${{ github.sha }} .
+      - name: Conservar resultados sintéticos sanitizados
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sql-results-${{ github.run_id }}
+          path: docs/evidence/final/
+          retention-days: 7

@@ -1,0 +1,17 @@
+{
+  "version": "models-v1",
+  "models": {
+    "copilot-native-v1": {
+      "provider": "copilot_native",
+      "model": null,
+      "status": "awaiting_native_model_selection",
+      "timeout_seconds": 30,
+      "max_output_tokens": 800,
+      "max_context_characters": 6000,
+      "max_attempts": 3,
+      "initial_explanations": 20,
+      "billing": "GitHub Copilot subscription/quota; exact model and multiplier pending native selection",
+      "cost_per_token_usd": null
+    }
+  }
+}

@@ -1,0 +1,25 @@
+Viajes válidos = COALESCE(COUNTROWS(FactTrip), 0)
+
+Viajes registrados = COALESCE(COUNTROWS(FactQualityRow), 0)
+
+Viajes rechazados = COALESCE(CALCULATE(COUNTROWS(FactQualityRow), FactQualityRow[is_accepted] = FALSE()), 0)
+
+Filas observadas = COALESCE(CALCULATE(COUNTROWS(FactQualityRow), FactQualityRow[has_quality_issue] = TRUE()), 0)
+
+Tasa observaciones = DIVIDE([Filas observadas], [Viajes registrados])
+
+Viajes con importe = COALESCE(CALCULATE(COUNTROWS(FactTrip), FactTrip[is_amount_eligible] = TRUE()), 0)
+
+Importe total USD = CALCULATE(SUM(FactTrip[total_amount]), FactTrip[is_amount_eligible] = TRUE())
+
+Importe promedio USD = DIVIDE([Importe total USD], [Viajes con importe])
+
+Distancia promedio millas = DIVIDE(
+        CALCULATE(SUM(FactTrip[distance_miles]), FactTrip[is_distance_eligible] = TRUE()),
+        CALCULATE(COUNTROWS(FactTrip), FactTrip[is_distance_eligible] = TRUE())
+    )
+
+Duración promedio minutos = DIVIDE(
+        CALCULATE(SUM(FactTrip[duration_minutes]), FactTrip[is_duration_eligible] = TRUE()),
+        CALCULATE(COUNTROWS(FactTrip), FactTrip[is_duration_eligible] = TRUE())
+    )

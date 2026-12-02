@@ -1,0 +1,3 @@
+Alertas N1 = COALESCE(COUNTROWS(FactAlert), 0)
+
+Alertas altas = COALESCE(CALCULATE(COUNTROWS(FactAlert), FactAlert[severity] = "high"), 0)

@@ -1,0 +1,21 @@
+Importe por milla USD = DIVIDE(
+        CALCULATE(SUM(FactTrip[total_amount]), FactTrip[is_amount_distance_eligible] = TRUE()),
+        CALCULATE(SUM(FactTrip[distance_miles]), FactTrip[is_amount_distance_eligible] = TRUE())
+    )
+
+Participación origen = DIVIDE(
+        [Viajes válidos],
+        CALCULATE([Viajes válidos], ALLSELECTED(DimPickupZone))
+    )
+
+Propinas tarjeta USD = CALCULATE(SUM(FactTrip[tip_amount]), FactTrip[is_tip_eligible] = TRUE())
+
+Tasa propina tarjeta = DIVIDE(
+        [Propinas tarjeta USD],
+        CALCULATE(SUM(FactTrip[fare_amount]), FactTrip[is_tip_eligible] = TRUE())
+    )
+
+Participación método pago = DIVIDE(
+        [Viajes válidos],
+        CALCULATE([Viajes válidos], ALLSELECTED(DimPayment))
+    )
