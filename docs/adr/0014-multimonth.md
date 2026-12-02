@@ -2,6 +2,10 @@
 
 Estado: implementación autorizada por el usuario, 2026-12-02. OB-001–OB-008; RF-001–003, DAT-001–006, API-002/009/013/014, DQ-003, BI-001/014.
 
+Contexto: el contrato y la interfaz iniciales fijaban enero de 2024, aunque las tablas admitían archivos y snapshots distintos. Incorporar más datos exigía alinear validación, calidad y consumidores.
+
+Alternativas: añadir excepciones por cada mes produciría cambios repetidos; crear una base por mes duplicaría infraestructura y catálogos. Se elige parametrizar el calendario dentro del mismo warehouse, manteniendo publicaciones independientes. La consecuencia es que cada consulta debe fijar su período o snapshot y nunca interpretar el total global como un mes.
+
 El período será un parámetro YYYY-MM validado, con límite superior exclusivo calculado por calendario. No se codificará febrero ni se deducirá el mes a partir de la primera fila. La API/worker transmitirán el período al manifiesto y calidad; las URLs oficiales se construyen en servidor con host fijo. El mismo hash de viajes no podrá registrarse para otro mes. Un catálogo geográfico idéntico puede reutilizarse entre meses.
 
 Cada mes conserva su archivo, SourceFile, ejecución y snapshot. La publicación activa es única por servicio/período; enero y su calidad original siguen siendo válidos. La regla de fuera de período cambia del mes nominal fijo al mes registrado. No se cambian umbrales, otras reglas ni las migraciones ya aplicadas. Los viajes nuevos usan quality-month-v2; enero conserva quality-v1 y su caché histórica.

@@ -20,7 +20,9 @@ try{
  let targets;
  for(let attempt=0;attempt<40;attempt++){try{targets=await fetch(`http://127.0.0.1:${port}/json/list`).then(r=>r.json());if(targets.length)break;}catch{}await delay(250);}
  if(!targets?.length)throw new Error('Edge did not start');
- socket=new WebSocket(targets[0].webSocketDebuggerUrl);
+ const target=targets.find(item=>item.type==='page'&&item.url==='about:blank')||targets.find(item=>item.type==='page');
+ if(!target)throw new Error('No browser page target');
+ socket=new WebSocket(target.webSocketDebuggerUrl);
  await new Promise((resolve,reject)=>{socket.addEventListener('open',resolve,{once:true});socket.addEventListener('error',reject,{once:true});});
  socket.addEventListener('message',event=>{const data=JSON.parse(event.data);if(data.id&&waiting.has(data.id)){const pending=waiting.get(data.id);waiting.delete(data.id);data.error?pending.reject(new Error('CDP error')):pending.resolve(data.result);}if(data.method==='Runtime.exceptionThrown')consoleErrors.push('javascript_exception');});
  await command('Page.enable');await command('Runtime.enable');

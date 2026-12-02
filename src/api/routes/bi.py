@@ -92,4 +92,4 @@ def dashboard(snapshot_id:UUID,date_from:date|None=None,date_to:date|None=None,p
             'heatmap':grouped('pickup_date_key,pickup_time_key','pickup_date_key,pickup_time_key'),
             'origins':origins,'destinations':destinations,'routes':routes,'payments':payments,
             'quality_file':quality,'analysis':analysis,'alerts':alerts,'alert_counts':alert_counts,'alert_filters_exclude':['dropoff_location_id','payment','vendor','rate'],
-            'limitations':['Enero no demuestra estacionalidad anual.','Importes registrados no equivalen a utilidad.','Propinas: cobertura exclusiva de tarjeta.','IA: se muestran explicaciones persistidas, sin llamadas nuevas.','Calidad por regla corresponde al archivo completo.']}
+            'limitations':['Un mes aislado no demuestra estacionalidad anual.','Importes registrados no equivalen a utilidad.','Propinas: cobertura exclusiva de tarjeta.','IA: se muestran explicaciones persistidas, sin llamadas nuevas.','Calidad por regla corresponde al archivo completo.']}

@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-12-02T07:38:12.376677+00:00",
+  "verified_at_utc": "2026-12-02T07:41:31.647576+00:00",
   "task": "T-086",
   "objective": "OB-008",
   "requirements": [
@@ -37,7 +37,7 @@
   "business_decisions": "Aprobación humana registrada en ADR-0008/0009",
   "artifact_sha256": {
     "intent.md": "98c1fe6e367a1589fee460830f5080f69b623859f6961020eccf6f52fa3a7c6a",
-    "spec.md": "bbacb18ed858a56af28058c41bc0945fc5c18c8d75b84353907abd0401e1f30f",
+    "spec.md": "3fb137bb6461ebec3147c2143cd79d12eb70e05ca7e9b2c236d936ed511b3ef1",
     "plan.md": "1c6ca7552c8c269097dae899a99aca67ffa69796cd1b77aa6cfacc53f3dcdd96",
     "docs/evidence/template.md": "c921dbd40972e31cc189b91e5eaa5b67c8dce6df883b61f28598922477130c7b",
     "docs/adr/0008-sdd-unknown-zone-and-semantic-oracle.md": "11f62b271c6c98d97a149cf5293b4ceeb70050466880c6cb9dcb099d5566e406",

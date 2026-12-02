@@ -4,7 +4,7 @@
 **Estado:** contrato vigente de entrega; implementación y límites acreditados en la matriz y evidencias.
 **Fecha:** 2026-12-02.
 **Documentos de origen:** [intent.md](intent.md) y `docs/architecture/Arquitectura Proyecto.jpeg`.  
-**MVP:** taxis amarillos, período nominal `2024-01`, procesamiento histórico por lotes.
+**MVP:** taxis amarillos, procesamiento histórico por lotes mensuales; baseline `2024-01` y soporte de otros meses compatibles mediante T-086.
 
 ## Alcance visual autorizado — 2026-12-02
 
@@ -103,7 +103,7 @@ La revisión 5.0.0 incorpora decisiones expresamente aprobadas por el usuario (A
 
 | ID | Requisito |
 | --- | --- |
-| DAT-001 | La fuente de viajes será `https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet` y la de zonas `https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv`, registradas en un manifiesto versionado. La procedencia se verificará contra el portal oficial TLC. |
+| DAT-001 | La fuente de viajes será `https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_YYYY-MM.parquet`, con período calendario validado y URL construida en servidor; zonas: `https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv`. Se registrarán en un manifiesto versionado. La procedencia oficial se verificará contra TLC; un archivo local sin contraste conserva `local_unverified`. |
 | DAT-002 | Cada archivo deberá registrarse con `source_file_id` UUID, tipo, nombre, período nominal, modo de adquisición, URL si aplica, bytes, SHA-256, fecha de adquisición UTC, esquema físico observado, número de filas y versión de contrato. El hash se calculará sobre sus bytes, no sobre el nombre. |
 | DAT-003 | El archivo local podrá importarse desde una carpeta de entrada configurada; su procedencia se marcará `local_unverified` hasta compararlo con una descarga oficial. No se afirmará que su contenido fue inspeccionado o validado por existir en el repositorio. |
 | DAT-004 | El archivo raw será inmutable. Cada fila se identificará por `(source_file_id, source_row_number)`, con número de fila global de base 1 según el orden físico del Parquet. Se conservará un `record_hash` de contenido para señalar coincidencias. |
@@ -218,7 +218,7 @@ Las reglas se ejecutarán en el orden de la tabla. `REJECT` excluye de FactTrip,
 | --- | --- | --- |
 | DQ-001 | Inicio o fin nulo, no interpretable o fuera del rango SQL | `REJECT`; en la tabla física tipificada la ausencia se registra como `MISSING_DATETIME;`. |
 | DQ-002 | Duración calculada en segundos menor o igual que cero | `REJECT`; razón `NONPOSITIVE_DURATION;`. |
-| DQ-003 | Inicio fuera de `[2024-01-01 00:00:00, 2024-02-01 00:00:00)` | `REJECT`; razón `OUTSIDE_SOURCE_MONTH;`. |
+| DQ-003 | Inicio fuera de `[primer día del mes registrado 00:00:00, primer día del mes siguiente 00:00:00)`, calculado por calendario | `REJECT`; razón `OUTSIDE_SOURCE_MONTH;`. |
 | DQ-004 | `duration_seconds > 86400` | `REJECT` de Gold, conservando Bronze y Silver; razón `DURATION_GT_24H;`. Es una decisión del MVP, no una regla oficial TLC. |
 | DQ-005 | Distancia NULL/no convertible o negativa, incluido signo negativo original antes de redondear | `REJECT` de Gold; razón `INVALID_DISTANCE;`. NULL no significa cero: cero se conserva según DQ-006. |
 | DQ-006 | Distancia igual a cero o mayor de 200 millas | `WARN`; cero es elegible para promedio de distancia, pero no para importe por milla. Más de 200 permanece elegible. |
@@ -241,7 +241,7 @@ Esta tabla relaciona los IDs de dos dígitos de la solicitud con los IDs histór
 | Política de la solicitud | ID del contrato | Implementación / tratamiento |
 | --- | --- | --- |
 | DQ-01 | DQ-001 | Fecha inicio o fin NULL: `MISSING_DATETIME;`, no elegible para Gold. |
-| DQ-02 | DQ-003 | Inicio fuera de enero de 2024: `OUTSIDE_SOURCE_MONTH;`, no elegible; el procedimiento compara con el mes registrado del archivo. |
+| DQ-02 | DQ-003 | Inicio fuera del mes registrado del archivo: `OUTSIDE_SOURCE_MONTH;`, no elegible. Enero de 2024 es el baseline histórico. |
 | DQ-03 | DQ-002 | Duración en segundos <= 0: `NONPOSITIVE_DURATION;`, no elegible. |
 | DQ-04 | DQ-004 | Más de 86 400 segundos: `DURATION_GT_24H;`, no elegible; exactamente 24 horas pasa esta regla. |
 | DQ-05 | DQ-005 | Distancia NULL/no convertible/negativa: `INVALID_DISTANCE;`, no elegible. |
@@ -262,7 +262,7 @@ La propina analizada se limitará a pagos con tarjeta; el total y las propinas n
 | ID | Requisito |
 | --- | --- |
 | API-001 | La API publicará `/openapi.json` y `/docs`, con modelos Pydantic estrictos, ejemplos y respuestas documentadas. Los endpoints funcionales se versionarán con `/api/v1`. |
-| API-002 | Los UUID, enums, períodos `YYYY-MM`, fechas y límites se validarán antes de encolar. Campos desconocidos en cuerpos JSON devolverán 422. El MVP aceptará `service=yellow` y `period=2024-01`; otros valores devolverán 422. |
+| API-002 | Los UUID, enums, períodos `YYYY-MM`, fechas y límites se validarán antes de encolar. Campos desconocidos en cuerpos JSON devolverán 422. Se aceptará `service=yellow` y cualquier mes calendario representable entre los años 0001 y 9998; períodos mal formados o servicios distintos devolverán 422. La disponibilidad del archivo y compatibilidad física se verifican durante la adquisición. |
 | API-003 | Todo POST exigirá `Idempotency-Key` de 1 a 128 caracteres. Misma clave, endpoint y cuerpo canónico devolverán el mismo recurso; reutilizarla con otro cuerpo devolverá 409. La deduplicación de archivo seguirá aplicando entre claves diferentes. |
 | API-004 | Las listas usarán `limit` de 1–100, por defecto 50, y cursor opaco sobre orden estable `(created_at_utc, id)`. Respuesta: `items`, `next_cursor`; no se expondrán consultas SQL arbitrarias. |
 | API-005 | Errores usarán `{"error":{"code":"...","message":"...","details":[]},"request_id":"..."}` sin trazas internas. Se uniformarán también errores de validación y autenticación. |
@@ -505,7 +505,7 @@ Las pruebas deberán verificar comportamiento y resultados, no replicar internam
 | --- | --- | --- |
 | PR-001 | Contrato Parquet: columna ausente, columna extra, tipos integrales flotantes, nulos, infinitos y esquema incompatible; contrato CSV con LocationID repetido. | DAT-008 a DAT-010, DAT-014 |
 | PR-002 | Reingesta secuencial y concurrente del mismo archivo con igual y distinta clave HTTP; cambio de bytes para el mismo período; hash de contenido repetido dentro del archivo conservado. | RF-003, DAT-004 a DAT-006, API-003 |
-| PR-003 | Casos por cada regla DQ, límites exactos, fila con varias causas, viaje que cruza a febrero y rechazo por inicio fuera de enero. | DQ-001 a DQ-016, DAT-012 |
+| PR-003 | Casos por cada regla DQ, límites exactos, fila con varias causas, viaje que cruza al siguiente mes y rechazo por inicio fuera del mes registrado; incluir bisiesto y cambio de año. | DQ-001 a DQ-016, DAT-012 |
 | PR-004 | Integración con SQL Server real de CI: migraciones, FKs, unicidad, conteos por capa, calidad al 5 % y por encima del 5 %. No sustituir por SQLite para certificar SQL. | DAT-018 a DAT-020, DW-001 a DW-018, DQ-014 |
 | PR-005 | Interrumpir el worker tras Bronze y durante staging Gold; expirar lease, reintentar y verificar ausencia de duplicados y preservación de la publicación previa. | ARQ-006 a ARQ-007, RNF-003 |
 | PR-006 | API: autenticación, roles, 202/200/409/422/404/503, paginación estable, filtros, resultado vacío, OpenAPI y error sin secretos. | API-001 a API-022, SEG-003 |

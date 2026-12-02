@@ -1,17 +1,19 @@
 # Operación y recuperación — Transit BI
 
-Entrega visual principal: HTML. Modelo TMSL/M/DAX conservado. Contrato 5.1.0; ADR-0013.
+Entrega visual principal: HTML. Modelo TMSL/M/DAX conservado. Contrato 5.2.0; ADR-0013/0014. Los resultados iniciales de cierre 5.1 se conservan como baseline.
 
 ## Uso en este equipo
 
 1. Abrir `http://127.0.0.1:8000/` en el navegador o, en VS Code, ejecutar **Simple Browser: Show** y pegar esa dirección.
 2. Conectar con `API_READER_TOKEN` de `.env`. No usar la contraseña SQL. El token permanece en memoria y se elimina del campo de entrada.
-3. Elegir la vista estratégica u operativa. El final del rango de fecha es exclusivo. Calidad por regla se refiere al archivo completo. Alertas responden a fecha y origen, nunca a destino/pago.
+3. Elegir el mes publicado y la vista estratégica u operativa. El final del rango de fecha es exclusivo. Calidad por regla se refiere al archivo completo. Alertas responden a fecha y origen, nunca a destino/pago.
 4. Abrir una alerta para ver evidencia, origen de la explicación, hipótesis, verificaciones y limitaciones. Consultar explicaciones guardadas no consume llamadas al proveedor.
 
 El worker se dejó con `AI_ENABLED=false` en la verificación de cierre para evitar gastos nuevos. Las siete explicaciones reales existentes siguen visibles. No volver a ejecutar los scripts externos de T-068 ni crear trabajos de explicación sin autorización para llamadas nuevas. El usuario decidió conservar la clave actual; ese riesgo está documentado en el acta, sin copiar la clave.
 
 ## Arranque y reconstrucción
+
+Para incorporar otro mes, seguir [la operación mensual del README](../README.md#incorporar-otro-mes): declarar `period=YYYY-MM` y un archivo local compatible, o adquisición oficial, en la API autenticada. Seguir el job hasta `succeeded` antes de seleccionar su publicación. La ingesta crea Bronze/Silver/Gold y snapshot; copiar un archivo, ejecutar únicamente el CLI legacy `src/dw.py load` o refrescar el navegador no sustituye ese pipeline. Recargar la página permite descubrir publicaciones nuevas. Los análisis se solicitan aparte por snapshot; un mes sin análisis se muestra explícitamente como tal.
 
 Requisitos verificados: Python 3.14.7, Docker Compose, SQL Server 2022, ODBC Driver 18; puertos SQL 14330 y API 8000 en loopback. Utilizar los locks y digests del repositorio.
 
