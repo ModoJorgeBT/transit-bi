@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:transit-bi:source-manifest:v2",
+  "title": "Manifiesto de adquisici\u00f3n (contrato, no registro SQL)",
+  "type": "object",
+  "required": [
+    "manifest_version",
+    "data_contract_version",
+    "spec_version",
+    "source_file_id",
+    "source_type",
+    "service",
+    "period",
+    "file_name",
+    "source_mode",
+    "provenance",
+    "source_url",
+    "bytes",
+    "sha256",
+    "acquired_at_utc",
+    "expected_rows",
+    "physical_schema"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "manifest_version": {
+      "const": "source-manifest-v2"
+    },
+    "data_contract_version": {
+      "const": "yellow-2024-v1"
+    },
+    "spec_version": {
+      "const": "5.2.0"
+    },
+    "source_file_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "source_type": {
+      "enum": [
+        "yellow_trips",
+        "taxi_zones"
+      ]
+    },
+    "service": {
+      "const": "yellow"
+    },
+    "period": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+    },
+    "file_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "source_mode": {
+      "enum": [
+        "local",
+        "official"
+      ]
+    },
+    "provenance": {
+      "enum": [
+        "local_unverified",
+        "official_download"
+      ]
+    },
+    "source_url": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "const": "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv"
+        },
+        {
+          "type": "string",
+          "pattern": "^https://d37ci6vzurychx\\.cloudfront\\.net/trip-data/yellow_tripdata_[0-9]{4}-(0[1-9]|1[0-2])\\.parquet$"
+        }
+      ]
+    },
+    "bytes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "acquired_at_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "expected_rows": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "physical_schema": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/column"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "source_type": {
+            "const": "taxi_zones"
+          },
+          "source_mode": {
+            "const": "official"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "source_url": {
+            "const": "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "source_mode": {
+            "const": "local"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "source_url": {
+            "const": null
+          },
+          "provenance": {
+            "const": "local_unverified"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "source_mode": {
+            "const": "official"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "provenance": {
+            "const": "official_download"
+          },
+          "source_url": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "column": {
+      "type": "object",
+      "required": [
+        "name",
+        "arrow_type",
+        "nullable"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "arrow_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nullable": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

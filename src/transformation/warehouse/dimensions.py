@@ -8,11 +8,11 @@ def populate(connection, rows, zones, catalogs):
     for hour in range(24):
         part = "Madrugada" if hour<6 else "Manana" if hour<12 else "Tarde" if hour<18 else "Noche"
         cursor.execute("IF NOT EXISTS(SELECT 1 FROM gold.dim_time WHERE time_key=?) INSERT gold.dim_time VALUES(?,?,?)",hour,hour,f"{hour:02d}:00",part)
-    dates = [r[k].date() for r in rows for k in ("pickup_at","dropoff_at") if r.get('is_eligible') and r[k] is not None and 2024 <= r[k].year <= 2025]
+    dates = [r[k].date() for r in rows for k in ("pickup_at","dropoff_at") if r.get('is_eligible') and r[k] is not None]
     if dates:
         day, end = min(dates).replace(day=1), max(dates)
         while day<=end:
-            key = int(day.strftime("%Y%m%d"))
+            key = day.year*10000+day.month*100+day.day
             cursor.execute("IF NOT EXISTS(SELECT 1 FROM gold.dim_date WHERE date_key=?) INSERT gold.dim_date VALUES(?,?,?,?,?,?,?)",key,key,day,day.year,day.month,day.day,day.isoweekday(),int(day.weekday()>4))
             day += timedelta(days=1)
     for key, zone in zones.items():

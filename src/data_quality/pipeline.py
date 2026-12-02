@@ -1,13 +1,13 @@
 """T-036..040 / DQ-001..016: all causes preserved, one incidence per rule/row."""
 
-from datetime import datetime
+from ingestion.periods import bounds
 
 from data_quality.amount_check import check_amount
 from data_quality.eligibility import predicates
 from transformation.canonical import MONEY, canonicalize, negative
 
 
-def evaluate(source, zones, catalogs, *, duplicate=False):
+def evaluate(source, zones, catalogs, *, duplicate=False,period='2024-01'):
     row = canonicalize(source)
     causes = {}
     def issue(rule, field, severity, reason):
@@ -19,7 +19,8 @@ def evaluate(source, zones, catalogs, *, duplicate=False):
         issue("DQ-001", "pickup_at/dropoff_at", "REJECT", "MISSING_DATETIME")
     if duration is not None and duration <= 0:
         issue("DQ-002", "duration_seconds", "REJECT", "NONPOSITIVE_DURATION")
-    if start is not None and not datetime(2024,1,1) <= start < datetime(2024,2,1):
+    month_start,month_end=bounds(period)
+    if start is not None and not month_start <= start < month_end:
         issue("DQ-003", "pickup_at", "REJECT", "OUTSIDE_SOURCE_MONTH")
     if duration is not None and duration > 86400:
         issue("DQ-004", "duration_seconds", "REJECT", "DURATION_GT_24H")

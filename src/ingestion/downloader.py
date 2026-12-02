@@ -9,6 +9,7 @@ import tempfile
 from urllib.parse import urljoin, urlsplit
 
 from ingestion.contracts import TRIP_URL, validate_parquet
+from ingestion.periods import validate_period,trip_url
 
 HOST = urlsplit(TRIP_URL).hostname
 
@@ -38,7 +39,8 @@ def stream_to(stream, url=TRIP_URL, *, limit=1073741824, redirects=0):
         connection.close()
 
 
-def download(directory, *, limit=1073741824):
+def download(directory, *, period='2024-01',limit=1073741824):
+    validate_period(period)
     root = Path(directory).resolve(strict=True)
     if limit <= 0:
         raise ValueError("Invalid download limit")
@@ -47,13 +49,13 @@ def download(directory, *, limit=1073741824):
         temporary = Path(name)
         try:
             with os.fdopen(descriptor,"wb") as stream:
-                size = stream_to(stream, limit=limit)
+                size = stream_to(stream, url=trip_url(period),limit=limit)
                 stream.flush()
                 os.fsync(stream.fileno())
-            validate_parquet(temporary)
+            validate_parquet(temporary,period=period)
             with temporary.open("rb") as stream:
                 digest = hashlib.file_digest(stream,"sha256").hexdigest()
-            target = root / f"yellow_tripdata_2024-01.official.{digest}.parquet"
+            target = root / f"yellow_tripdata_{period}.official.{digest}.parquet"
             try:
                 os.link(temporary,target)
             except FileExistsError:
@@ -62,7 +64,7 @@ def download(directory, *, limit=1073741824):
                 with target.open("rb") as stream:
                     if hashlib.file_digest(stream,"sha256").hexdigest() != digest:
                         raise ValueError("Existing target hash mismatch") from None
-            return {"path":target,"sha256":digest,"bytes":size,"source_mode":"official","source_url":TRIP_URL,"acquired_at_utc":datetime.now(timezone.utc).isoformat().replace("+00:00","Z")}
+            return {"path":target,"sha256":digest,"bytes":size,"source_mode":"official","source_url":trip_url(period),"acquired_at_utc":datetime.now(timezone.utc).isoformat().replace("+00:00","Z")}
         except (OSError,http.client.HTTPException):
             if attempt == 2:
                 raise

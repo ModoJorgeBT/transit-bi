@@ -1,7 +1,7 @@
 """T-048..052/T-060..061: endpoints validate/enqueue/read; no heavy processing."""
 
 from contextlib import closing
-from datetime import date
+from datetime import date,datetime
 import json
 from typing import Literal
 from uuid import UUID
@@ -10,7 +10,7 @@ from fastapi import APIRouter,Depends,Header,Query,Request,Response
 
 from api.errors import ApiError
 from api import pagination,repository as db
-from api.schemas import (Analysis,Ingestion,ExplanationRequest,ErrorResponse,Enqueued,JobResult,RunResult,
+from api.schemas import (Analysis,Ingestion,Period,PeriodPage,ExplanationRequest,ErrorResponse,Enqueued,JobResult,RunResult,
     QualityResult,PublicationResult,MetricsResult,AnalysisResult,AlertPage,AlertDetail)
 from api.security import authorize
 from monitoring.anomalies.config import load
@@ -72,10 +72,30 @@ def quality(run_id:UUID,connection=Depends(connection)):
 
 
 @router.get('/publications',response_model=PublicationResult)
-def active(service:Literal['yellow']='yellow',period:Literal['2024-01']='2024-01',connection=Depends(connection)):
+def active(service:Literal['yellow']='yellow',period:Period='2024-01',connection=Depends(connection)):
     row=db.one(connection,'SELECT snapshot_id,run_id,published_at_utc,catalog_version,transformation_version,quality_version FROM ops.v_run_manifest WHERE service=? AND period=? AND is_active=1',service,period+'-01')
     row['analysis']=db.one(connection,'SELECT TOP(1) analysis_id,state,rules_version FROM ops.AnalysisRun WHERE snapshot_id=? ORDER BY started_at_utc DESC,analysis_id DESC',row['snapshot_id'],required=False)
     return row
+
+
+@router.get('/periods',response_model=PeriodPage)
+def periods(limit:int=Query(100,ge=1,le=100),cursor:str|None=None,connection=Depends(connection)):
+    where="service='yellow' AND is_active=1"
+    args=[]
+    scope={'resource':'published_periods','service':'yellow'}
+    if cursor:
+        at,identity=pagination.decode(cursor,scope)
+        where+=' AND (published_at_utc<? OR (published_at_utc=? AND snapshot_id<?))'
+        args.extend((at,at,identity))
+    rows=db.many(connection,'SELECT TOP(?) snapshot_id,period,published_at_utc,run_id FROM ops.Publication WHERE '+where+' ORDER BY published_at_utc DESC,snapshot_id DESC',limit+1,*args)
+    next_cursor=None
+    if len(rows)>limit:
+        rows=rows[:limit]
+        last=rows[-1]
+        next_cursor=pagination.encode(datetime.fromisoformat(last['published_at_utc'].rstrip('Z')),last['snapshot_id'],scope)
+    for row in rows:
+        row['period']=row['period'][:7]
+    return {'items':rows,'next_cursor':next_cursor}
 
 
 @router.get('/metrics',response_model=MetricsResult)

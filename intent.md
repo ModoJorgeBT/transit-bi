@@ -7,6 +7,8 @@
 
 La entrega visual principal son dos dashboards HTML sobre Gold/API, por decisión del usuario; Power BI mantiene el modelo, consultas M y DAX. El reporte PBIP nativo no forma parte de esta entrega visual. Decisión: [ADR-0013](docs/adr/0013-html-primary-bi.md).
 
+Ampliación T-086 autorizada: incorporar cualquier período mensual válido con esquema Yellow Taxi compatible, conservando snapshots e historial. Enero sigue como baseline y febrero como validación inicial; no se limita la implementación a esos meses.
+
 ## 1. Contexto y justificación del proyecto
 
 Transit BI es una plataforma analítica para estudiar el comportamiento del transporte de taxis de Nueva York mediante datos de viajes de la NYC Taxi & Limousine Commission (TLC). Su finalidad es identificar patrones de movilidad, evaluar indicadores económicos y operativos, detectar comportamientos atípicos y generar alertas explicadas por un agente de inteligencia artificial.

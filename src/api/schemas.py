@@ -1,10 +1,13 @@
 """T-027: strict bodies; JSON UUID strings are parsed explicitly, never coerced integers."""
 
-from typing import Literal
+from typing import Annotated,Literal
 from uuid import UUID
 import re
 
-from pydantic import BaseModel,ConfigDict,field_validator,model_validator
+from pydantic import AfterValidator,BaseModel,ConfigDict,Field,field_validator,model_validator
+from ingestion.periods import PATTERN,validate_period
+
+Period=Annotated[str,Field(pattern=PATTERN),AfterValidator(validate_period)]
 
 
 class StrictBody(BaseModel):
@@ -14,7 +17,7 @@ class StrictBody(BaseModel):
 class Ingestion(StrictBody):
     model_config=ConfigDict(extra='forbid',strict=True,json_schema_extra={'examples':[{'service':'yellow','period':'2024-01','source_mode':'local','local_filename':'yellow_tripdata_2024-01.parquet'}]})
     service: Literal['yellow']
-    period: Literal['2024-01']
+    period: Period
     source_mode: Literal['local','official']
     local_filename: str|None=None
 
@@ -46,6 +49,11 @@ class ErrorDetail(StrictBody):
     code:str
     message:str
     details:list[dict]
+
+
+class PeriodPage(StrictBody):
+    items:list[dict]
+    next_cursor:str|None
 
 
 class ExplanationRequest(StrictBody):

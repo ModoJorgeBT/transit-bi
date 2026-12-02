@@ -1,8 +1,8 @@
 # Plan — Transit BI
 
-**Versión:** 5.1.0 (cierre técnico con HTML principal, modelo/DAX y riesgo aceptado).
+**Versión:** 5.2.0 (cierre técnico con HTML principal, modelo/DAX y riesgo aceptado).
 **Fecha:** 2026-12-02.
-**Contrato base:** [spec.md](spec.md), versión 5.1.0.
+**Contrato base:** [spec.md](spec.md), versión 5.2.0.
 **Intención de negocio:** [intent.md](intent.md).  
 **Estado:** cierre técnico conciliado mediante evidencias por tarea y acta. Ver [aceptación](docs/acceptance.md), [desglose](docs/task-reconciliation.md) y [matriz](docs/validation.md). HTML es la entrega visual principal; no se afirma un reporte PBIP nativo.
 
@@ -295,3 +295,9 @@ Criterio de aceptación: CA-007
 La creación de este documento completa la **planificación SDD inicial**, no la implementación del producto. Para cerrar el plan de ejecución deberán cumplirse T-001 a T-085, resolverse DEC-001 a DEC-006 y satisfacerse CA-001 a CA-011 con evidencia vigente.
 
 Una simulación de IA no cerrará su integración real; un fixture no sustituirá la ejecución del mes completo; un pipeline verde no acreditará por sí solo las validaciones manuales de Power BI. Las limitaciones previstas en `intent.md`, como el análisis retrospectivo de un solo mes, seguirán visibles en la entrega final.
+
+### Ampliación T-086 — soporte multimes
+
+| Tarea | Objetivo | Requisitos | Descripción y resultado esperado | Dependencia | Código o artefacto previsto | Verificación de salida |
+| --- | --- | --- | --- | --- | --- | --- |
+| T-086 | OB-001, OB-002, OB-003, OB-004, OB-005, OB-006, OB-008 | RF-001 a RF-003, DAT-001 a DAT-006, DQ-003, API-002, API-009, API-013, API-014, BI-001, BI-014 | Parametrizar el período en adquisición/manifiesto/calidad/publicación y selección BI; conservar enero. | T-085 | src/ingestion/periods.py, módulos de pipeline/API/BI y migración aditiva | Meses arbitrarios, bisiesto/cambio de año, idempotencia y conflicto de hash/mes probados en SQL; febrero real conciliado y enero preservado; selector funcional sin nuevas llamadas IA. |

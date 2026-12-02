@@ -1,6 +1,6 @@
 # Spec — Transit BI
 
-**Versión del contrato:** 5.1.0.
+**Versión del contrato:** 5.2.0.
 **Estado:** contrato vigente de entrega; implementación y límites acreditados en la matriz y evidencias.
 **Fecha:** 2026-12-02.
 **Documentos de origen:** [intent.md](intent.md) y `docs/architecture/Arquitectura Proyecto.jpeg`.  
@@ -9,6 +9,10 @@
 ## Alcance visual autorizado — 2026-12-02
 
 Conforme a ADR-0013, HTML es la visualización principal para T-069–T-076, BI-012–BI-015 y CA-005. Se mantienen el modelo dimensional, relaciones y fórmulas DAX de BI-001–BI-011. El refresh principal se verifica vía Gold/API con IDs fijados; las medidas DAX se acreditan con su evidencia nativa. No se exige ni se declara un reporte PBIP terminado para esta entrega. Todos los controles de población, filtros, unidades, trazabilidad y seguridad siguen vigentes. La no rotación de la clave Azure es un riesgo aceptado por el usuario, no una remediación.
+
+## Soporte multimes — T-086
+
+El período se recibe como YYYY-MM válido y se valida en servidor. API-002 acepta meses calendáricos distintos del baseline; DQ-003 compara el pickup con el mes de SourceFile, con fin exclusivo calculado y año bisiesto. DAT-001 genera la URL oficial por período sin aceptar URLs del usuario. SourceFile/publicación/caché y dashboard se aíslan por mes. Las columnas físicas compatibles y los límites de catálogos siguen vigentes; un mes nuevo no autoriza interpretar campos nuevos ni mezclar snapshots. Enero conserva su evidencia histórica. Ver ADR-0014.
 
 ## 1. Convenciones y autoridad del contrato
 

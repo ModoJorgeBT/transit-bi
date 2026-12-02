@@ -23,6 +23,10 @@ def transform(connection, path, source_id, file_id, zones, catalogs, *, catalog_
     if not 1<=batch_rows<=50000:
         raise ValueError("Invalid batch size")
     cursor = connection.cursor()
+    source_period=cursor.execute('SELECT period FROM ops.SourceFile WHERE source_file_id=?',source_id).fetchone()
+    if source_period is None:
+        raise ValueError('source_not_registered')
+    period=source_period[0].isoformat()[:7]
     existing = cursor.execute("SELECT r.run_id,p.snapshot_id FROM ops.IngestionRun r JOIN ops.Publication p ON p.run_id=r.run_id WHERE r.source_file_id=? AND r.transformation_version=? AND r.quality_version=? AND r.state='succeeded'",source_id,transformation_version,quality_version).fetchone()
     if existing:
         connection.commit()
@@ -50,7 +54,7 @@ def transform(connection, path, source_id, file_id, zones, catalogs, *, catalog_
                     WHERE b.source_file_id=? AND b.source_row_number>? AND b.source_row_number<=?""",source_id,source_id,count,end)}
                 stage, issues, rows = [], [], []
                 for number,source in enumerate(rows_from_batch(batch),count+1):
-                    row,causes = evaluate(source,zones,catalogs,duplicate=number in duplicates)
+                    row,causes = evaluate(source,zones,catalogs,duplicate=number in duplicates,period=period)
                     row.update({"file_id":file_id,"source_row":number})
                     rows.append(row)
                     stage.append(tuple(row.get(c) for c in SILVER_COLUMNS)+(run_id,))

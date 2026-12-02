@@ -56,7 +56,7 @@ def test_reader_cannot_post():
 
 @pytest.mark.parametrize('body',[
     {'service':'green','period':'2024-01','source_mode':'official'},
-    {'service':'yellow','period':'2025-01','source_mode':'official'},
+    {'service':'yellow','period':'2024-13','source_mode':'official'},
     {'service':'yellow','period':'2024-01','source_mode':'local','local_filename':'../bad.parquet'},
     {'service':'yellow','period':'2024-01','source_mode':'official','password':'synthetic-sensitive'},
 ])

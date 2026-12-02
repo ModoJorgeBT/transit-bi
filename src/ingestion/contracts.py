@@ -1,6 +1,7 @@
 """T-008: contratos de fuentes/manifiesto/esquema; sin red, SQL o I/O al importar."""
 
 import argparse
+from copy import deepcopy
 from collections import Counter
 from datetime import datetime, timedelta
 import json
@@ -11,6 +12,7 @@ import re
 from jsonschema import Draft202012Validator, FormatChecker
 import pyarrow.parquet as pq
 from referencing import Registry
+from ingestion.periods import validate_period,trip_url
 
 VERSION = "yellow-2024-v1"
 MANIFEST_VERSION = "source-manifest-v1"
@@ -203,25 +205,44 @@ def _unique_columns(columns):
 
 
 def validate_manifest(instance):
-    _validate(manifest_contract(), instance, "Manifiesto")
+    multi=instance.get('manifest_version')=='source-manifest-v2'
+    _validate(multimonth_manifest_contract() if multi else manifest_contract(), instance, "Manifiesto")
+    if multi:
+        period=validate_period(instance['period'])
+        expected=trip_url(period) if instance['source_type']=='yellow_trips' else ZONE_URL
+        if instance['source_mode']=='official' and instance['source_url']!=expected:
+            raise ValueError('source_period_url_mismatch')
     _unique_columns(instance["physical_schema"])
     return instance
 
 
-def describe_schema(schema):
+def multimonth_manifest_contract():
+    schema=deepcopy(manifest_contract())
+    schema['$id']='urn:transit-bi:source-manifest:v2'
+    schema['properties']['manifest_version']={'const':'source-manifest-v2'}
+    schema['properties']['spec_version']={'const':'5.2.0'}
+    schema['properties']['period']={'type':'string','pattern':r'^[0-9]{4}-(0[1-9]|1[0-2])$'}
+    schema['properties']['source_url']={'anyOf':[{'type':'null'},{'const':ZONE_URL},{'type':'string','pattern':r'^https://d37ci6vzurychx\.cloudfront\.net/trip-data/yellow_tripdata_[0-9]{4}-(0[1-9]|1[0-2])\.parquet$'}]}
+    schema['allOf']=schema['allOf'][1:]
+    return schema
+
+
+def describe_schema(schema,period='2024-01'):
     return {
         "schema_version": VERSION,
         "service": "yellow",
-        "period": "2024-01",
+        "period": validate_period(period),
         "columns": [
             {"name": field.name, "arrow_type": str(field.type), "nullable": field.nullable} for field in schema
         ],
     }
 
 
-def validate_schema(schema):
-    descriptor = describe_schema(schema)
-    _validate(yellow_contract(), descriptor, "Esquema")
+def validate_schema(schema,*,period='2024-01'):
+    descriptor = describe_schema(schema,period)
+    contract=deepcopy(yellow_contract())
+    contract['properties']['period']={'const':period}
+    _validate(contract, descriptor, "Esquema")
     _unique_columns(descriptor["columns"])
     known = set(CODE_BITS) | {
         "tpep_pickup_datetime",
@@ -260,9 +281,9 @@ def code_observations(table):
     return result
 
 
-def validate_parquet(path):
+def validate_parquet(path,*,period='2024-01'):
     with pq.ParquetFile(path) as parquet:
-        result = validate_schema(parquet.schema_arrow)
+        result = validate_schema(parquet.schema_arrow,period=period)
         if parquet.metadata.num_rows < 1:
             raise ValueError("Archivo Parquet vacío")
         return result | {"rows": parquet.metadata.num_rows}
