@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "analysis_mode",
+    "reference_buckets_minimum",
+    "eligible_trips_minimum",
+    "demand_reference_median_minimum",
+    "score_threshold",
+    "high_score_threshold",
+    "high_relative_threshold",
+    "rules"
+  ],
+  "properties": {
+    "version": {
+      "const": "anomaly-v1"
+    },
+    "analysis_mode": {
+      "const": "retrospective"
+    },
+    "reference_buckets_minimum": {
+      "type": "integer",
+      "minimum": 6
+    },
+    "eligible_trips_minimum": {
+      "type": "integer",
+      "minimum": 30
+    },
+    "demand_reference_median_minimum": {
+      "type": "number",
+      "minimum": 20
+    },
+    "score_threshold": {
+      "type": "number",
+      "minimum": 0
+    },
+    "high_score_threshold": {
+      "type": "number",
+      "minimum": 0
+    },
+    "high_relative_threshold": {
+      "type": "number",
+      "minimum": 0
+    },
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "demand_hourly",
+        "amount_hourly",
+        "duration_hourly"
+      ],
+      "properties": {
+        "demand_hourly": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "absolute_threshold",
+            "relative_threshold",
+            "metric",
+            "unit"
+          ],
+          "properties": {
+            "absolute_threshold": {
+              "type": "number",
+              "minimum": 0
+            },
+            "relative_threshold": {
+              "type": "number",
+              "minimum": 0
+            },
+            "metric": {
+              "type": "string",
+              "minLength": 1
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "amount_hourly": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "absolute_threshold",
+            "relative_threshold",
+            "metric",
+            "unit"
+          ],
+          "properties": {
+            "absolute_threshold": {
+              "type": "number",
+              "minimum": 0
+            },
+            "relative_threshold": {
+              "type": "number",
+              "minimum": 0
+            },
+            "metric": {
+              "type": "string",
+              "minLength": 1
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "duration_hourly": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "absolute_threshold",
+            "relative_threshold",
+            "metric",
+            "unit"
+          ],
+          "properties": {
+            "absolute_threshold": {
+              "type": "number",
+              "minimum": 0
+            },
+            "relative_threshold": {
+              "type": "number",
+              "minimum": 0
+            },
+            "metric": {
+              "type": "string",
+              "minLength": 1
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

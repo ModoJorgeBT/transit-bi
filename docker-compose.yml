@@ -63,6 +63,8 @@ services:
       SQL_PASSWORD: ${SQLSERVER_API_PASSWORD:?Configura la identidad API}
       SQL_TRUST_CERT: "yes"
       SQL_DATABASE: TransitBI
+      API_READER_TOKEN: ${API_READER_TOKEN:-}
+      API_OPERATOR_TOKEN: ${API_OPERATOR_TOKEN:-}
       DATA_RAW_DIR: /data/raw
     volumes:
       - ./data/raw:/data/raw:ro

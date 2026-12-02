@@ -10,13 +10,16 @@ import pyodbc
 
 
 class Settings(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid",hide_input_in_errors=True)
     server: str = "127.0.0.1,14330"
     database: str = "TransitBI"
     user: str = "transit_worker"
     password: SecretStr = Field(min_length=1)
     catalog_dir: Path = Path("infra/docker/config/catalogs")
     code_commit: str = "uncommitted"
+    reader_token: SecretStr = SecretStr('')
+    operator_token: SecretStr = SecretStr('')
+    anomaly_config: Path = Path('infra/docker/config/anomaly-v1.json')
     raw_dir: Path = Path("data/raw")
     processed_dir: Path = Path("data/processed")
     download_max_bytes: int = Field(default=1073741824, gt=0)
@@ -52,5 +55,6 @@ def load_settings(env_file=None, *, identity="WORKER", database=None):
                     user=values.get("SQL_USER") if not env_file else values.get(f"SQLSERVER_{identity}_USER",f"transit_{identity.lower()}"),
                     password=values.get("SQL_PASSWORD","") if not env_file else values.get(f"SQLSERVER_{identity}_PASSWORD",""),
                     code_commit=values.get('TRANSIT_CODE_COMMIT','uncommitted'),
+                    reader_token=values.get('API_READER_TOKEN',''),operator_token=values.get('API_OPERATOR_TOKEN',''),
                     raw_dir=values.get("DATA_RAW_DIR","data/raw"), processed_dir=values.get("DATA_PROCESSED_DIR","data/processed"),
                     batch_rows=values.get("INGESTION_BATCH_ROWS",10000), download_max_bytes=values.get("DOWNLOAD_MAX_BYTES",1073741824), api_max_body_bytes=values.get("API_MAX_BODY_BYTES",65536))

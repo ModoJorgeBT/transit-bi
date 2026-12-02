@@ -1,0 +1,136 @@
+"""T-053..061: real SQL/worker/ASGI, deterministic full-month synthetic oracle."""
+
+from contextlib import closing
+from copy import deepcopy
+from datetime import datetime,timedelta
+import hashlib
+import importlib
+import json
+from pathlib import Path
+import sys
+from uuid import uuid4
+
+ROOT=Path(__file__).resolve().parents[3]
+sys.path[:0]=[str(ROOT),str(ROOT/'src'),str(ROOT/'infra/docker')]
+base=importlib.import_module('tests.integration.api.test_data_contracts')
+request=base.request
+
+
+def main():
+    database='TransitBI_analysis_'+uuid4().hex[:8]
+    base.migrations.render()
+    base.provision.provision(database)
+    code,log=base.migrations.flyway('migrate',database)
+    assert code==0,log
+    base.provision.attach_roles(database)
+    cache=ROOT/'.cache'/database
+    cache.mkdir(exist_ok=True)
+    rows=[]
+    for day in range(1,32):
+        if day==15:
+            continue
+        for index in range(101):
+            pickup=datetime(2024,1,day,8)+timedelta(seconds=index)
+            total=-10.0 if index==100 else 30.0 if day==16 else 20.0
+            rows.append(base.builders.yellow_trip(tpep_pickup_datetime=pickup,tpep_dropoff_datetime=pickup+timedelta(minutes=20 if day==17 else 10),PULocationID=1,DOLocationID=1,total_amount=total,fare_amount=total,extra=0.0,mta_tax=0.0,tip_amount=0.0,tolls_amount=0.0,improvement_surcharge=0.0,congestion_surcharge=0.0,Airport_fee=0.0))
+    rows.append(base.builders.yellow_trip(tpep_pickup_datetime=datetime(2024,1,1,9),tpep_dropoff_datetime=datetime(2024,1,1,9,10),PULocationID=999,DOLocationID=1))
+    base.pq.write_table(base.pa.Table.from_pylist(rows),cache/'synthetic.parquet')
+    (cache/'taxi_zone_lookup.csv').write_text('LocationID,Borough,Zone,service_zone\n1,Test,Test,Test\n',encoding='utf-8')
+    def configured(identity):
+        return base.settings_module.load_settings(ROOT/'.env',identity=identity,database=database).model_copy(update={'raw_dir':cache,'processed_dir':cache/'processed','catalog_dir':ROOT/'infra/docker/config/catalogs','anomaly_config':ROOT/'infra/docker/config/anomaly-v1.json','batch_rows':500})
+    api,worker=configured('API'),configured('WORKER')
+    app=base.create_app(lambda:api)
+    reader,operator=api.reader_token.get_secret_value(),api.operator_token.get_secret_value()
+    checks=[]
+    def check(name,value):
+        checks.append({'name':name,'passed':bool(value)})
+        assert value,name
+    ingestion=request(app,'/api/v1/ingestions',method='POST',body={'service':'yellow','period':'2024-01','source_mode':'local','local_filename':'synthetic.parquet'},token=operator,key='month')[1]
+    check('worker_ingests_synthetic_month',base.worker.run_once(worker))
+    check('ingestion_succeeded',request(app,'/api/v1/jobs/'+ingestion['job_id'],token=reader)[1]['state']=='succeeded')
+    publication=request(app,'/api/v1/publications',token=reader)[1]
+    snapshot=publication['snapshot_id']
+    body={'snapshot_id':snapshot,'ruleset_version':'anomaly-v1'}
+    check('missing_snapshot_409',request(app,'/api/v1/analyses',method='POST',body=body|{'snapshot_id':str(uuid4())},token=operator,key='missing')[0]==409)
+    check('unsupported_ruleset_422',request(app,'/api/v1/analyses',method='POST',body=body|{'ruleset_version':'invented'},token=operator,key='version')[0]==422)
+    check('reader_analysis_403',request(app,'/api/v1/analyses',method='POST',body=body,token=reader,key='reader')[0]==403)
+    status,created,headers=request(app,'/api/v1/analyses',method='POST',body=body,token=operator,key='analysis')
+    check('analysis_enqueues_202',status==202 and created['analysis_id'] and headers[b'location'].decode().endswith(created['job_id']))
+    same=request(app,'/api/v1/analyses',method='POST',body=body,token=operator,key='other-key')[1]
+    check('config_identity_reuses_queued_job',same['job_id']==created['job_id'] and same['analysis_id']==created['analysis_id'])
+    check('worker_dispatches_analysis',base.worker.run_once(worker))
+    analysis=request(app,'/api/v1/analyses/'+created['analysis_id'],token=reader)
+    check('analysis_succeeded',analysis[0]==200 and analysis[1]['state']=='succeeded')
+    summary=analysis[1]['summary']
+    check('grid_and_unknown_coverage',summary['total_buckets']==2232 and summary['unknown_zone_trips']==1)
+    check('all_evaluation_states_persisted',summary['normal']>0 and summary['not_evaluable']>0 and summary['anomalous']==3 and summary['alerts']==3)
+    again=request(app,'/api/v1/analyses',method='POST',body=body,token=operator,key='analysis')
+    check('completed_analysis_200_cached',again[0]==200 and again[1]['reused'] and again[1]['analysis_id']==created['analysis_id'])
+    query='analysis_id='+created['analysis_id']
+    page=request(app,'/api/v1/alerts',token=reader,query=query+'&limit=1')
+    seen=[]
+    while True:
+        check('page_success',page[0]==200)
+        seen.extend(item['alert_id'] for item in page[1]['items'])
+        cursor=page[1]['next_cursor']
+        if not cursor:
+            break
+        page=request(app,'/api/v1/alerts',token=reader,query=query+'&limit=1&cursor='+cursor)
+    check('keyset_without_duplicates',len(seen)==len(set(seen))==3)
+    details=[request(app,'/api/v1/alerts/'+identifier,token=reader)[1] for identifier in seen]
+    by_rule={item['rule_id']:item for item in details}
+    check('demand_zero_high',by_rule['demand_hourly']['observed_value']==0 and by_rule['demand_hourly']['baseline_median']==101 and by_rule['demand_hourly']['severity']=='high')
+    check('amount_negative_excluded_medium',by_rule['amount_hourly']['observed_value']==30 and by_rule['amount_hourly']['baseline_median']==20 and by_rule['amount_hourly']['observed_support']==100 and by_rule['amount_hourly']['severity']=='medium')
+    check('duration_minutes_high',by_rule['duration_hourly']['observed_value']==20 and by_rule['duration_hourly']['baseline_median']==10 and by_rule['duration_hourly']['severity']=='high')
+    required={'alert_id','analysis_id','snapshot_id','rule_id','ruleset_version','bucket_start_local','bucket_end_local','location_id','metric','unit','observed_value','baseline_median','baseline_mad','robust_score','absolute_deviation','relative_deviation','observed_support','reference_support','thresholds','direction','severity','attention_level','analysis_mode','created_at_utc','explanation_state'}
+    check('complete_immutable_evidence',all(required<=set(item) and item['attention_level']=='N1' and item['analysis_mode']=='retrospective' and item['reference_bucket_count']>=6 for item in details))
+    check('template_explicit_no_llm_claim',all(item['explanation']['content']['origin']=='template' and item['explanation_state']=='skipped_disabled' for item in details))
+    check('severity_filter',len(request(app,'/api/v1/alerts',token=reader,query=query+'&severity=high')[1]['items'])==2)
+    check('rule_filter',len(request(app,'/api/v1/alerts',token=reader,query=query+'&rule_id=amount_hourly')[1]['items'])==1)
+    check('explanation_filter',len(request(app,'/api/v1/alerts',token=reader,query=query+'&explanation_status=skipped_disabled')[1]['items'])==3)
+    check('invalid_limit_cursor_422',request(app,'/api/v1/alerts',token=reader,query=query+'&limit=101')[0]==422 and request(app,'/api/v1/alerts',token=reader,query=query+'&cursor=invalid')[0]==422)
+    check('missing_analysis_and_alert_404',request(app,'/api/v1/analyses/'+str(uuid4()),token=reader)[0]==404 and request(app,'/api/v1/alerts/'+str(uuid4()),token=reader)[0]==404)
+    pipeline=importlib.import_module('monitoring.anomalies.pipeline')
+    reused=pipeline.analyse(worker,body)
+    check('direct_reanalysis_cached',reused['reused'] and reused['analysis_id']==created['analysis_id'])
+    config=importlib.import_module('monitoring.anomalies.config').load(worker.anomaly_config)
+    changed=deepcopy(config)
+    changed['rules']['amount_hourly']['absolute_threshold']=6
+    variant=pipeline.analyse(worker,body,config_override=changed)
+    check('config_hash_separates_analysis',variant['analysis_id']!=created['analysis_id'] and variant['config_hash']!=summary['config_hash'])
+    with closing(worker.connect()) as connection:
+        before=connection.cursor().execute('SELECT COUNT_BIG(*) FROM gold.FactAnomalyEvaluation WHERE analysis_id=?',created['analysis_id']).fetchone()[0]
+        check('persisted_evaluation_count',before==2232)
+        # A separate failed explanation attempt must not multiply deterministic alerts.
+        connection.cursor().execute("INSERT ops.AlertExplanation(alert_id,provider,model,prompt_version,prompt_hash,package_hash,state,latency_ms) VALUES(?,'template','test','test',?,?,'failed',0)",seen[0],'0'*64,'0'*64)
+        connection.commit()
+    check('multiple_explanations_do_not_duplicate_alerts',len(request(app,'/api/v1/alerts',token=reader,query=query)[1]['items'])==3)
+    original=pipeline.evaluate_month
+    failed_config=deepcopy(config)
+    failed_config['rules']['amount_hourly']['absolute_threshold']=7
+    def interrupted(*args,**kwargs):
+        for index,item in enumerate(original(*args,**kwargs)):
+            if index==1001:
+                raise RuntimeError('controlled_failure_after_first_batch')
+            yield item
+    pipeline.evaluate_month=interrupted
+    try:
+        try:
+            pipeline.analyse(worker,body,config_override=failed_config)
+        except RuntimeError:
+            pass
+        else:
+            raise AssertionError('Controlled failure did not occur')
+    finally:
+        pipeline.evaluate_month=original
+    with closing(worker.connect()) as connection:
+        failed=connection.cursor().execute("SELECT analysis_id FROM ops.AnalysisRun WHERE snapshot_id=? AND state='failed'",snapshot).fetchone()
+        check('failed_analysis_rolls_back_evaluations',failed is not None and connection.cursor().execute('SELECT COUNT_BIG(*) FROM gold.FactAnomalyEvaluation WHERE analysis_id=?',failed[0]).fetchone()[0]==0)
+    check('analysis_failure_preserves_publication',request(app,'/api/v1/publications',token=reader)[1]['snapshot_id']==snapshot)
+    report={'result':'passed','database':database,'snapshot_id':snapshot,'analysis_id':created['analysis_id'],'input_rows':len(rows),'summary':summary,'checks':checks,'check_count':len(checks),'real_sql_server':True,'llm_called':False,'command':'python tests/integration/api/test_analyses.py','fixture_sha256':hashlib.sha256((cache/'synthetic.parquet').read_bytes()).hexdigest()}
+    (ROOT/'docs/evidence/api-anomalies/analyses.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps({'result':'passed','checks':len(checks),'summary':summary}))
+
+
+if __name__=='__main__':
+    main()

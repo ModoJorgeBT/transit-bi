@@ -36,6 +36,9 @@ def run_once(settings, *, handler=None):
                 handler(settings,job["parameters"])
             elif job["kind"] == "ingestion":
                 execute(settings,job["parameters"],job_context=(job["job_id"],owner))
+            elif job['kind']=='analysis':
+                from monitoring.anomalies.pipeline import analyse
+                analyse(settings,job['parameters'],job_context=(job['job_id'],owner))
             else:
                 raise ValueError("unsupported_job_type")
     except SourceConflict:

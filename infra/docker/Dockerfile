@@ -12,6 +12,7 @@ RUN python -m pip install --only-binary=:all: --require-hashes -r requirements-l
 COPY pyproject.toml README.md /app/
 COPY src /app/src
 COPY infra/docker/config/catalogs /app/infra/docker/config/catalogs
+COPY infra/docker/config/anomaly-v1.json /app/infra/docker/config/anomaly-v1.json
 RUN python -m pip install --no-deps --no-build-isolation . \
     && useradd --uid 10001 --create-home transit
 ARG TRANSIT_CODE_COMMIT=uncommitted

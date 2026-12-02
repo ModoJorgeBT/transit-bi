@@ -1,0 +1,15 @@
+{
+  "version": "anomaly-v1",
+  "analysis_mode": "retrospective",
+  "reference_buckets_minimum": 6,
+  "eligible_trips_minimum": 30,
+  "demand_reference_median_minimum": 20,
+  "score_threshold": 3.5,
+  "high_score_threshold": 5,
+  "high_relative_threshold": 1,
+  "rules": {
+    "demand_hourly": {"absolute_threshold": 20, "relative_threshold": 0.5, "metric": "trip_records", "unit": "records"},
+    "amount_hourly": {"absolute_threshold": 5, "relative_threshold": 0.3, "metric": "average_total_amount", "unit": "USD"},
+    "duration_hourly": {"absolute_threshold": 5, "relative_threshold": 0.3, "metric": "average_duration", "unit": "minutes"}
+  }
+}
