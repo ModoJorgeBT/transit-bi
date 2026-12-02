@@ -1,8 +1,8 @@
 # Spec — Transit BI
 
 **Versión del contrato:** 5.1.0.
-**Estado:** especificación inicial para implementación; no acredita funcionalidades implementadas.  
-**Fecha:** 2026-12-01.  
+**Estado:** contrato vigente de entrega; implementación y límites acreditados en la matriz y evidencias.
+**Fecha:** 2026-12-02.
 **Documentos de origen:** [intent.md](intent.md) y `docs/architecture/Arquitectura Proyecto.jpeg`.  
 **MVP:** taxis amarillos, período nominal `2024-01`, procesamiento histórico por lotes.
 

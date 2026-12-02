@@ -58,7 +58,7 @@ def main():
     rows={int(line.split('|')[1].strip()[2:]):[c.strip() for c in line.strip('|').split('|')] for line in (ROOT/'plan.md').read_text(encoding='utf-8-sig').splitlines() if line.startswith('| T-')}
     assert len(rows)==85
     paths=[p.relative_to(ROOT).as_posix() for parent in ('src','sql/migrations','powerbi/model','powerbi/measures','powerbi/queries') for p in (ROOT/parent).rglob('*') if p.is_file() and p.suffix in {'.py','.sql','.bim','.json','.dax','.m','.txt','.html','.css','.js'}]
-    paths += ['intent.md','spec.md','plan.md','.github/workflows/ci.yml','docs/adr/0013-html-primary-bi.md','infra/bi/browser_review.mjs','infra/bi/verify_runtime.py']
+    paths += ['intent.md','spec.md','plan.md','.github/workflows/ci.yml','docs/adr/0013-html-primary-bi.md','infra/bi/browser_review.mjs','infra/bi/verify_runtime.py','infra/reporting/build_deliverables.py','infra/reporting/requirements.lock','docs/acceptance.md','docs/runbook.md','docs/demo.md']
     def hashed(path):
         return {'path':path,'sha256':hashlib.sha256((ROOT/path).read_bytes()).hexdigest()}
     common={'result':'passed','closure_contract':'5.1.0','verified_at_utc':datetime.now(timezone.utc).isoformat(),'baseline_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),'runtime_commit':reports[7]['code_commit'],'ci_commit':reports[0]['headSha'],'python':sys.version,'new_provider_calls':0,'risk_accepted':'Azure key rotation declined by user; no value reproduced.','unit_tests_passed':reports[0]['unit_tests_passed'],'input_evidence':[hashed(path) for path in inputs],'artifact_sha256':[hashed(path) for path in sorted(paths)],'command':'python docs/evidence/final/close_delivery.py'}

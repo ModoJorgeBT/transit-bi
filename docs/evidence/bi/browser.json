@@ -1,6 +1,6 @@
 {
   "result": "passed",
-  "verified_at_utc": "2026-12-02T06:24:23.250Z",
+  "verified_at_utc": "2026-12-02T06:47:31.617Z",
   "command": "python tests/integration/test_browser.py",
   "browser": "Microsoft Edge headless/CDP",
   "real_sql_api": true,
@@ -35,6 +35,10 @@
       "passed": true
     },
     {
+      "name": "persisted_explanations_findable_in_ui",
+      "passed": true
+    },
+    {
       "name": "real_explanation_origin",
       "passed": true
     },
@@ -59,7 +63,7 @@
       "passed": true
     }
   ],
-  "check_count": 13,
+  "check_count": 14,
   "screenshots": [
     "strategic-desktop.png",
     "operational-desktop.png",

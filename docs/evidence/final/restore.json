@@ -1,8 +1,8 @@
 {
   "result": "passed",
   "command": "python tests/integration/test_restore.py",
-  "source_database": "TransitBI_api_306ca026",
-  "restored_database": "TransitBI_restore_f0dbb153f8",
+  "source_database": "TransitBI_api_8ba5aae0",
+  "restored_database": "TransitBI_restore_7c87e65961",
   "copy_only": true,
   "checksum": true,
   "replace_used": false,
@@ -20,7 +20,7 @@
       "gold.FactQualityRow": 20
     },
     "snapshot_ids": [
-      "809C7CFE-B1EF-4E0E-9CB1-6C429E0A0340"
+      "9370347B-F9ED-47A7-B9BC-84AD74EB83D5"
     ]
   },
   "after": {
@@ -36,10 +36,10 @@
       "gold.FactQualityRow": 20
     },
     "snapshot_ids": [
-      "809C7CFE-B1EF-4E0E-9CB1-6C429E0A0340"
+      "9370347B-F9ED-47A7-B9BC-84AD74EB83D5"
     ]
   },
   "original_month_modified": false,
   "backup_location": "SQL named volume /var/opt/mssql/backup; not Git",
-  "provenance": "GitHub Actions 46823751777, SQL Server job, commit 99c32aa1ec2c90f1b2474e7546c8e53ee6763af4"
+  "provenance": "GitHub Actions 46827313332, SQL Server job, commit ac9eddff7f42b6c604cdb7db465ec44cce4a50c5"
 }

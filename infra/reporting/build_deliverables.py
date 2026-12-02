@@ -279,6 +279,7 @@ Mostrar prueba DAX nativa de 17 medidas, 330 unitarias, CI SQL verde, restore/ch
         "result": "passed",
         "verified_at_utc": datetime.now(timezone.utc).isoformat(),
         "command": "python infra/reporting/build_deliverables.py",
+        "generator_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "task_count": 85,
         "criteria": 11,
         "slides": 10,

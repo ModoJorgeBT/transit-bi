@@ -1,7 +1,7 @@
 {
   "result": "passed",
   "command": "python tests/integration/test_warehouse.py",
-  "database": "TransitBI_api_306ca026",
+  "database": "TransitBI_api_8ba5aae0",
   "real_sql_server": true,
   "fresh_databases": true,
   "migrations": 18,
@@ -61,5 +61,5 @@
     }
   ],
   "ai_phase": "explanation endpoint tested with simulated provider; no paid calls",
-  "provenance": "GitHub Actions 46823751777, SQL Server job, commit 99c32aa1ec2c90f1b2474e7546c8e53ee6763af4"
+  "provenance": "GitHub Actions 46827313332, SQL Server job, commit ac9eddff7f42b6c604cdb7db465ec44cce4a50c5"
 }

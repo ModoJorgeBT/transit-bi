@@ -1,7 +1,8 @@
 {
   "result": "passed",
-  "verified_at_utc": "2026-12-02T06:39:54.626879+00:00",
+  "verified_at_utc": "2026-12-02T06:53:04.234982+00:00",
   "command": "python infra/reporting/build_deliverables.py",
+  "generator_sha256": "e2a260ca7bce52cd7cc2988a277a4abe0cc4b92b8cef19fd4ec593bef6523334",
   "task_count": 85,
   "criteria": 11,
   "slides": 10,
@@ -9,8 +10,8 @@
   "files": [
     {
       "path": "docs/entregables/documento-tecnico-final.docx",
-      "bytes": 161868,
-      "sha256": "806e288b3b8f6567899cb3eb5739e1a14d8c34045a8124ca5ae83673a4b7d364"
+      "bytes": 161685,
+      "sha256": "3f58ada74c2a20eff7fa09e89f254f2c959f92df1a9418b157a18f2e02ec1343"
     },
     {
       "path": "docs/entregables/guion-exposicion.md",
@@ -20,12 +21,12 @@
     {
       "path": "docs/entregables/manual-usuario-y-runbook.docx",
       "bytes": 42417,
-      "sha256": "ca45d1ddda1a04b9fe72cc229f44c67bd82ac4ce69cc00249eae2f320a5b317a"
+      "sha256": "9b286afa57884a4902efc5fe63f6530179fc54f359d1bc3ecf09e31ba590ab86"
     },
     {
       "path": "docs/entregables/presentacion-comite-ejecutivo.pptx",
-      "bytes": 383125,
-      "sha256": "191a44fec461dd6ae89e108154fd9bc4ba87a77ecbefd79ac783e5ce2f6df8d9"
+      "bytes": 386388,
+      "sha256": "27ffc586adc1b0912967dfe0a6639d6e60991b7b605e0086911378a73e7172f5"
     }
   ]
 }

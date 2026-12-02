@@ -1,7 +1,7 @@
 # Plan — Transit BI
 
 **Versión:** 5.1.0 (cierre técnico con HTML principal, modelo/DAX y riesgo aceptado).
-**Fecha:** 2026-12-01.  
+**Fecha:** 2026-12-02.
 **Contrato base:** [spec.md](spec.md), versión 5.1.0.
 **Intención de negocio:** [intent.md](intent.md).  
 **Estado:** cierre técnico conciliado mediante evidencias por tarea y acta. Ver [aceptación](docs/acceptance.md), [desglose](docs/task-reconciliation.md) y [matriz](docs/validation.md). HTML es la entrega visual principal; no se afirma un reporte PBIP nativo.

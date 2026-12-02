@@ -1,11 +1,11 @@
 {
-  "verified_at_utc": "2026-12-02T06:21:22.246047+00:00",
+  "verified_at_utc": "2026-12-02T06:46:36.607025+00:00",
   "scanner": "Gitleaks 8.30.1",
   "result": "passed",
   "history_findings": 0,
   "candidate_findings": 0,
   "positive_control_detected": true,
-  "candidate_files": 537,
+  "candidate_files": 612,
   "redaction": "100%",
   "secret_values_logged": false,
   "accepted_risk": "Azure key reported exposed in chat; user declined rotation on 2026-12-02. No value reproduced and no new provider calls.",

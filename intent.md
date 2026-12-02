@@ -1,6 +1,6 @@
 # Intent — Transit BI
 
-**Estado:** entrega académica en validación final; visualización principal HTML autorizada y modelo/DAX conservados.
+**Estado:** entrega académica verificada; visualización principal HTML autorizada y modelo/DAX conservados.
 **Metodología:** Spec-Driven Development (SDD).  
 **Referencia:** `docs/architecture/Arquitectura Proyecto.jpeg`.  
 **Fuente inicial disponible:** `data/raw/yellow_tripdata_2024-01.parquet`.

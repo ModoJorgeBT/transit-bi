@@ -1,7 +1,7 @@
 {
   "result": "passed",
-  "database": "TransitBI_api_e9bc02eb",
-  "snapshot_id": "00215fc7-e959-4d15-bd3a-481bcda2775b",
+  "database": "TransitBI_api_8ba5aae0",
+  "snapshot_id": "9370347b-f9ed-47a7-b9bc-84ad74eb83d5",
   "checks": [
     {
       "name": "unauthorized_401",

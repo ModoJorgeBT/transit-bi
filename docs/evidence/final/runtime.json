@@ -1,11 +1,11 @@
 {
   "result": "passed",
-  "verified_at_utc": "2026-12-02T06:20:22.670425+00:00",
+  "verified_at_utc": "2026-12-02T06:47:24.866226+00:00",
   "command": "python infra/bi/verify_runtime.py",
-  "code_commit": "99c32aa1ec2c90f1b2474e7546c8e53ee6763af4",
+  "code_commit": "ac9eddff7f42b6c604cdb7db465ec44cce4a50c5",
   "images": {
-    "TRANSIT_PYTHON_IMAGE": "sha256:1f47f9741e4a7fe0658ef6c2730e9746750dadb808cbeb95f9bf3395b4b34c61",
-    "TRANSIT_MIGRATE_IMAGE": "sha256:475ffd004e03879b81f4967a191f86767f9075178d7a65f015cd18124a899c97"
+    "TRANSIT_PYTHON_IMAGE": "sha256:57981abae27e9197fe0f0d39464973b62fefa9aaa99a7e1d16682a1b55806b9e",
+    "TRANSIT_MIGRATE_IMAGE": "sha256:38a7feea046884b4558095488fe6e34cdb24d362c936ee8b2cf2087d7417fed7"
   },
   "migrations": 18,
   "before": {

@@ -1,6 +1,6 @@
 {
   "result": "passed",
-  "database": "TransitBI_pipeline_06cc5c9a",
+  "database": "TransitBI_pipeline_28d988d5",
   "checks": [
     {
       "name": "same_hash_reuses_uuid",
@@ -194,7 +194,7 @@
     "manifest_version": "source-manifest-v1",
     "data_contract_version": "yellow-2024-v1",
     "spec_version": "5.0.0",
-    "source_file_id": "6e8f4849-fa98-47d0-a2c1-5b1dee77b6a1",
+    "source_file_id": "e134e1d5-b996-457b-8cd9-abc701766689",
     "source_type": "yellow_trips",
     "service": "yellow",
     "period": "2024-01",
@@ -204,7 +204,7 @@
     "source_url": null,
     "bytes": 6476,
     "sha256": "d0e15aae265df24d0c7d5af4d5e8ee6d0f70728ed80f762980c42f26fdb08f71",
-    "acquired_at_utc": "2026-12-02T00:54:36.720850Z",
+    "acquired_at_utc": "2026-12-02T06:48:04.938443Z",
     "expected_rows": 20,
     "physical_schema": [
       {
@@ -312,8 +312,8 @@
     "resumed_from": 3
   },
   "publication": {
-    "run_id": "a23666b3-5894-4ec6-9fbd-ba6d338bd44e",
-    "snapshot_id": "ad931216-1435-45df-acb4-72f7b4c8732e",
+    "run_id": "f310801c-3bdf-44b2-94d9-0d39b84705a1",
+    "snapshot_id": "f54e64e8-6269-4ef7-8283-f8cde1f1c279",
     "reused": false,
     "received": 20,
     "accepted": 19,

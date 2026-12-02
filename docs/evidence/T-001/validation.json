@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-12-02T06:38:17.223275+00:00",
+  "verified_at_utc": "2026-12-02T06:55:40.424716+00:00",
   "task": "T-001",
   "objective": "OB-008",
   "requirements": [
@@ -36,9 +36,9 @@
   ],
   "business_decisions": "Aprobación humana registrada en ADR-0008/0009",
   "artifact_sha256": {
-    "intent.md": "e8d7b2122248da85eca2a867b9faf28b8307f29a41efba086c6d0ef9be857b19",
-    "spec.md": "aba79c76ff6665663a2874097fa8c97e8c9190b40317a039572b32f863670ac1",
-    "plan.md": "58958a5157aa2735b0ed8fc6f625184a52e40c47bf41dc4a932a9ab7ac013a65",
+    "intent.md": "805c4dbf34ed923c16e5868aa8bba301bad4bb4bc66308cb5452cc394a251b96",
+    "spec.md": "185e33f22b6f9607efe6196fd43ae0b0a2fd8d928379c079813947db546f3599",
+    "plan.md": "7430241e33add2b76c35defefb7efd5f09bdefddcef77a5a8e7576ad543a477e",
     "docs/evidence/template.md": "c921dbd40972e31cc189b91e5eaa5b67c8dce6df883b61f28598922477130c7b",
     "docs/adr/0008-sdd-unknown-zone-and-semantic-oracle.md": "11f62b271c6c98d97a149cf5293b4ceeb70050466880c6cb9dcb099d5566e406",
     "docs/adr/0009-flyway-migrations.md": "1db16a85f47c6da548eb2a6d017f11d6b292885504e2eece1e601b6364835fd2",

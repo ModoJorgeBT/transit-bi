@@ -1,6 +1,6 @@
 {
   "result": "passed",
-  "verified_at_utc": "2026-12-02T06:26:32.605041+00:00",
+  "verified_at_utc": "2026-12-02T06:47:34.957979+00:00",
   "command": "python tests/integration/test_bi.py",
   "checks": [
     {
@@ -71,7 +71,7 @@
   "check_count": 16,
   "snapshot_id": "d0c49243-cb28-4253-867d-8f69161c1bdb",
   "analysis_id": "aa515bd9-82f0-4cba-9994-f557a81508e4",
-  "full_refresh_seconds": 1.3027676000492647,
+  "full_refresh_seconds": 1.3079948000377044,
   "metrics": {
     "snapshot_id": "d0c49243-cb28-4253-867d-8f69161c1bdb",
     "filters": {

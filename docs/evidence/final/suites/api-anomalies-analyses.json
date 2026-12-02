@@ -1,8 +1,8 @@
 {
   "result": "passed",
-  "database": "TransitBI_analysis_a062eaf8",
-  "snapshot_id": "3754dd20-f837-4aef-85c4-17f77d42c02e",
-  "analysis_id": "e62d139f-d3b0-49df-a1ca-1c1e51a81597",
+  "database": "TransitBI_analysis_31157367",
+  "snapshot_id": "60e9e451-a155-406a-b42e-8b03ce63b61a",
+  "analysis_id": "0262513e-904d-4eb9-8b99-d93daf28647c",
   "input_rows": 3031,
   "summary": {
     "normal": 88,
@@ -116,6 +116,38 @@
       "passed": true
     },
     {
+      "name": "budget_caps_provider_calls",
+      "passed": true
+    },
+    {
+      "name": "budget_overflow_is_pending",
+      "passed": true
+    },
+    {
+      "name": "initial_replay_does_not_expand_budget",
+      "passed": true
+    },
+    {
+      "name": "explicit_larger_test_budget_explains_remaining",
+      "passed": true
+    },
+    {
+      "name": "analysis_explanation_counts_follow_persisted_state",
+      "passed": true
+    },
+    {
+      "name": "failure_keeps_template_evidence",
+      "passed": true
+    },
+    {
+      "name": "invalid_failure_requires_explicit_retry",
+      "passed": true
+    },
+    {
+      "name": "failed_explanation_recovers_without_new_alerts",
+      "passed": true
+    },
+    {
       "name": "invalid_limit_cursor_422",
       "passed": true
     },
@@ -144,6 +176,42 @@
       "passed": true
     },
     {
+      "name": "explanation_enqueues_202",
+      "passed": true
+    },
+    {
+      "name": "explanation_reader_403",
+      "passed": true
+    },
+    {
+      "name": "explanation_missing_alert_404",
+      "passed": true
+    },
+    {
+      "name": "explanation_job_completes_on_provider_failure",
+      "passed": true
+    },
+    {
+      "name": "provider_failure_recorded_as_failed_row",
+      "passed": true
+    },
+    {
+      "name": "retry_enqueues_new_job_202",
+      "passed": true
+    },
+    {
+      "name": "same_key_reuses_job",
+      "passed": true
+    },
+    {
+      "name": "retry_job_completes",
+      "passed": true
+    },
+    {
+      "name": "retry_recovers_without_new_alert",
+      "passed": true
+    },
+    {
       "name": "failed_analysis_rolls_back_evaluations",
       "passed": true
     },
@@ -152,7 +220,7 @@
       "passed": true
     }
   ],
-  "check_count": 33,
+  "check_count": 50,
   "real_sql_server": true,
   "llm_called": false,
   "command": "python tests/integration/api/test_analyses.py",
