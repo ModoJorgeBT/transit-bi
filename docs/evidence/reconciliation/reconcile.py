@@ -345,7 +345,7 @@ def main():
         assert len(cells) == 7, cells[0]
         tid, objectives, requirements, description, deps, artifact, criterion = cells
         eids, verified, remaining, status = ASSESS.get(tid, ([], "Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.", description, "pendiente"))
-        task = dict(task_id=tid, status=status, owner="Codex" if status == "en_curso" else "", date=DATE, evidence=";".join(E[e][0] for e in eids), notes="Cierre técnico 5.1 verificado; ver límites y acta" if status == "terminada" else "Estado parcial; ver alcance y pendientes", verified_scope=verified, remaining_scope=remaining, verification_type=";".join(sorted({E[e][1] for e in eids})) or "inspección actual: sin evidencia funcional", objectives=objectives, requirements=requirements, dependencies=deps, expected_artifacts=artifact, acceptance_check=criterion)
+        task = dict(task_id=tid, status=status, owner="Codex" if status == "en_curso" else "", date=DATE, evidence=";".join(E[e][0] for e in eids), notes=("Ampliación multimes 5.2 verificada; ver T-086" if tid == "T-086" else "Cierre técnico 5.1 verificado; ver límites y acta") if status == "terminada" else "Estado parcial; ver alcance y pendientes", verified_scope=verified, remaining_scope=remaining, verification_type=";".join(sorted({E[e][1] for e in eids})) or "inspección actual: sin evidencia funcional", objectives=objectives, requirements=requirements, dependencies=deps, expected_artifacts=artifact, acceptance_check=criterion)
         task["_eids"] = eids
         tasks.append(task)
     assert len(tasks) == 86 and len({t['task_id'] for t in tasks}) == 86

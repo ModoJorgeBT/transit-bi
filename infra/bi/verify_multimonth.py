@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import sys
 import time
 from urllib.request import Request, urlopen
 
@@ -19,6 +20,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("period")
     args = parser.parse_args()
+    sys.path.insert(0, str(ROOT / "src"))
+    from ingestion.periods import validate_period
+
+    validate_period(args.period)
     values = dotenv_values(ROOT / ".env")
     output = ROOT / "docs/evidence/T-086"
     output.mkdir(exist_ok=True)
@@ -47,7 +52,12 @@ def main():
     before = baseline()
     filename = "yellow_tripdata_" + args.period + ".parquet"
     path = ROOT / "data/raw" / filename
-    digest = hashlib.file_digest(path.open("rb"), "sha256").hexdigest()
+
+    def source_hash():
+        with path.open("rb") as stream:
+            return hashlib.file_digest(stream, "sha256").hexdigest()
+
+    digest = source_hash()
     rows = pq.ParquetFile(path).metadata.num_rows
     body = {"service": "yellow", "period": args.period, "source_mode": "local", "local_filename": filename}
     key = "t086-real-" + args.period + "-v1"
@@ -73,7 +83,7 @@ def main():
     assert run["sha256"] == digest and quality["reconciled"]
     replay_status, replay = request("/ingestions", body, key)
     assert replay_status == 200 and replay["reused"] and replay["job_id"] == queued["job_id"]
-    assert digest == hashlib.file_digest(path.open("rb"), "sha256").hexdigest()
+    assert digest == source_hash()
     report = {
         "result": "passed",
         "verified_at_utc": datetime.now(timezone.utc).isoformat(),

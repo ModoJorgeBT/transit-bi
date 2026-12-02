@@ -162,6 +162,31 @@ def main():
             .fetchone()[0]
             == 1,
         )
+    analysis = request(
+        app,
+        "/api/v1/analyses",
+        method="POST",
+        body={"snapshot_id": snapshots["2032-12"], "ruleset_version": "anomaly-v1"},
+        token=operator,
+        key="analysis-future-month",
+    )
+    check("future_analysis_enqueued", analysis[0] == 202)
+    check("future_analysis_dispatched", base.worker.run_once(worker))
+    job = request(app, "/api/v1/jobs/" + analysis[1]["job_id"], token=reader)[1]
+    check("future_analysis_succeeded", job["state"] == "succeeded")
+    with closing(worker.connect()) as connection:
+        span = (
+            connection.cursor()
+            .execute(
+                "SELECT COUNT_BIG(*),MIN(bucket_start_local),MAX(bucket_start_local) FROM gold.FactAnomalyEvaluation WHERE analysis_id=?",
+                job["analysis_id"],
+            )
+            .fetchone()
+        )
+        check(
+            "detector_uses_snapshot_calendar",
+            tuple(span) == (31 * 24 * 3, datetime(2032, 12, 1), datetime(2032, 12, 31, 23)),
+        )
     report = {
         "result": "passed",
         "database": database,

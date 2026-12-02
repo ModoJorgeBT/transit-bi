@@ -7,7 +7,7 @@ La implementación recibe un período calendario `YYYY-MM`. Construye límites i
 ## Verificaciones
 
 - `python -m pytest tests/unit -q`: 350 aprobadas. Incluye febrero de años bisiestos/no bisiestos, límites de siglo, cambio de año, manifiesto, nombre y URL incompatibles.
-- `python tests/integration/test_multimonth.py`: SQL Server real, base aislada y datos sintéticos. 35 controles: enero 2024, febrero 2024 y diciembre 2032, fin de mes, idempotencia, caché por período, snapshots distintos, cursor y conflicto hash/período. Resultado: `integration.json`.
+- `python tests/integration/test_multimonth.py`: SQL Server real, base aislada y datos sintéticos. 39 controles: enero 2024, febrero 2024 y diciembre 2032, fin de mes, idempotencia, caché por período, snapshots distintos, cursor y conflicto hash/período; detector de diciembre 2032 con 2.232 evaluaciones y límites mensuales exactos. Resultado: `integration.json`.
 - `python infra/bi/verify_runtime.py`: imagen actual, 19 migraciones, servicios API/worker y persistencia de enero tras reinicio. Resultado: `runtime.json`. El informe original de la entrega 5.1 se conserva en `../final/runtime.json`.
 - `python infra/bi/verify_multimonth.py 2024-02`: carga explícita del archivo local, conciliación por run, hash antes/después, repetición de clave y comparación exacta de métricas/snapshot de enero. Resultado final: `real-month.json`.
 - `python tests/integration/test_browser_multimonth.py`: navegador Edge real, selección enero/febrero, límites bisiestos, datos reconciliados y retorno a enero. Resultado: `browser.json`, capturas estratégica y operativa.

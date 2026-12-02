@@ -1,0 +1,11 @@
+{
+  "result": "passed",
+  "command": "python -m pytest tests/unit -q --basetemp=.cache/multimonth-unit-3 --junitxml=.cache/multimonth-unit.xml --tb=short",
+  "tests": 350,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "timestamp": "2026-12-02T01:17:05.858370-06:00",
+  "junit_sha256": "0fcb138ec4dc06eb3cd2a769a50b6110d7acf7f3a77b10f85b2f5ea7825a5faf",
+  "note": "Executed against T-086 application implementation; source tests are committed. JUnit local cache excluded from Git."
+}

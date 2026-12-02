@@ -1,6 +1,6 @@
 {
   "result": "passed",
-  "database": "TransitBI_multimonth_f478dbc6",
+  "database": "TransitBI_multimonth_32064a4a",
   "real_sql_server": true,
   "command": "python tests/integration/test_multimonth.py",
   "checks": [
@@ -143,13 +143,29 @@
     {
       "name": "shared_zone_catalog_once",
       "passed": true
+    },
+    {
+      "name": "future_analysis_enqueued",
+      "passed": true
+    },
+    {
+      "name": "future_analysis_dispatched",
+      "passed": true
+    },
+    {
+      "name": "future_analysis_succeeded",
+      "passed": true
+    },
+    {
+      "name": "detector_uses_snapshot_calendar",
+      "passed": true
     }
   ],
-  "check_count": 35,
+  "check_count": 39,
   "snapshots": {
-    "2024-01": "702d86b6-ca35-4d1b-bcd8-cd933da2cfe4",
-    "2024-02": "963b9cc0-df12-4009-8730-2e5304f5bf9b",
-    "2032-12": "72b1517d-1d1b-45c5-81b9-f635c89fa10a"
+    "2024-01": "79a7d707-e835-4d78-aa92-c747fa0f8cdd",
+    "2024-02": "ea7b4428-28db-49bc-8d44-de9e2c881b10",
+    "2032-12": "5f16d88f-40e6-450d-8f37-5927254815f7"
   },
   "new_provider_calls": 0
 }
