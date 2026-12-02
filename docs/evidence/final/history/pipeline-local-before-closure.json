@@ -1,0 +1,327 @@
+{
+  "result": "passed",
+  "database": "TransitBI_pipeline_92f27352",
+  "checks": [
+    {
+      "name": "same_hash_reuses_uuid",
+      "passed": true
+    },
+    {
+      "name": "different_hash_period_conflict",
+      "passed": true
+    },
+    {
+      "name": "interruption_checkpoint",
+      "passed": true
+    },
+    {
+      "name": "resume_no_duplicate",
+      "passed": true
+    },
+    {
+      "name": "repeated_load_idempotent",
+      "passed": true
+    },
+    {
+      "name": "five_percent_publishes",
+      "passed": true
+    },
+    {
+      "name": "quality_fact_all_rows",
+      "passed": true
+    },
+    {
+      "name": "quality_missing_date_stays_absent",
+      "passed": true
+    },
+    {
+      "name": "quality_both_zones",
+      "passed": true
+    },
+    {
+      "name": "duplicates_warn_both_rows",
+      "passed": true
+    },
+    {
+      "name": "source_code_fraction_preserved",
+      "passed": true
+    },
+    {
+      "name": "canonical_fraction_not_rounded",
+      "passed": true
+    },
+    {
+      "name": "negative_small_component_flag_survives_rounding",
+      "passed": true
+    },
+    {
+      "name": "observed_rows_count_distinct_records",
+      "passed": true
+    },
+    {
+      "name": "cross_month_date_exists",
+      "passed": true
+    },
+    {
+      "name": "result_reuse",
+      "passed": true
+    },
+    {
+      "name": "failure_after_gold_delete_rolled_back",
+      "passed": true
+    },
+    {
+      "name": "previous_gold_values_preserved",
+      "passed": true
+    },
+    {
+      "name": "previous_snapshot_active",
+      "passed": true
+    },
+    {
+      "name": "reprocess_without_bronze_silver_delete",
+      "passed": true
+    },
+    {
+      "name": "exactly_one_active_snapshot",
+      "passed": true
+    },
+    {
+      "name": "over_five_percent_sql_gate",
+      "passed": true
+    },
+    {
+      "name": "failed_gate_diagnostic_persisted",
+      "passed": true
+    },
+    {
+      "name": "failed_gate_no_publication",
+      "passed": true
+    },
+    {
+      "name": "failed_gate_preserves_previous_publication",
+      "passed": true
+    },
+    {
+      "name": "all_bronze_rows_preserved",
+      "passed": true
+    },
+    {
+      "name": "job_idempotency_reuses",
+      "passed": true
+    },
+    {
+      "name": "job_body_conflict",
+      "passed": true
+    },
+    {
+      "name": "two_consumers_one_claim",
+      "passed": true
+    },
+    {
+      "name": "heartbeat_extends_lease_120_seconds",
+      "passed": true
+    },
+    {
+      "name": "unexpired_lease_not_reclaimed",
+      "passed": true
+    },
+    {
+      "name": "expired_lease_recovered",
+      "passed": true
+    },
+    {
+      "name": "third_attempt_claimed",
+      "passed": true
+    },
+    {
+      "name": "maximum_three_attempts",
+      "passed": true
+    },
+    {
+      "name": "worker_dispatches_persistent_job",
+      "passed": true
+    },
+    {
+      "name": "worker_success_persisted",
+      "passed": true
+    },
+    {
+      "name": "late_conflict_persisted_as_failed",
+      "passed": true
+    },
+    {
+      "name": "worker_executes_entire_ingestion",
+      "passed": true
+    },
+    {
+      "name": "worker_full_pipeline_succeeded",
+      "passed": true
+    },
+    {
+      "name": "worker_loads_versioned_zones",
+      "passed": true
+    },
+    {
+      "name": "worker_publishes_correct_gold",
+      "passed": true
+    },
+    {
+      "name": "worker_publishes_all_quality",
+      "passed": true
+    },
+    {
+      "name": "worker_source_provenance_local",
+      "passed": true
+    },
+    {
+      "name": "worker_detects_actual_source_hash_conflict",
+      "passed": true
+    },
+    {
+      "name": "source_conflict_does_not_publish",
+      "passed": true
+    }
+  ],
+  "check_count": 45,
+  "real_sql_server": true,
+  "real_warehouse_modified": false,
+  "commands": [
+    "python .cache/setup-pipeline.py",
+    "python tests/integration/validate_pipeline.py"
+  ],
+  "source_manifest": {
+    "manifest_version": "source-manifest-v1",
+    "data_contract_version": "yellow-2024-v1",
+    "spec_version": "5.0.0",
+    "source_file_id": "7caf00a0-a132-423c-8f43-969d03c427d7",
+    "source_type": "yellow_trips",
+    "service": "yellow",
+    "period": "2024-01",
+    "file_name": "synthetic.parquet",
+    "source_mode": "local",
+    "provenance": "local_unverified",
+    "source_url": null,
+    "bytes": 6476,
+    "sha256": "d0e15aae265df24d0c7d5af4d5e8ee6d0f70728ed80f762980c42f26fdb08f71",
+    "acquired_at_utc": "2026-12-02T02:03:53.540447Z",
+    "expected_rows": 20,
+    "physical_schema": [
+      {
+        "name": "VendorID",
+        "arrow_type": "double",
+        "nullable": true
+      },
+      {
+        "name": "tpep_pickup_datetime",
+        "arrow_type": "timestamp[us]",
+        "nullable": true
+      },
+      {
+        "name": "tpep_dropoff_datetime",
+        "arrow_type": "timestamp[us]",
+        "nullable": true
+      },
+      {
+        "name": "passenger_count",
+        "arrow_type": "double",
+        "nullable": true
+      },
+      {
+        "name": "trip_distance",
+        "arrow_type": "double",
+        "nullable": true
+      },
+      {
+        "name": "RatecodeID",
+        "arrow_type": "int64",
+        "nullable": true
+      },
+      {
+        "name": "store_and_fwd_flag",
+        "arrow_type": "string",
+        "nullable": true
+      },
+      {
+        "name": "PULocationID",
+        "arrow_type": "int64",
+        "nullable": true
+      },
+      {
+        "name": "DOLocationID",
+        "arrow_type": "int64",
+        "nullable": true
+      },
+      {
+        "name": "payment_type",
+        "arrow_type": "int64",
+        "nullable": true
+      },
+      {
+        "name": "fare_amount",
+        "arrow_type": "double",
+        "nullable": true
+      },
+      {
+        "name": "extra",
+        "arrow_type": "double",
+        "nullable": true
+      },
+      {
+        "name": "mta_tax",
+        "arrow_type": "double",
+        "nullable": true
+      },
+      {
+        "name": "tip_amount",
+        "arrow_type": "double",
+        "nullable": true
+      },
+      {
+        "name": "tolls_amount",
+        "arrow_type": "double",
+        "nullable": true
+      },
+      {
+        "name": "improvement_surcharge",
+        "arrow_type": "double",
+        "nullable": true
+      },
+      {
+        "name": "total_amount",
+        "arrow_type": "double",
+        "nullable": true
+      },
+      {
+        "name": "congestion_surcharge",
+        "arrow_type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Airport_fee",
+        "arrow_type": "double",
+        "nullable": true
+      }
+    ]
+  },
+  "checkpoint": {
+    "file_id": 1,
+    "rows": 20,
+    "maximum_batch_rows": 3,
+    "batches": 6,
+    "resumed_from": 3
+  },
+  "publication": {
+    "run_id": "a6d97f3b-20a8-4d8c-9e99-92e8dda675a5",
+    "snapshot_id": "a50de346-4c98-4e71-967f-83bedb60d681",
+    "reused": false,
+    "received": 20,
+    "accepted": 19,
+    "rejected": 1,
+    "observed": 16,
+    "maximum_batch_rows": 3,
+    "amount_checks_unavailable": 4,
+    "passed": true,
+    "error_code": null
+  }
+}

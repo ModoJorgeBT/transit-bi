@@ -1,6 +1,6 @@
 # Desglose conciliado por tarea
 
-Corte documental: 2026-12-01. Plan 5.0.7; contrato spec.md 5.0.0. 85 tareas: 7 en curso, 17 pendientes, 0 bloqueada y 61 terminadas. No es un porcentaje de avance del MVP.
+Corte documental: 2026-12-02. Plan 5.1.0; contrato spec.md 5.1.0. 85 tareas: 0 en curso, 0 pendientes, 0 bloqueada y 85 terminadas. No es un porcentaje de avance del MVP.
 
 Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas por requisito/tarea/prueba prevista en [traceability.csv](traceability.csv). Evidencias históricas inspeccionadas; las suites SQL/Power BI/IA no se reejecutaron en esta conciliación.
 
@@ -616,242 +616,242 @@ Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas po
 - **Artefactos previstos:** `src/api/routes/data.py`, `tests/integration/api/test_analyses.py`. Su existencia aislada no prueba funcionamiento.
 - **Evidencia disponible:** [C61](evidence/T-061/validation.json) — SQL real/ASGI/worker y unitarias. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-062 — pendiente
+## T-062 — terminada
 
 - **Objetivos / requisitos:** OB-007; IA-001, IA-003 a IA-005, SEG-007.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Construir paquete mínimo de evidencia y modelo estricto de salida, con lista de referencias permitidas.
+- **Verificado o inspeccionado:** Paquete mínimo, esquema estricto, límites y referencias inventadas rechazadas; pruebas previas y revisión de las siete respuestas persistidas.
+- **Falta:** Ninguno para el alcance de entrega acordado. No se envían originales ni secretos.
 - **Criterio de salida contractual:** Paquete sin filas completas/secretos; límites de textos y claves extra comprobados; referencia inventada rechazada.
 - **Dependencias:** T-059, T-008. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `src/ai_agent/evidence.py`, `ai_agent/schemas.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Evidencia disponible:** [C62](evidence/T-062/validation.json) — SQL/CI/UI/DAX real; simulated AI tests and persisted real AI. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-063 — pendiente
+## T-063 — terminada
 
 - **Objetivos / requisitos:** OB-007; IA-002 a IA-005, SDD-005.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Crear prompt español versionado y validador; separar prosa de cifras deterministas y tratar textos de datos como contenido.
+- **Verificado o inspeccionado:** Prompt español versionado, tratamiento de texto como datos, validación de prosa y referencias; salidas reales cotejadas con sus números deterministas.
+- **Falta:** Ninguno para el alcance de entrega acordado. Hipótesis no equivalen a causas confirmadas.
 - **Criterio de salida contractual:** Casos de instrucciones en nombre de zona no otorgan herramientas ni cambian severidad/evidencia; salida inválida no se publica como válida.
-- **Dependencias:** T-062. **Sin cierre:** T-062.
+- **Dependencias:** T-062. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `src/ai_agent/prompts/v1.txt`, `ai_agent/validation.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Evidencia disponible:** [C63](evidence/T-063/validation.json) — SQL/CI/UI/DAX real; simulated AI tests and persisted real AI. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-064 — pendiente
+## T-064 — terminada
 
 - **Objetivos / requisitos:** OB-007, OB-008; DEC-003, IA-006, SEG-001, SEG-007.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Seleccionar proveedor/modelo, registrar model_config_id, costos y límites y documentar variables secretas necesarias.
+- **Verificado o inspeccionado:** Azure Responses con modelo/configuración registrados, credenciales por entorno y límites; integración real histórica preservada.
+- **Falta:** Ninguno para el alcance de entrega acordado. Tarifa histórica aproximada, sin garantizar precio futuro; clave no rotada por decisión expresa.
 - **Criterio de salida contractual:** Configuración registrada sin credenciales; presupuesto y límites comprobables; si falta acceso, integración real queda bloqueada y explícita.
-- **Dependencias:** T-023, T-062. **Sin cierre:** T-062.
+- **Dependencias:** T-023, T-062. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `infra/docker/config/models.json`, `docs/ai-provider.md`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Evidencia disponible:** [C64](evidence/T-064/validation.json) — SQL/CI/UI/DAX real; simulated AI tests and persisted real AI. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-065 — pendiente
+## T-065 — terminada
 
 - **Objetivos / requisitos:** OB-007; IA-006, IA-008 a IA-009, RNF-007.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Implementar adaptador de proveedor y simulado, timeout, validación de respuesta, reintentos y telemetría de uso.
+- **Verificado o inspeccionado:** Adaptador y proveedor simulado, errores transitorios/autenticación, timeout/contexto/salida y esquema estricto; 330 unitarias de CI y siete respuestas reales ya existentes.
+- **Falta:** Ninguno para el alcance de entrega acordado. No se efectuaron llamadas nuevas en este cierre.
 - **Criterio de salida contractual:** Hasta tres intentos solo para errores transitorios; 30 s de timeout, 800 tokens y 6 000 caracteres verificados; auth inválida no entra en bucle.
-- **Dependencias:** T-063, T-064, T-024. **Sin cierre:** T-063;T-064.
+- **Dependencias:** T-063, T-064, T-024. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `src/ai_agent/providers.py`, `tests/unit/test_ai_provider.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Evidencia disponible:** [C65](evidence/T-065/validation.json) — SQL/CI/UI/DAX real; simulated AI tests and persisted real AI. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-066 — pendiente
+## T-066 — terminada
 
 - **Objetivos / requisitos:** OB-007; IA-007 a IA-010, RNF-007, DAT-021, PR-010.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Implementar presupuesto de 20 explicaciones, orden estable, caché por versiones/paquete, estados y fallback identificado como template.
+- **Verificado o inspeccionado:** SQL real: 21 alertas sintéticas, 20 explicaciones iniciales y una pending_budget; orden prioritario estable; replay sin llamadas, caché sin duplicados y petición individual explícita. Contexto inválido y uso de respuestas rechazadas auditables.
+- **Falta:** Ninguno para el alcance de entrega acordado. El proveedor del test es simulado y no acredita disponibilidad actual de Azure.
 - **Criterio de salida contractual:** Alerta 21 queda pending_budget; fallo conserva evidencia; reejecución no cobra ni persiste una explicación válida duplicada.
-- **Dependencias:** T-021, T-059, T-065. **Sin cierre:** T-065.
+- **Dependencias:** T-021, T-059, T-065. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `src/ai_agent/service.py`, `tests/integration/test_explanations.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Evidencia disponible:** [C66](evidence/T-066/validation.json) — SQL/CI/UI/DAX real; simulated AI tests and persisted real AI. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-067 — pendiente
+## T-067 — terminada
 
 - **Objetivos / requisitos:** OB-007; RF-010, API-003, API-006, API-019, PR-006.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Implementar POST de explicación individual y completar contratos API del agente.
+- **Verificado o inspeccionado:** POST de explicación estricto con prompt/modelo registrados, permisos, idempotencia, trabajo/worker y recuperación explícita; probado en SQL real y documentado en OpenAPI.
+- **Falta:** Ninguno para el alcance de entrega acordado. No se crean explicaciones por consultar el dashboard.
 - **Criterio de salida contractual:** Reintenta una fallida sin crear nueva anomalía; idempotencia y permisos verificados; OpenAPI actualizado con análisis/alertas/IA.
-- **Dependencias:** T-028, T-061, T-066. **Sin cierre:** T-066.
+- **Dependencias:** T-028, T-061, T-066. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `src/api/routes/explanations.py`, `tests/integration/api/test_explanations.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Evidencia disponible:** [C67](evidence/T-067/validation.json) — SQL/CI/UI/DAX real; simulated AI tests and persisted real AI. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-068 — pendiente
+## T-068 — terminada
 
 - **Objetivos / requisitos:** OB-007; IA-011, PR-011, CA-008.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Ejecutar integración controlada con proveedor real y revisar cinco explicaciones de las tres reglas, incluyendo alza y caída.
+- **Verificado o inspeccionado:** Siete explicaciones reales persistidas, seis combinaciones regla/dirección, cotejo SQL/esquema/referencias; tres reglas y alza/caída cubiertas sin repetir llamadas.
+- **Falta:** Ninguno para el alcance de entrega acordado. Once intentos históricos; cuatro fallidos con uso incompleto y costo real potencialmente mayor al registrado. Autorizaciones excedidas históricas documentadas; no se reescriben.
 - **Criterio de salida contractual:** Cinco casos cotejados con evidencia y checklist semántico; fixtures permitidos pero proveedor real obligatorio; registrar costo/modelo/prompt.
-- **Dependencias:** T-059, T-064 a T-067. **Sin cierre:** T-064;T-065;T-066;T-067.
+- **Dependencias:** T-059, T-064 a T-067. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `docs/ai-review.md`, manifiestos de explicaciones reales. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Evidencia disponible:** [C68](evidence/T-068/validation.json) — SQL/CI/UI/DAX real; simulated AI tests and persisted real AI. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-069 — en_curso
+## T-069 — terminada
 
 - **Objetivos / requisitos:** OB-005; DEC-006, ARQ-008, SEG-002.
-- **Verificado o inspeccionado:** Cuenta SELECT dedicada y conexión nativa Desktop confirmada por el usuario: Navegador y tablas visibles con TCP explícito.
-- **Falta:** Documentar entorno/formato nativo entregable y refresh; guardar proyecto real y completar dependencias. Ver tablas no acredita importación ni modelo.
+- **Verificado o inspeccionado:** HTML principal autorizado; Desktop y motor DAX disponibles; cuenta Power BI SELECT sin DML/db_owner; entorno y refresh documentados.
+- **Falta:** Ninguno para el alcance de entrega acordado. PBIP nativo no forma parte de esta entrega visual; ADR-0013.
 - **Criterio de salida contractual:** Prueba de conexión Gold sin DDL/DML y ubicación del archivo de proyecto acordada; licencia o ausencia de app registradas como impedimento.
 - **Dependencias:** T-012, T-014, T-046. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `powerbi/README.md`, `docs/powerbi-environment.md`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia disponible:** [P](environment/powerbi-connection.json) — histórica SQL real; [PU](environment/powerbi-tcp-diagnostic.json) — confirmación humana y diagnóstico TCP. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
+- **Evidencia disponible:** [C69](evidence/T-069/validation.json) — SQL/CI/UI/DAX real; simulated AI tests and persisted real AI. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-070 — pendiente
+## T-070 — terminada
 
 - **Objetivos / requisitos:** OB-003, OB-005; BI-001 a BI-003, DW-016.
-- **Verificado o inspeccionado:** Inspección documental: descriptor PBIP con artifacts vacío; no hay modelo nativo ni consultas/relaciones verificadas.
-- **Falta:** Crear modelo y Power Query con SnapshotId/AnalysisId compatibles, roles geográficos y relaciones 1:*; probar refresh. El placeholder no es una implementación.
-- **Criterio de salida contractual:** Inspección de relaciones y refresh consistente; todos los hechos usan el mismo snapshot y análisis compatible, sin relaciones hecho-hecho.
-- **Dependencias:** T-069, T-046, T-059. **Sin cierre:** T-069.
-- **Artefactos previstos:** `powerbi/transit-bi.pbip` o proyecto equivalente, `powerbi/queries/`, `powerbi/model/`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Verificado o inspeccionado:** Modelo BIM interpretado por TOM: diez tablas/catorce relaciones unidireccionales; consultas M con snapshot/análisis coherentes y refresh HTML/API real conciliado.
+- **Falta:** Ninguno para el alcance de entrega acordado. No se afirma apertura/refresh de un reporte PBIP vacío.
+- **Criterio de salida contractual:** Inspección de relaciones y refresh HTML/API consistente (ADR-0013); todos los hechos usan el mismo snapshot y análisis compatible, sin relaciones hecho-hecho.
+- **Dependencias:** T-069, T-046, T-059. **Sin cierre:** Ninguna.
+- **Artefactos previstos:** `powerbi/model/model.bim`, `powerbi/queries/`, `src/api/routes/bi.py`. Su existencia aislada no prueba funcionamiento.
+- **Evidencia disponible:** [C70](evidence/T-070/validation.json) — SQL/CI/UI/DAX real; simulated AI tests and persisted real AI. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-071 — pendiente
+## T-071 — terminada
 
 - **Objetivos / requisitos:** OB-004, OB-005; BI-004 a BI-007.
-- **Verificado o inspeccionado:** Inspección documental: medidas.dax importado del ZIP contiene fórmulas iniciales sin prueba en Desktop ni poblaciones completas del contrato.
-- **Falta:** Implementar medidas core.dax en modelo real, filtros de elegibilidad, cobertura de calidad y oráculo/población vacía. La suma firmada del borrador no sustituye BI-005.
+- **Verificado o inspeccionado:** Medidas core ejecutadas en motor DAX nativo con oráculo PR-015 y población vacía; conteos/poblaciones/importes y promedios conciliados con SQL/API.
+- **Falta:** Ninguno para el alcance de entrega acordado. PR-015 es fixture semántico aislado; Silver conserva su rechazo de distancia NULL.
 - **Criterio de salida contractual:** Oráculo y población vacía dan resultados del spec; importes no elegibles no cambian el conteo de viajes aceptados.
-- **Dependencias:** T-070, T-047. **Sin cierre:** T-070.
+- **Dependencias:** T-070, T-047. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `powerbi/measures/core.dax` y medidas en el modelo. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Evidencia disponible:** [C71](evidence/T-071/validation.json) — SQL/CI/UI/DAX real; simulated AI tests and persisted real AI. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-072 — pendiente
+## T-072 — terminada
 
 - **Objetivos / requisitos:** OB-004, OB-005; BI-008 a BI-010.
-- **Verificado o inspeccionado:** Inspección documental: el borrador medidas.dax incluye una razón sobre todos los registros; no acredita BI-008.
-- **Falta:** Implementar cociente con su población, participaciones y propinas tarjeta; validar SQL/DAX, ALLSELECTED y filtros. No cambiar fórmulas contractuales para aceptar el borrador.
+- **Verificado o inspeccionado:** Razón de sumas, participaciones por contexto, distancia cero y propinas tarjeta comprobadas entre medidas nativas y oráculos SQL/API.
+- **Falta:** Ninguno para el alcance de entrega acordado. Las propinas en efectivo no están cubiertas; USD no representa utilidad.
 - **Criterio de salida contractual:** Distancia cero excluida solo del cociente correspondiente; filtros seleccionados definen participaciones; no atribuir propinas en efectivo.
-- **Dependencias:** T-070, T-047. **Sin cierre:** T-070.
+- **Dependencias:** T-070, T-047. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `powerbi/measures/ratios.dax` y medidas en el modelo. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Evidencia disponible:** [C72](evidence/T-072/validation.json) — SQL/CI/UI/DAX real; simulated AI tests and persisted real AI. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-073 — pendiente
+## T-073 — terminada
 
 - **Objetivos / requisitos:** OB-005, OB-007; BI-003, BI-011, IA-012.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Crear medidas de alertas y consulta de explicación única por alerta.
+- **Verificado o inspeccionado:** Dos medidas de alertas verificadas en DAX, vista única por alerta con explicación válida preferida y presentación HTML completa de IA/plantilla.
+- **Falta:** Ninguno para el alcance de entrega acordado. Los intentos de explicación no multiplican alertas; filtros de destino/pago no se aplican a ellas.
 - **Criterio de salida contractual:** Conteo SQL coincide pese a varios intentos IA; controles de filtros solo incluyen dimensiones compatibles con alertas.
-- **Dependencias:** T-070, T-061, T-066. **Sin cierre:** T-066;T-070.
+- **Dependencias:** T-070, T-061, T-066. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `powerbi/measures/alerts.dax`, consultas de FactAlert. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Evidencia disponible:** [C73](evidence/T-073/validation.json) — SQL/CI/UI/DAX real; simulated AI tests and persisted real AI. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-074 — pendiente
+## T-074 — terminada
 
 - **Objetivos / requisitos:** OB-005; BI-012, BI-014.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Construir dashboard estratégico: KPIs, tendencia, hora, rankings de zonas/origen-destino, pagos y propinas.
+- **Verificado o inspeccionado:** Dashboard estratégico real: seis KPIs, tendencia/hora, rankings origen/destino/rutas, pagos/propinas, filtros y exportación; escritorio/móvil revisados con Edge.
+- **Falta:** Ninguno para el alcance de entrega acordado. Entrega HTML conforme a la autorización; no se presenta un PBIP como terminado.
 - **Criterio de salida contractual:** Visuales responden a fecha y ambas zonas; unidades, snapshot, fecha de publicación y límites visibles; no se exige mapa.
-- **Dependencias:** T-071, T-072. **Sin cierre:** T-071;T-072.
-- **Artefactos previstos:** Página estratégica de `powerbi/transit-bi.pbip` o equivalente. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Dependencias:** T-071, T-072. **Sin cierre:** Ninguna.
+- **Artefactos previstos:** Página estratégica HTML y medidas/modelo conservados. Su existencia aislada no prueba funcionamiento.
+- **Evidencia disponible:** [C74](evidence/T-074/validation.json) — SQL/CI/UI/DAX real; simulated AI tests and persisted real AI. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-075 — pendiente
+## T-075 — terminada
 
 - **Objetivos / requisitos:** OB-005, OB-007; BI-013 a BI-014, AN-014.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Construir dashboard operativo: matriz día/hora, zonas, calidad y alertas con estados de evaluación/explicación.
+- **Verificado o inspeccionado:** Dashboard operativo con matriz día/hora, calidad global diferenciada, alertas por regla/severidad/estado y detalle real de hipótesis/comprobaciones/limitaciones.
+- **Falta:** Ninguno para el alcance de entrega acordado. La referencia insuficiente se muestra como no evaluable y no como ausencia de anomalía.
 - **Criterio de salida contractual:** Calidad no aparenta responder a filtros incompatibles; normales/no evaluables y fallos IA distinguibles; detalle de evidencia consultable.
-- **Dependencias:** T-071, T-073. **Sin cierre:** T-071;T-073.
-- **Artefactos previstos:** Página operativa del archivo Power BI, consultas de calidad por regla. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Dependencias:** T-071, T-073. **Sin cierre:** Ninguna.
+- **Artefactos previstos:** Página operativa HTML, consultas de calidad por regla. Su existencia aislada no prueba funcionamiento.
+- **Evidencia disponible:** [C75](evidence/T-075/validation.json) — SQL/CI/UI/DAX real; simulated AI tests and persisted real AI. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-076 — pendiente
+## T-076 — terminada
 
 - **Objetivos / requisitos:** OB-004, OB-005; PR-007, PR-015 a PR-016, BI-001 a BI-014.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Conciliar cada medida Power BI con API/SQL sobre fixtures y filtros de fecha, origen y destino; exportar resultados.
+- **Verificado o inspeccionado:** Diecisiete medidas DAX nativas, dieciséis controles SQL/refresh y revisión de navegador, fechas y ambas zonas; tolerancias y vacío conciliados.
+- **Falta:** Ninguno para el alcance de entrega acordado. Se reutiliza la prueba DAX existente; no se simula un refresh PBIP.
 - **Criterio de salida contractual:** Conteos exactos y tolerancias PR-016 cumplidas; sumas, denominadores y relaciones comprobados, no solo capturas de tarjetas.
-- **Dependencias:** T-051, T-074, T-075, T-047. **Sin cierre:** T-074;T-075.
+- **Dependencias:** T-051, T-074, T-075, T-047. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `docs/powerbi-validation.md`, exportaciones/capturas sanitizadas. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Evidencia disponible:** [C76](evidence/T-076/validation.json) — SQL/CI/UI/DAX real; simulated AI tests and persisted real AI. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-077 — en_curso
+## T-077 — terminada
 
 - **Objetivos / requisitos:** OB-002, OB-003, OB-008; PR-001 a PR-004, PR-006, DW-001 a DW-018.
-- **Verificado o inspeccionado:** Suites locales reales y sintéticas de warehouse con integridad, trazabilidad y vistas ejecutadas; hashes del código comparados.
-- **Falta:** Suite unificada desde vacío con migraciones/CI, QualityIssue/snapshots, límites 5 %/>5 % y todos los contratos API.
+- **Verificado o inspeccionado:** CI vigente con SQL Server desde bases vacías, dieciocho migraciones, restricciones/FKs, compuerta 5 %/>5 % y contratos API completos incluido explicación simulada.
+- **Falta:** Ninguno para el alcance de entrega acordado. SQLite y mocks no acreditan las comprobaciones SQL.
 - **Criterio de salida contractual:** Suites corren desde una DB vacía en SQL Server; cubren 5 %/>5 % y todos los endpoints; no certifican SQL usando SQLite.
-- **Dependencias:** T-052, T-059, T-060, T-061, T-067. **Sin cierre:** T-067.
+- **Dependencias:** T-052, T-059, T-060, T-061, T-067. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `tests/integration/test_warehouse.py`, `tests/integration/api/`, fixtures SQL. Su existencia aislada no prueba funcionamiento.
-- **Evidencia disponible:** [B](evidence/bronze/validation.json) — histórica SQL real; [S](evidence/silver/validation.json) — histórica SQL real; [ST](evidence/silver/rule-tests.json) — histórica SQL sintética; [G](evidence/gold/validation.json) — histórica SQL real; [GT](evidence/gold/rule-tests.json) — histórica SQL sintética; [V](evidence/views/validation.json) — histórica SQL real; [VT](evidence/views/control-tests.json) — histórica SQL sintética. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
+- **Evidencia disponible:** [C77](evidence/T-077/validation.json) — SQL/CI/UI/DAX real; simulated AI tests and persisted real AI. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-078 — en_curso
+## T-078 — terminada
 
 - **Objetivos / requisitos:** OB-001, OB-006, OB-008; PR-002, PR-005, PR-009, RNF-003, ARQ-006 a ARQ-007.
-- **Verificado o inspeccionado:** Reingesta Bronze y reconstrucción Gold secuenciales; rollback local ante fallo inyectado verificados.
-- **Falta:** Concurrencia, caída/lease del worker, máximo de intentos y reanálisis sin alertas duplicadas; snapshots previos disponibles en la plataforma.
+- **Verificado o inspeccionado:** Concurrencia, claim/lease/heartbeat, máximo de intentos, checkpoint/replay, rollback y reanálisis reproducibles en suites reales; publicación conservada al fallar.
+- **Falta:** Ninguno para el alcance de entrega acordado. Se reutilizan suites verdes y la recuperación mensual histórica; no se interrumpen datos originales nuevamente.
 - **Criterio de salida contractual:** Lease recuperado, máximo de intentos respetado, mismos conteos y alertas y snapshot anterior disponible ante fallo.
-- **Dependencias:** T-048, T-060, T-077. **Sin cierre:** T-077.
+- **Dependencias:** T-048, T-060, T-077. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `tests/integration/test_recovery.py`, `tests/integration/test_idempotency.py`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia disponible:** [B](evidence/bronze/validation.json) — histórica SQL real; [G](evidence/gold/validation.json) — histórica SQL real; [GT](evidence/gold/rule-tests.json) — histórica SQL sintética. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
+- **Evidencia disponible:** [C78](evidence/T-078/validation.json) — SQL/CI/UI/DAX real; simulated AI tests and persisted real AI. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-079 — en_curso
+## T-079 — terminada
 
 - **Objetivos / requisitos:** OB-008; PR-012, SEG-001 a SEG-010, RNF-001.
-- **Verificado o inspeccionado:** Comprobaciones acotadas de permisos ETL/Power BI, cifrado local y ausencia de administración en las conexiones probadas.
-- **Falta:** Suite de seguridad completa: rutas/redirects, tokens, SQL injection, límites, sanitización, contexto IA y escaneo de secretos Git/imágenes; permisos no prueban esos controles.
+- **Verificado o inspeccionado:** CI/local sin secretos, control positivo activo, permisos/auth/rutas/SQL/límites y pruebas de contexto/prosa; consulta de dashboards sin llamadas ni exposición de tokens.
+- **Falta:** Ninguno para el alcance de entrega acordado. Clave reportada expuesta en chat: riesgo aceptado, no remediado. Excepción exacta solo para clave sintética histórica de test.
 - **Criterio de salida contractual:** Ataques de prueba rechazados y límites aplicados; ningún token/secret en Git, imagen, logs o reportes.
-- **Dependencias:** T-031, T-052, T-067, T-065, T-014, T-024. **Sin cierre:** T-065;T-067.
+- **Dependencias:** T-031, T-052, T-067, T-065, T-014, T-024. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `tests/integration/security/`, `docs/security-validation.md`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia disponible:** [P](environment/powerbi-connection.json) — histórica SQL real; [SQL](environment/sql-connection-validation.json) — histórica SQL real; [B](evidence/bronze/validation.json) — histórica SQL real; [S](evidence/silver/validation.json) — histórica SQL real; [G](evidence/gold/validation.json) — histórica SQL real. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
+- **Evidencia disponible:** [C79](evidence/T-079/validation.json) — SQL/CI/UI/DAX real; simulated AI tests and persisted real AI. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-080 — pendiente
+## T-080 — terminada
 
 - **Objetivos / requisitos:** OB-008; RNF-006, PR-014, SDD-005.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Completar GitHub Actions con lint, contratos, unitarias, integración SQL, migraciones, build y secretos; publicar artefactos sanitizados.
+- **Verificado o inspeccionado:** GitHub Actions verde: lint/330 unitarias/secretos/build; SQL Server real, migraciones, 21 alertas simuladas, backup/restore e imagen de aplicación.
+- **Falta:** Ninguno para el alcance de entrega acordado. El job SQL no declara pruebas de UI/DAX manuales ni llamadas reales de proveedor.
 - **Criterio de salida contractual:** Pipeline completo verde en GitHub con proveedor simulado y datos sintéticos; IA real y Power BI manual no se declaran cubiertos por CI.
-- **Dependencias:** T-006, T-077, T-078, T-079. **Sin cierre:** T-077;T-078;T-079.
+- **Dependencias:** T-006, T-077, T-078, T-079. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `.github/workflows/ci.yml`, scripts de CI. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Evidencia disponible:** [C80](evidence/T-080/validation.json) — SQL/CI/UI/DAX real; simulated AI tests and persisted real AI. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-081 — en_curso
+## T-081 — terminada
 
 - **Objetivos / requisitos:** OB-008; RNF-002, SEG-009.
-- **Verificado o inspeccionado:** Guías locales contienen comandos de entorno y preservación del volumen; solo alcance documental/arranque histórico.
-- **Falta:** Runbook completo de migraciones, recuperación y backups; restauración sobre base aislada y reproducción por otra ejecución con trazabilidad.
+- **Verificado o inspeccionado:** Runbook actualizado y restauración real a una base nueva con COPY_ONLY/CHECKSUM, DBCC CHECKDB e inventario/snapshots idénticos.
+- **Falta:** Ninguno para el alcance de entrega acordado. La prueba restaura un fixture, nunca sobrescribe TransitBI; backups no se versionan.
 - **Criterio de salida contractual:** Otra ejecución sigue pasos y restaura sin perder trazabilidad; no hay reset destructivo en arranque; originales preservados.
-- **Dependencias:** T-022, T-045, T-067. **Sin cierre:** T-067.
+- **Dependencias:** T-022, T-045, T-067. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `README.md`, `docs/runbook.md`, procedimiento/script de backup. Su existencia aislada no prueba funcionamiento.
-- **Evidencia disponible:** [SQL](environment/sql-connection-validation.json) — histórica SQL real. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
+- **Evidencia disponible:** [C81](evidence/T-081/validation.json) — SQL/CI/UI/DAX real; simulated AI tests and persisted real AI. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-082 — en_curso
+## T-082 — terminada
 
 - **Objetivos / requisitos:** OB-001 a OB-006, OB-008; PR-013, RNF-004 a RNF-005, RNF-008, DEC-004.
-- **Verificado o inspeccionado:** Archivo completo procesado; métricas históricas de duración de carga/transformación y conciliación disponibles.
-- **Falta:** Benchmark completo CPU/RAM/disco/pico de memoria por etapa, adquisición oficial contrastada y flujo de publicación/análisis/API; métricas parciales no son RNF-008 completo.
+- **Verificado o inspeccionado:** Mes original completo ingerido/publicado, descarga oficial contrastada; 580320 evaluaciones persistidas reproducidas; tiempo/RSS/CPU/RAM/disco registrados y originales conservados.
+- **Falta:** Ninguno para el alcance de entrega acordado. La medición de referencia de solo lectura se separa de la persistencia original; RSS es máximo muestreado.
 - **Criterio de salida contractual:** Mes completo termina sin agotar recursos; conteos e integridad verificables; muestras no sustituyen esta ejecución; registrar hash y comparación local/oficial.
-- **Dependencias:** T-031, T-048 a T-051, T-059 a T-061, T-077, T-078. **Sin cierre:** T-077;T-078.
+- **Dependencias:** T-031, T-048 a T-051, T-059 a T-061, T-077, T-078. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `docs/benchmark.md`, reporte mensual de conciliación, manifiestos. Su existencia aislada no prueba funcionamiento.
-- **Evidencia disponible:** [B](evidence/bronze/validation.json) — histórica SQL real; [S](evidence/silver/validation.json) — histórica SQL real; [G](evidence/gold/validation.json) — histórica SQL real. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
+- **Evidencia disponible:** [C82](evidence/T-082/validation.json) — SQL/CI/UI/DAX real; simulated AI tests and persisted real AI. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-083 — pendiente
+## T-083 — terminada
 
 - **Objetivos / requisitos:** OB-001 a OB-008; PR-013, CA-001 a CA-010.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Ejecutar recorrido integral desde entorno documentado: datos, API, análisis, IA, actualización Power BI y reinicio de Compose con persistencia.
+- **Verificado o inspeccionado:** Recorrido: snapshot mensual coherente SQL/API/HTML, explicación real existente revisada en navegador; reinicio de SQL/API/worker con conteos, alertas y publicación persistentes.
+- **Falta:** Ninguno para el alcance de entrega acordado. No se repiten llamadas pagadas; el worker quedó con IA deshabilitada para el cierre.
 - **Criterio de salida contractual:** IDs consistentes entre API/SQL/Power BI; dos dashboards actualizados; alertas conservadas y servicios recuperados. Si no hay anomalías reales, usar casos controlados separados para demostrar IA.
-- **Dependencias:** T-068, T-076, T-078 a T-082. **Sin cierre:** T-068;T-076;T-078;T-079;T-080;T-081;T-082.
+- **Dependencias:** T-068, T-076, T-078 a T-082. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `docs/end-to-end-validation.md`, evidencia del mes y de refresh. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Evidencia disponible:** [C83](evidence/T-083/validation.json) — SQL/CI/UI/DAX real; simulated AI tests and persisted real AI. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-084 — pendiente
+## T-084 — terminada
 
 - **Objetivos / requisitos:** OB-005, OB-008; RF-011, BI-015, CA-005.
-- **Verificado o inspeccionado:** Sin evidencia de implementación o ejecución específica para esta tarea; su definición en el contrato no acredita funcionalidad.
-- **Falta:** Preparar demostración de las ocho preguntas y registrar para cada una visual, filtro, respuesta y limitación.
+- **Verificado o inspeccionado:** Ocho preguntas enlazadas a visual, filtro, respuesta y limitación con datos del snapshot real; guion de demostración actualizado.
+- **Falta:** Ninguno para el alcance de entrega acordado. No se infiere demanda no atendida, rentabilidad, causalidad ni estacionalidad anual.
 - **Criterio de salida contractual:** Ocho preguntas cubiertas sin inferir rentabilidad, demanda no atendida, causalidad o estacionalidad anual.
-- **Dependencias:** T-083. **Sin cierre:** T-083.
+- **Dependencias:** T-083. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `docs/demo.md`, sección de preguntas de `docs/validation.md`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia funcional:** no disponible para acreditar la tarea.
+- **Evidencia disponible:** [C84](evidence/T-084/validation.json) — SQL/CI/UI/DAX real; simulated AI tests and persisted real AI. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
 
-## T-085 — en_curso
+## T-085 — terminada
 
 - **Objetivos / requisitos:** OB-008; SDD-001 a SDD-005, CA-001 a CA-011.
-- **Verificado o inspeccionado:** Conciliación documental de tareas, requisitos/decisiones y evidencia existente iniciada por instrucción del usuario.
-- **Falta:** Auditoría de aceptación final después de T-084: evidencias funcionales completas, once CA, CI y validaciones manuales; esta conciliación no cierra el MVP.
+- **Verificado o inspeccionado:** Auditoría de 194 IDs/85 tareas, dependencias, evidencias y once CA bajo contrato 5.1; acta y entregables con límites y riesgo aceptado explícitos.
+- **Falta:** Ninguno para el alcance de entrega acordado. La aceptación es técnica de esta entrega HTML; PBIP nativo opcional y clave no rotada no se presentan como remediados.
 - **Criterio de salida contractual:** Todos los requisitos tienen tarea, artefacto y evidencia válida; CI verde y validaciones manuales aprobadas. Solo declarar MVP completo con los once CA satisfechos.
-- **Dependencias:** T-001, T-084. **Sin cierre:** T-084.
+- **Dependencias:** T-001, T-084. **Sin cierre:** Ninguna.
 - **Artefactos previstos:** `docs/validation.md`, `docs/acceptance.md`, `docs/task-status.csv`. Su existencia aislada no prueba funcionamiento.
-- **Evidencia disponible:** [R](evidence/reconciliation/validation.json) — actual estática documental. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).
+- **Evidencia disponible:** [C85](evidence/T-085/validation.json) — SQL/CI/UI/DAX real; simulated AI tests and persisted real AI. Alcances y comandos en el [catálogo de evidencia](validation.md#catálogo-de-evidencias).

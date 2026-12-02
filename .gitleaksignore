@@ -1,0 +1,3 @@
+# Historical test fixture only: synthetic marker, not a configured credential.
+# Exact fingerprint; real credentials and other findings remain covered.
+f34fc8fe68790197bf836c36292a54a5f2f57a26:tests/unit/test_ai_provider.py:generic-api-key:45

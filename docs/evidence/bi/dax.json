@@ -1,0 +1,121 @@
+﻿{
+    "fixture":  "isolated synthetic calculated tables; Silver unchanged",
+    "model_tables":  10,
+    "measures":  [
+                     {
+                         "expected":  1,
+                         "name":  "Viajes rechazados",
+                         "actual":  1,
+                         "passed":  true
+                     },
+                     {
+                         "expected":  5,
+                         "name":  "Viajes registrados",
+                         "actual":  5,
+                         "passed":  true
+                     },
+                     {
+                         "expected":  3,
+                         "name":  "Propinas tarjeta USD",
+                         "actual":  3,
+                         "passed":  true
+                     },
+                     {
+                         "expected":  0.4,
+                         "name":  "Tasa observaciones",
+                         "actual":  0.4,
+                         "passed":  true
+                     },
+                     {
+                         "expected":  1,
+                         "name":  "Participación método pago",
+                         "actual":  1,
+                         "passed":  true
+                     },
+                     {
+                         "expected":  2,
+                         "name":  "Alertas N1",
+                         "actual":  2,
+                         "passed":  true
+                     },
+                     {
+                         "expected":  4,
+                         "name":  "Viajes válidos",
+                         "actual":  4,
+                         "passed":  true
+                     },
+                     {
+                         "expected":  1,
+                         "name":  "Participación origen",
+                         "actual":  1,
+                         "passed":  true
+                     },
+                     {
+                         "expected":  25,
+                         "name":  "Duración promedio minutos",
+                         "actual":  25,
+                         "passed":  true
+                     },
+                     {
+                         "expected":  30,
+                         "name":  "Importe total USD",
+                         "actual":  30,
+                         "passed":  true
+                     },
+                     {
+                         "expected":  2,
+                         "name":  "Viajes con importe",
+                         "actual":  2,
+                         "passed":  true
+                     },
+                     {
+                         "expected":  15,
+                         "name":  "Importe promedio USD",
+                         "actual":  15,
+                         "passed":  true
+                     },
+                     {
+                         "expected":  0.1,
+                         "name":  "Tasa propina tarjeta",
+                         "actual":  0.1,
+                         "passed":  true
+                     },
+                     {
+                         "expected":  5,
+                         "name":  "Importe por milla USD",
+                         "actual":  5,
+                         "passed":  true
+                     },
+                     {
+                         "expected":  2,
+                         "name":  "Filas observadas",
+                         "actual":  2,
+                         "passed":  true
+                     },
+                     {
+                         "expected":  1.6666666666666667,
+                         "name":  "Distancia promedio millas",
+                         "actual":  1.6666666666666667,
+                         "passed":  true
+                     },
+                     {
+                         "expected":  1,
+                         "name":  "Alertas altas",
+                         "actual":  1,
+                         "passed":  true
+                     }
+                 ],
+    "model_relationships":  14,
+    "result":  "passed",
+    "dimension_filter":  "passed",
+    "engine_version":  "17.0.97.16",
+    "command":  "powershell -NoProfile -File powerbi/validate_dax.ps1",
+    "original_tables_preserved":  true,
+    "engine":  "Power BI Desktop Analysis Services",
+    "monthly":  {
+                    "[trips]":  2963720,
+                    "[signed_total]":  79411248.85
+                },
+    "empty_zero_blank":  "passed",
+    "verified_at_utc":  "2026-12-02T00:48:11.4242011Z"
+}

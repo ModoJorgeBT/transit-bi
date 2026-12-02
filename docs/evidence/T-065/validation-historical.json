@@ -1,0 +1,42 @@
+{
+  "task_id": "T-065",
+  "objectives": ["OB-007"],
+  "requirements": ["IA-006", "IA-008", "IA-009", "RNF-007"],
+  "adapter": "src/ai_agent/providers.py::AzureResponses, invoke, Simulated",
+  "limits_verified_in_config": {
+    "timeout_seconds": 30,
+    "max_output_tokens": 800,
+    "max_context_characters": 6000,
+    "max_attempts": 3,
+    "model_config_id": "azure-foundry-gpt-4-1-mini-v1",
+    "model": "gpt-4.1-mini"
+  },
+  "unit_tests": {
+    "command": ".venv\\Scripts\\python.exe -m pytest tests/unit/test_ai_provider.py tests/unit/test_ai_evidence.py tests/unit/test_ai_validation.py -q -p no:cacheprovider",
+    "result": "36 passed",
+    "covers": [
+      "strict json_schema request; key only in api-key header",
+      "schema fields match Explanation contract",
+      "HTTP 401 -> authentication (not transient); 429 -> quota (transient); 503 -> unavailable (transient)",
+      "incomplete response -> output_limit",
+      "transient errors retried up to 3 attempts with backoff 1 s, 2 s",
+      "authentication failure not retried"
+    ]
+  },
+  "live_call": {
+    "date": "2026-12-01",
+    "authorized_by": "usuario, autorización explícita para una llamada",
+    "calls": 1,
+    "http_status": 200,
+    "provider_status": "completed",
+    "attempts": 1,
+    "input_tokens": 480,
+    "output_tokens": 234,
+    "estimated_cost_usd": 0.00057,
+    "pricing_basis": "GPT-4.1-mini Standard Global: 0.40 input / 1.60 output USD per 1M tokens",
+    "schema_accepted": true,
+    "response_validation": "rejected with unsupported_prose_claim: the summary repeated the zone name, which the T-063 guard blocks",
+    "notes": "Two earlier calls were made during diagnosis: one HTTP 400 (input lacked the word 'json' for json_object format) and one HTTP 200 with json_object that failed schema validation. Neither is counted as acceptance. After the live call, src/ai_agent/prompts/v1.txt was changed to forbid numbers, dates, codes, URLs and zone names in prose; that change was NOT verified live and requires a new authorized call (T-068)."
+  },
+  "secrets": "The API key is not stored in the repository or in this evidence file."
+}

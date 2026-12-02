@@ -1,0 +1,160 @@
+{
+  "result": "passed",
+  "database": "TransitBI_analysis_a062eaf8",
+  "snapshot_id": "3754dd20-f837-4aef-85c4-17f77d42c02e",
+  "analysis_id": "e62d139f-d3b0-49df-a1ca-1c1e51a81597",
+  "input_rows": 3031,
+  "summary": {
+    "normal": 88,
+    "anomalous": 3,
+    "not_evaluable": 2141,
+    "alerts": 3,
+    "unknown_zone_trips": 1,
+    "analysis_mode": "retrospective",
+    "config_hash": "529f4e59dbf6e7268e1f74f8ffaeaac2d18d15166c535ce152aac14256896439",
+    "explanations": {
+      "skipped_disabled": 3
+    },
+    "evaluated": 91,
+    "total_buckets": 2232
+  },
+  "checks": [
+    {
+      "name": "worker_ingests_synthetic_month",
+      "passed": true
+    },
+    {
+      "name": "ingestion_succeeded",
+      "passed": true
+    },
+    {
+      "name": "missing_snapshot_409",
+      "passed": true
+    },
+    {
+      "name": "unsupported_ruleset_422",
+      "passed": true
+    },
+    {
+      "name": "reader_analysis_403",
+      "passed": true
+    },
+    {
+      "name": "analysis_enqueues_202",
+      "passed": true
+    },
+    {
+      "name": "config_identity_reuses_queued_job",
+      "passed": true
+    },
+    {
+      "name": "worker_dispatches_analysis",
+      "passed": true
+    },
+    {
+      "name": "analysis_succeeded",
+      "passed": true
+    },
+    {
+      "name": "grid_and_unknown_coverage",
+      "passed": true
+    },
+    {
+      "name": "all_evaluation_states_persisted",
+      "passed": true
+    },
+    {
+      "name": "completed_analysis_200_cached",
+      "passed": true
+    },
+    {
+      "name": "page_success",
+      "passed": true
+    },
+    {
+      "name": "page_success",
+      "passed": true
+    },
+    {
+      "name": "page_success",
+      "passed": true
+    },
+    {
+      "name": "keyset_without_duplicates",
+      "passed": true
+    },
+    {
+      "name": "demand_zero_high",
+      "passed": true
+    },
+    {
+      "name": "amount_negative_excluded_medium",
+      "passed": true
+    },
+    {
+      "name": "duration_minutes_high",
+      "passed": true
+    },
+    {
+      "name": "complete_immutable_evidence",
+      "passed": true
+    },
+    {
+      "name": "template_explicit_no_llm_claim",
+      "passed": true
+    },
+    {
+      "name": "severity_filter",
+      "passed": true
+    },
+    {
+      "name": "rule_filter",
+      "passed": true
+    },
+    {
+      "name": "explanation_filter",
+      "passed": true
+    },
+    {
+      "name": "invalid_limit_cursor_422",
+      "passed": true
+    },
+    {
+      "name": "missing_analysis_and_alert_404",
+      "passed": true
+    },
+    {
+      "name": "direct_reanalysis_cached",
+      "passed": true
+    },
+    {
+      "name": "config_hash_separates_analysis",
+      "passed": true
+    },
+    {
+      "name": "persisted_evaluation_count",
+      "passed": true
+    },
+    {
+      "name": "multiple_explanations_do_not_duplicate_alerts",
+      "passed": true
+    },
+    {
+      "name": "latest_valid_explanation_preferred_over_failure",
+      "passed": true
+    },
+    {
+      "name": "failed_analysis_rolls_back_evaluations",
+      "passed": true
+    },
+    {
+      "name": "analysis_failure_preserves_publication",
+      "passed": true
+    }
+  ],
+  "check_count": 33,
+  "real_sql_server": true,
+  "llm_called": false,
+  "command": "python tests/integration/api/test_analyses.py",
+  "fixture_sha256": "42e1fb030dbcec9139ad2a4056dfc29d21dd205ce795d810c110f7d4e17110bb"
+}

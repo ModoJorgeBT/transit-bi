@@ -1,0 +1,31 @@
+{
+  "result": "passed",
+  "verified_at_utc": "2026-12-02T06:39:54.626879+00:00",
+  "command": "python infra/reporting/build_deliverables.py",
+  "task_count": 85,
+  "criteria": 11,
+  "slides": 10,
+  "tools_lock": "infra/reporting/requirements.lock",
+  "files": [
+    {
+      "path": "docs/entregables/documento-tecnico-final.docx",
+      "bytes": 161868,
+      "sha256": "806e288b3b8f6567899cb3eb5739e1a14d8c34045a8124ca5ae83673a4b7d364"
+    },
+    {
+      "path": "docs/entregables/guion-exposicion.md",
+      "bytes": 2255,
+      "sha256": "04e6f35d2fc89d493cc225c94a6376121d61147ac0ff912cd8f1731393da6815"
+    },
+    {
+      "path": "docs/entregables/manual-usuario-y-runbook.docx",
+      "bytes": 42417,
+      "sha256": "ca45d1ddda1a04b9fe72cc229f44c67bd82ac4ce69cc00249eae2f320a5b317a"
+    },
+    {
+      "path": "docs/entregables/presentacion-comite-ejecutivo.pptx",
+      "bytes": 383125,
+      "sha256": "191a44fec461dd6ae89e108154fd9bc4ba87a77ecbefd79ac783e5ce2f6df8d9"
+    }
+  ]
+}

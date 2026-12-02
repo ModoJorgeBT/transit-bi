@@ -1,6 +1,6 @@
 # Conciliación de plan, matriz y evidencias
 
-Fecha local: 2026-12-01. OB-008; SDD-001 a SDD-005, ARQ-009. La conciliación inicial 4.1.1 se conserva en [validation-4.1.1.json](validation-4.1.1.json), y el estado previo a autorizar la instalación en [validation-before-t003-completion.json](validation-before-t003-completion.json). Estado actual: spec 5.0.0, plan 5.0.7 y T-001 a T-061 verificadas por alcance. [Pipeline y mes original](../pipeline/README.md), [API/detector](../api-anomalies/README.md), 284 unitarias, 70 controles SQL/ASGI de fases G/H y runtime Docker con quince migraciones. La descarga oficial ya coincidió con el hash original. Ningún CA aceptado integralmente ni T-085 cerrada.
+Corte vigente: 2026-12-02. Spec 5.1.0, plan 5.1.0; 85 tareas cerradas, 194 IDs y once CA acreditados con el riesgo de clave expresamente aceptado. HTML principal autorizado; modelo y DAX conservados. Ver ../../acceptance.md y ../final/README.md. Los reportes anteriores conservan sus versiones históricas y no describen el estado actual.
 
 ## Resultado y reproducción
 

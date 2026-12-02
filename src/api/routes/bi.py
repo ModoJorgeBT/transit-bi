@@ -32,7 +32,7 @@ class DashboardResult(StrictBody):
 
 
 @router.get('/bi/dashboard',response_model=DashboardResult)
-def dashboard(snapshot_id:UUID,date_from:date|None=None,date_to:date|None=None,pickup_location_id:int|None=None,dropoff_location_id:int|None=None,analysis_id:UUID|None=None,severity:Literal['high','medium']|None=None,rule_id:Literal['demand_hourly','amount_hourly','duration_hourly']|None=None,connection=Depends(connection)):
+def dashboard(snapshot_id:UUID,date_from:date|None=None,date_to:date|None=None,pickup_location_id:int|None=None,dropoff_location_id:int|None=None,analysis_id:UUID|None=None,severity:Literal['high','medium']|None=None,rule_id:Literal['demand_hourly','amount_hourly','duration_hourly']|None=None,explanation_status:Literal['pending','pending_budget','succeeded','failed','skipped_disabled']|None=None,connection=Depends(connection)):
     metrics=db.metrics(connection,snapshot_id,date_from,date_to,pickup_location_id,dropoff_location_id)
     selected=metrics['filters']
     where='snapshot_id=? AND pickup_at>=? AND pickup_at<?'
@@ -78,7 +78,7 @@ def dashboard(snapshot_id:UUID,date_from:date|None=None,date_to:date|None=None,p
         if pickup_location_id is not None:
             awhere+=' AND pickup_zone_key=?'
             aargs.append(pickup_location_id)
-        for column,value in [('severity',severity),('rule_id',rule_id)]:
+        for column,value in [('severity',severity),('rule_id',rule_id),('explanation_state',explanation_status)]:
             if value is not None:
                 awhere+=' AND '+column+'=?'
                 aargs.append(value)

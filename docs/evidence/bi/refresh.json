@@ -1,0 +1,161 @@
+{
+  "result": "passed",
+  "verified_at_utc": "2026-12-02T06:26:32.605041+00:00",
+  "command": "python tests/integration/test_bi.py",
+  "checks": [
+    {
+      "name": "full_month_count",
+      "passed": true
+    },
+    {
+      "name": "daily_reconciles",
+      "passed": true
+    },
+    {
+      "name": "hourly_reconciles",
+      "passed": true
+    },
+    {
+      "name": "heatmap_reconciles",
+      "passed": true
+    },
+    {
+      "name": "origins_reconciles",
+      "passed": true
+    },
+    {
+      "name": "destinations_reconciles",
+      "passed": true
+    },
+    {
+      "name": "payments_reconciles",
+      "passed": true
+    },
+    {
+      "name": "quality_reconciles",
+      "passed": true
+    },
+    {
+      "name": "analysis_same_snapshot",
+      "passed": true
+    },
+    {
+      "name": "alert_rows_unique",
+      "passed": true
+    },
+    {
+      "name": "date_both_zone_filter",
+      "passed": true
+    },
+    {
+      "name": "quality_rule_scope_explicit",
+      "passed": true
+    },
+    {
+      "name": "invalid_range_422",
+      "passed": true
+    },
+    {
+      "name": "auth_required",
+      "passed": true
+    },
+    {
+      "name": "powerbi_readonly_snapshot_access",
+      "passed": true
+    },
+    {
+      "name": "powerbi_no_dml",
+      "passed": true
+    }
+  ],
+  "check_count": 16,
+  "snapshot_id": "d0c49243-cb28-4253-867d-8f69161c1bdb",
+  "analysis_id": "aa515bd9-82f0-4cba-9994-f557a81508e4",
+  "full_refresh_seconds": 1.3027676000492647,
+  "metrics": {
+    "snapshot_id": "d0c49243-cb28-4253-867d-8f69161c1bdb",
+    "filters": {
+      "date_from": "2024-01-01",
+      "date_to": "2024-02-01",
+      "pickup_location_id": null,
+      "dropoff_location_id": null
+    },
+    "units": {
+      "amount": "USD",
+      "distance": "miles",
+      "duration": "minutes"
+    },
+    "metrics": {
+      "registered_rows": 2964606,
+      "rejected_rows": 886,
+      "observed_rows": 869191,
+      "accepted_trips": 2963720,
+      "quality_issue_rate": 0.293189381658136,
+      "amount_eligible_trips": 2928222,
+      "total_amount_usd": 80304521.64,
+      "average_amount_usd": 27.424328360349726,
+      "average_distance_miles": 3.6529862976259566,
+      "average_duration_minutes": 15.602895307903918,
+      "amount_per_mile_usd": 7.322006988573431,
+      "card_tips_usd": 9668448.37,
+      "card_tip_rate": 0.2247219790884075
+    },
+    "denominators": {
+      "quality_issue_rate": 2964606,
+      "average_amount_usd": 2928222,
+      "average_distance_miles": 2963720,
+      "average_duration_minutes": 2963720,
+      "amount_per_mile_usd": 10718559.48,
+      "card_tip_rate": 43024044.24
+    }
+  },
+  "data_counts": {
+    "daily": 31,
+    "hourly": 24,
+    "heatmap": 744,
+    "zones": 266,
+    "origins": 260,
+    "destinations": 261,
+    "routes": 15,
+    "payments": 5,
+    "alerts": 100
+  },
+  "filter_result": {
+    "snapshot_id": "d0c49243-cb28-4253-867d-8f69161c1bdb",
+    "filters": {
+      "date_from": "2024-01-15",
+      "date_to": "2024-01-16",
+      "pickup_location_id": 161,
+      "dropoff_location_id": 230
+    },
+    "units": {
+      "amount": "USD",
+      "distance": "miles",
+      "duration": "minutes"
+    },
+    "metrics": {
+      "registered_rows": 108,
+      "rejected_rows": 0,
+      "observed_rows": 36,
+      "accepted_trips": 108,
+      "quality_issue_rate": 0.3333333333333333,
+      "amount_eligible_trips": 104,
+      "total_amount_usd": 1386.82,
+      "average_amount_usd": 13.334807692307692,
+      "average_distance_miles": 0.7552777777777777,
+      "average_duration_minutes": 6.116820648148148,
+      "amount_per_mile_usd": 17.404869477911646,
+      "card_tips_usd": 160.83,
+      "card_tip_rate": 0.3103029133706348
+    },
+    "denominators": {
+      "quality_issue_rate": 108,
+      "average_amount_usd": 104,
+      "average_distance_miles": 108,
+      "average_duration_minutes": 108,
+      "amount_per_mile_usd": 79.68,
+      "card_tip_rate": 518.3
+    }
+  },
+  "real_sql_server": true
+}

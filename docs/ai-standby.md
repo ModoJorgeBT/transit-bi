@@ -1,4 +1,6 @@
-# Fase I en espera
+# Registro histórico: pausa inicial de fase I
+
+Estado actual: la fase I fue retomada con Copilot/Azure y quedó acreditada por las evidencias de T-062–T-068. El texto siguiente conserva la decisión inicial y no describe el estado vigente. Ver docs/ai-review.md y docs/acceptance.md.
 
 Por instrucción del usuario del 2026-12-01, T-062 a T-068 se dejan en espera mientras se completa la entrega de datos y BI.
 

@@ -1,0 +1,119 @@
+{
+  "result": "passed",
+  "database": "TransitBI_api_e9bc02eb",
+  "snapshot_id": "00215fc7-e959-4d15-bd3a-481bcda2775b",
+  "checks": [
+    {
+      "name": "unauthorized_401",
+      "passed": true
+    },
+    {
+      "name": "reader_post_403",
+      "passed": true
+    },
+    {
+      "name": "no_publication_404",
+      "passed": true
+    },
+    {
+      "name": "invalid_uuid_422",
+      "passed": true
+    },
+    {
+      "name": "enqueue_returns_202_location",
+      "passed": true
+    },
+    {
+      "name": "enqueue_does_not_process_rows",
+      "passed": true
+    },
+    {
+      "name": "equivalent_request_reuses_job",
+      "passed": true
+    },
+    {
+      "name": "different_body_same_key_409",
+      "passed": true
+    },
+    {
+      "name": "unknown_field_422",
+      "passed": true
+    },
+    {
+      "name": "traversal_422",
+      "passed": true
+    },
+    {
+      "name": "worker_dispatch",
+      "passed": true
+    },
+    {
+      "name": "completed_returns_200_reused",
+      "passed": true
+    },
+    {
+      "name": "job_state_matches_sql",
+      "passed": true
+    },
+    {
+      "name": "run_and_quality_counts",
+      "passed": true
+    },
+    {
+      "name": "active_publication",
+      "passed": true
+    },
+    {
+      "name": "metrics_population",
+      "passed": true
+    },
+    {
+      "name": "exclusive_end_filter",
+      "passed": true
+    },
+    {
+      "name": "empty_metrics_null_ratios",
+      "passed": true
+    },
+    {
+      "name": "invalid_zone_422",
+      "passed": true
+    },
+    {
+      "name": "sql_injection_422",
+      "passed": true
+    },
+    {
+      "name": "bad_date_range_422",
+      "passed": true
+    },
+    {
+      "name": "period_conflict_is_asynchronous",
+      "passed": true
+    },
+    {
+      "name": "period_conflict_persists_sanitized_error",
+      "passed": true
+    },
+    {
+      "name": "period_conflict_preserves_publication",
+      "passed": true
+    },
+    {
+      "name": "missing_resource_404",
+      "passed": true
+    },
+    {
+      "name": "database_failure_503_uniform",
+      "passed": true
+    },
+    {
+      "name": "functional_openapi_authenticated",
+      "passed": true
+    }
+  ],
+  "check_count": 27,
+  "command": "python tests/integration/api/test_data_contracts.py",
+  "real_sql_server": true,
+  "api_secrets_logged": false
+}

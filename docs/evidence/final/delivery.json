@@ -1,0 +1,103 @@
+{
+  "result": "passed",
+  "verified_at_utc": "2026-12-02T06:14:54.023146+00:00",
+  "command": "python tests/integration/validate_delivery.py",
+  "identity": "transit_worker",
+  "snapshot_id": "D0C49243-CB28-4253-867D-8F69161C1BDB",
+  "analysis_id": "AA515BD9-82F0-4CBA-9994-F557A81508E4",
+  "counts": {
+    "bronze.yellow_trip_raw": 2964624,
+    "silver.yellow_trip": 2964624,
+    "gold.fact_trip": 2963720
+  },
+  "signed_total_usd": "79411248.8500",
+  "summary": {
+    "normal": 65485,
+    "anomalous": 1793,
+    "not_evaluable": 513042,
+    "alerts": 1793,
+    "unknown_zone_trips": 0,
+    "analysis_mode": "retrospective",
+    "config_hash": "529f4e59dbf6e7268e1f74f8ffaeaac2d18d15166c535ce152aac14256896439",
+    "explanations": {
+      "skipped_disabled": 1793
+    },
+    "evaluated": 67278,
+    "total_buckets": 580320
+  },
+  "real_explanations": 7,
+  "new_provider_calls": 0,
+  "checks": [
+    {
+      "name": "bronze_silver_conserved",
+      "passed": true
+    },
+    {
+      "name": "gold_matches_accepted",
+      "passed": true
+    },
+    {
+      "name": "reconciliation_current_worker_identity",
+      "passed": true
+    },
+    {
+      "name": "snapshot_trip_count",
+      "passed": true
+    },
+    {
+      "name": "snapshot_quality_count",
+      "passed": true
+    },
+    {
+      "name": "signed_total_preserved",
+      "passed": true
+    },
+    {
+      "name": "all_fks_enabled_trusted",
+      "passed": true
+    },
+    {
+      "name": "one_active_publication",
+      "passed": true
+    },
+    {
+      "name": "all_evaluations_reconcile",
+      "passed": true
+    },
+    {
+      "name": "alerts_equal_anomalies",
+      "passed": true
+    },
+    {
+      "name": "existing_real_explanations_retained",
+      "passed": true
+    },
+    {
+      "name": "no_pending_paid_jobs_before_runtime_update",
+      "passed": true
+    },
+    {
+      "name": "full_month_reference_reproduces_persisted_flags",
+      "passed": true
+    }
+  ],
+  "check_count": 13,
+  "benchmark": {
+    "rows": 2963720,
+    "buckets": 580320,
+    "elapsed_seconds": 16.4426841000095,
+    "cpu_seconds": 15.109375,
+    "rss_peak_sampled_bytes": 102490112,
+    "scope": "complete month aggregate extraction and deterministic reference evaluation; read-only; original persisted analysis timed separately",
+    "persisted_analysis_seconds": 228.191339
+  },
+  "machine": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.7",
+    "logical_cpu_count": 12,
+    "disk_free_bytes": 197273227264,
+    "physical_ram_bytes": 33970917376,
+    "available_ram_bytes_at_closure": 1592180736
+  },
+  "originals_modified": false
+}

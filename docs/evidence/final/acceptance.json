@@ -1,0 +1,70 @@
+{
+  "result": "passed_with_accepted_risk",
+  "contract": "5.1.0",
+  "visual_delivery": "HTML primary; semantic model and DAX retained; no native PBIP report claimed",
+  "criteria": {
+    "CA-001": {
+      "status": "accepted",
+      "scope": "Adquisición local/oficial y manifiestos/esquemas",
+      "evidence": "docs/evidence/pipeline/official-download.json"
+    },
+    "CA-002": {
+      "status": "accepted",
+      "scope": "Mes completo y calidad conciliados",
+      "evidence": "docs/evidence/final/delivery.json"
+    },
+    "CA-003": {
+      "status": "accepted",
+      "scope": "Reprocesamiento, lease, rollback y unicidad",
+      "evidence": "docs/evidence/final/warehouse.json"
+    },
+    "CA-004": {
+      "status": "accepted",
+      "scope": "Estrella, FKs, grano y publicación única",
+      "evidence": "docs/evidence/final/warehouse.json"
+    },
+    "CA-005": {
+      "status": "accepted",
+      "scope": "Dos dashboards HTML y ocho preguntas; DAX conservado",
+      "evidence": "docs/evidence/bi/browser.json"
+    },
+    "CA-006": {
+      "status": "accepted",
+      "scope": "Contratos/autenticación/idempotencia/errores y filtros",
+      "evidence": "docs/evidence/final/github-run.json"
+    },
+    "CA-007": {
+      "status": "accepted",
+      "scope": "Tres reglas, normales y no evaluables",
+      "evidence": "docs/evidence/final/delivery.json"
+    },
+    "CA-008": {
+      "status": "accepted",
+      "scope": "Evidencia/estados y siete explicaciones reales revisadas",
+      "evidence": "docs/evidence/final/ai-existing-review.json"
+    },
+    "CA-009": {
+      "status": "accepted",
+      "scope": "Compose, persistencia, restore y benchmark",
+      "evidence": "docs/evidence/final/runtime.json"
+    },
+    "CA-010": {
+      "status": "accepted_with_risk",
+      "scope": "Secretos/permisos/límites; riesgo de clave no rotada aceptado",
+      "evidence": "docs/evidence/final/security.json"
+    },
+    "CA-011": {
+      "status": "accepted",
+      "scope": "CI y trazabilidad final, con controles de UI/DAX separados",
+      "evidence": "docs/evidence/final/github-run.json"
+    }
+  },
+  "new_provider_calls": 0,
+  "accepted_risks": [
+    "Azure key reported exposed; user declined rotation on 2026-12-02.",
+    "Historical failed provider calls do not report all tokens/costs."
+  ],
+  "optional_future_work": [
+    "Native PBIP report authoring is outside this authorized HTML delivery."
+  ]
+}

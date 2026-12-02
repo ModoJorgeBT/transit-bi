@@ -1,0 +1,67 @@
+{
+  "result": "passed",
+  "database": "TransitBI_api_e9bc02eb",
+  "real_sql_server": true,
+  "semantic_fixture_bypasses_silver": true,
+  "dax_verified": false,
+  "api_verified": true,
+  "checks": [
+    {
+      "name": "http_200_(None, None)",
+      "passed": true
+    },
+    {
+      "name": "sql_json_agreement_(None, None)",
+      "passed": true
+    },
+    {
+      "name": "http_200_(1, None)",
+      "passed": true
+    },
+    {
+      "name": "sql_json_agreement_(1, None)",
+      "passed": true
+    },
+    {
+      "name": "http_200_(None, 2)",
+      "passed": true
+    },
+    {
+      "name": "sql_json_agreement_(None, 2)",
+      "passed": true
+    },
+    {
+      "name": "http_200_(1, 2)",
+      "passed": true
+    },
+    {
+      "name": "sql_json_agreement_(1, 2)",
+      "passed": true
+    },
+    {
+      "name": "explicit_PR015_oracle",
+      "passed": true
+    },
+    {
+      "name": "exclusive_end_and_empty_null",
+      "passed": true
+    }
+  ],
+  "check_count": 10,
+  "metrics": {
+    "registered_rows": 4,
+    "accepted_trips": 4,
+    "rejected_rows": 0,
+    "observed_rows": 0,
+    "quality_issue_rate": 0.0,
+    "amount_eligible_trips": 2,
+    "total_amount_usd": 30.0,
+    "average_amount_usd": 15.0,
+    "average_distance_miles": 1.6666666666666667,
+    "average_duration_minutes": 25.0,
+    "amount_per_mile_usd": 5.0,
+    "card_tips_usd": 4.0,
+    "card_tip_rate": 0.1
+  },
+  "command": "python tests/integration/api/test_metric_oracle.py"
+}

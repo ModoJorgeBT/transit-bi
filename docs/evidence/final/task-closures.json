@@ -1,0 +1,170 @@
+{
+  "T-062": {
+    "status": "terminada",
+    "proof": "docs/evidence/T-062/validation.json",
+    "verified_scope": "Paquete mínimo, esquema estricto, límites y referencias inventadas rechazadas; pruebas previas y revisión de las siete respuestas persistidas.",
+    "remaining_scope": "Ninguno para el alcance de entrega acordado. No se envían originales ni secretos.",
+    "artifacts": "src/ai_agent/evidence.py;src/ai_agent/schemas.py"
+  },
+  "T-063": {
+    "status": "terminada",
+    "proof": "docs/evidence/T-063/validation.json",
+    "verified_scope": "Prompt español versionado, tratamiento de texto como datos, validación de prosa y referencias; salidas reales cotejadas con sus números deterministas.",
+    "remaining_scope": "Ninguno para el alcance de entrega acordado. Hipótesis no equivalen a causas confirmadas.",
+    "artifacts": "src/ai_agent/prompts/v1.txt;src/ai_agent/validation.py"
+  },
+  "T-064": {
+    "status": "terminada",
+    "proof": "docs/evidence/T-064/validation.json",
+    "verified_scope": "Azure Responses con modelo/configuración registrados, credenciales por entorno y límites; integración real histórica preservada.",
+    "remaining_scope": "Ninguno para el alcance de entrega acordado. Tarifa histórica aproximada, sin garantizar precio futuro; clave no rotada por decisión expresa.",
+    "artifacts": "infra/docker/config/models.json;docs/ai-provider.md"
+  },
+  "T-065": {
+    "status": "terminada",
+    "proof": "docs/evidence/T-065/validation.json",
+    "verified_scope": "Adaptador y proveedor simulado, errores transitorios/autenticación, timeout/contexto/salida y esquema estricto; 330 unitarias de CI y siete respuestas reales ya existentes.",
+    "remaining_scope": "Ninguno para el alcance de entrega acordado. No se efectuaron llamadas nuevas en este cierre.",
+    "artifacts": "src/ai_agent/providers.py;tests/unit/test_ai_provider.py"
+  },
+  "T-066": {
+    "status": "terminada",
+    "proof": "docs/evidence/T-066/validation.json",
+    "verified_scope": "SQL real: 21 alertas sintéticas, 20 explicaciones iniciales y una pending_budget; orden prioritario estable; replay sin llamadas, caché sin duplicados y petición individual explícita. Contexto inválido y uso de respuestas rechazadas auditables.",
+    "remaining_scope": "Ninguno para el alcance de entrega acordado. El proveedor del test es simulado y no acredita disponibilidad actual de Azure.",
+    "artifacts": "src/ai_agent/service.py;tests/integration/test_ai_budget.py"
+  },
+  "T-067": {
+    "status": "terminada",
+    "proof": "docs/evidence/T-067/validation.json",
+    "verified_scope": "POST de explicación estricto con prompt/modelo registrados, permisos, idempotencia, trabajo/worker y recuperación explícita; probado en SQL real y documentado en OpenAPI.",
+    "remaining_scope": "Ninguno para el alcance de entrega acordado. No se crean explicaciones por consultar el dashboard.",
+    "artifacts": "src/api/routes/data.py;src/api/schemas.py;sql/migrations/V018__api_explanation.sql"
+  },
+  "T-068": {
+    "status": "terminada",
+    "proof": "docs/evidence/T-068/validation.json",
+    "verified_scope": "Siete explicaciones reales persistidas, seis combinaciones regla/dirección, cotejo SQL/esquema/referencias; tres reglas y alza/caída cubiertas sin repetir llamadas.",
+    "remaining_scope": "Ninguno para el alcance de entrega acordado. Once intentos históricos; cuatro fallidos con uso incompleto y costo real potencialmente mayor al registrado. Autorizaciones excedidas históricas documentadas; no se reescriben.",
+    "artifacts": "docs/evidence/T-068/manifest.json;docs/ai-review.md;tests/integration/review_existing_ai.py"
+  },
+  "T-069": {
+    "status": "terminada",
+    "proof": "docs/evidence/T-069/validation.json",
+    "verified_scope": "HTML principal autorizado; Desktop y motor DAX disponibles; cuenta Power BI SELECT sin DML/db_owner; entorno y refresh documentados.",
+    "remaining_scope": "Ninguno para el alcance de entrega acordado. PBIP nativo no forma parte de esta entrega visual; ADR-0013.",
+    "artifacts": "docs/powerbi-environment.md;docs/runbook.md"
+  },
+  "T-070": {
+    "status": "terminada",
+    "proof": "docs/evidence/T-070/validation.json",
+    "verified_scope": "Modelo BIM interpretado por TOM: diez tablas/catorce relaciones unidireccionales; consultas M con snapshot/análisis coherentes y refresh HTML/API real conciliado.",
+    "remaining_scope": "Ninguno para el alcance de entrega acordado. No se afirma apertura/refresh de un reporte PBIP vacío.",
+    "artifacts": "powerbi/model/model.bim;powerbi/queries;src/api/routes/bi.py"
+  },
+  "T-071": {
+    "status": "terminada",
+    "proof": "docs/evidence/T-071/validation.json",
+    "verified_scope": "Medidas core ejecutadas en motor DAX nativo con oráculo PR-015 y población vacía; conteos/poblaciones/importes y promedios conciliados con SQL/API.",
+    "remaining_scope": "Ninguno para el alcance de entrega acordado. PR-015 es fixture semántico aislado; Silver conserva su rechazo de distancia NULL.",
+    "artifacts": "powerbi/measures/core.dax;powerbi/validate_dax.ps1"
+  },
+  "T-072": {
+    "status": "terminada",
+    "proof": "docs/evidence/T-072/validation.json",
+    "verified_scope": "Razón de sumas, participaciones por contexto, distancia cero y propinas tarjeta comprobadas entre medidas nativas y oráculos SQL/API.",
+    "remaining_scope": "Ninguno para el alcance de entrega acordado. Las propinas en efectivo no están cubiertas; USD no representa utilidad.",
+    "artifacts": "powerbi/measures/ratios.dax;tests/integration/reference/metrics.sql"
+  },
+  "T-073": {
+    "status": "terminada",
+    "proof": "docs/evidence/T-073/validation.json",
+    "verified_scope": "Dos medidas de alertas verificadas en DAX, vista única por alerta con explicación válida preferida y presentación HTML completa de IA/plantilla.",
+    "remaining_scope": "Ninguno para el alcance de entrega acordado. Los intentos de explicación no multiplican alertas; filtros de destino/pago no se aplican a ellas.",
+    "artifacts": "powerbi/measures/alerts.dax;sql/migrations/V017__bi_alert_explanation.sql;src/api/static/dashboard.js"
+  },
+  "T-074": {
+    "status": "terminada",
+    "proof": "docs/evidence/T-074/validation.json",
+    "verified_scope": "Dashboard estratégico real: seis KPIs, tendencia/hora, rankings origen/destino/rutas, pagos/propinas, filtros y exportación; escritorio/móvil revisados con Edge.",
+    "remaining_scope": "Ninguno para el alcance de entrega acordado. Entrega HTML conforme a la autorización; no se presenta un PBIP como terminado.",
+    "artifacts": "src/api/static/index.html;src/api/static/dashboard.js;src/api/static/dashboard.css"
+  },
+  "T-075": {
+    "status": "terminada",
+    "proof": "docs/evidence/T-075/validation.json",
+    "verified_scope": "Dashboard operativo con matriz día/hora, calidad global diferenciada, alertas por regla/severidad/estado y detalle real de hipótesis/comprobaciones/limitaciones.",
+    "remaining_scope": "Ninguno para el alcance de entrega acordado. La referencia insuficiente se muestra como no evaluable y no como ausencia de anomalía.",
+    "artifacts": "src/api/routes/bi.py;src/api/static/dashboard.js"
+  },
+  "T-076": {
+    "status": "terminada",
+    "proof": "docs/evidence/T-076/validation.json",
+    "verified_scope": "Diecisiete medidas DAX nativas, dieciséis controles SQL/refresh y revisión de navegador, fechas y ambas zonas; tolerancias y vacío conciliados.",
+    "remaining_scope": "Ninguno para el alcance de entrega acordado. Se reutiliza la prueba DAX existente; no se simula un refresh PBIP.",
+    "artifacts": "docs/powerbi-validation.md;docs/evidence/bi/dax.json;docs/evidence/bi/refresh.json;docs/evidence/bi/browser.json"
+  },
+  "T-077": {
+    "status": "terminada",
+    "proof": "docs/evidence/T-077/validation.json",
+    "verified_scope": "CI vigente con SQL Server desde bases vacías, dieciocho migraciones, restricciones/FKs, compuerta 5 %/>5 % y contratos API completos incluido explicación simulada.",
+    "remaining_scope": "Ninguno para el alcance de entrega acordado. SQLite y mocks no acreditan las comprobaciones SQL.",
+    "artifacts": "tests/integration/test_warehouse.py;.github/workflows/ci.yml"
+  },
+  "T-078": {
+    "status": "terminada",
+    "proof": "docs/evidence/T-078/validation.json",
+    "verified_scope": "Concurrencia, claim/lease/heartbeat, máximo de intentos, checkpoint/replay, rollback y reanálisis reproducibles en suites reales; publicación conservada al fallar.",
+    "remaining_scope": "Ninguno para el alcance de entrega acordado. Se reutilizan suites verdes y la recuperación mensual histórica; no se interrumpen datos originales nuevamente.",
+    "artifacts": "tests/integration/validate_pipeline.py;tests/integration/api/test_analyses.py"
+  },
+  "T-079": {
+    "status": "terminada",
+    "proof": "docs/evidence/T-079/validation.json",
+    "verified_scope": "CI/local sin secretos, control positivo activo, permisos/auth/rutas/SQL/límites y pruebas de contexto/prosa; consulta de dashboards sin llamadas ni exposición de tokens.",
+    "remaining_scope": "Ninguno para el alcance de entrega acordado. Clave reportada expuesta en chat: riesgo aceptado, no remediado. Excepción exacta solo para clave sintética histórica de test.",
+    "artifacts": "infra/ci/check_secrets.py;tests/unit/test_ai_closure.py;docs/security-validation.md"
+  },
+  "T-080": {
+    "status": "terminada",
+    "proof": "docs/evidence/T-080/validation.json",
+    "verified_scope": "GitHub Actions verde: lint/330 unitarias/secretos/build; SQL Server real, migraciones, 21 alertas simuladas, backup/restore e imagen de aplicación.",
+    "remaining_scope": "Ninguno para el alcance de entrega acordado. El job SQL no declara pruebas de UI/DAX manuales ni llamadas reales de proveedor.",
+    "artifacts": "docs/evidence/final/github-run.json;.github/workflows/ci.yml"
+  },
+  "T-081": {
+    "status": "terminada",
+    "proof": "docs/evidence/T-081/validation.json",
+    "verified_scope": "Runbook actualizado y restauración real a una base nueva con COPY_ONLY/CHECKSUM, DBCC CHECKDB e inventario/snapshots idénticos.",
+    "remaining_scope": "Ninguno para el alcance de entrega acordado. La prueba restaura un fixture, nunca sobrescribe TransitBI; backups no se versionan.",
+    "artifacts": "docs/runbook.md;tests/integration/test_restore.py"
+  },
+  "T-082": {
+    "status": "terminada",
+    "proof": "docs/evidence/T-082/validation.json",
+    "verified_scope": "Mes original completo ingerido/publicado, descarga oficial contrastada; 580320 evaluaciones persistidas reproducidas; tiempo/RSS/CPU/RAM/disco registrados y originales conservados.",
+    "remaining_scope": "Ninguno para el alcance de entrega acordado. La medición de referencia de solo lectura se separa de la persistencia original; RSS es máximo muestreado.",
+    "artifacts": "docs/benchmark.md;tests/integration/validate_delivery.py"
+  },
+  "T-083": {
+    "status": "terminada",
+    "proof": "docs/evidence/T-083/validation.json",
+    "verified_scope": "Recorrido: snapshot mensual coherente SQL/API/HTML, explicación real existente revisada en navegador; reinicio de SQL/API/worker con conteos, alertas y publicación persistentes.",
+    "remaining_scope": "Ninguno para el alcance de entrega acordado. No se repiten llamadas pagadas; el worker quedó con IA deshabilitada para el cierre.",
+    "artifacts": "docs/end-to-end-validation.md;infra/bi/verify_runtime.py;infra/bi/browser_review.mjs"
+  },
+  "T-084": {
+    "status": "terminada",
+    "proof": "docs/evidence/T-084/validation.json",
+    "verified_scope": "Ocho preguntas enlazadas a visual, filtro, respuesta y limitación con datos del snapshot real; guion de demostración actualizado.",
+    "remaining_scope": "Ninguno para el alcance de entrega acordado. No se infiere demanda no atendida, rentabilidad, causalidad ni estacionalidad anual.",
+    "artifacts": "docs/demo.md;docs/entregables/guion-exposicion.md"
+  },
+  "T-085": {
+    "status": "terminada",
+    "proof": "docs/evidence/T-085/validation.json",
+    "verified_scope": "Auditoría de 194 IDs/85 tareas, dependencias, evidencias y once CA bajo contrato 5.1; acta y entregables con límites y riesgo aceptado explícitos.",
+    "remaining_scope": "Ninguno para el alcance de entrega acordado. La aceptación es técnica de esta entrega HTML; PBIP nativo opcional y clave no rotada no se presentan como remediados.",
+    "artifacts": "docs/acceptance.md;docs/validation.md;docs/task-status.csv;docs/entregables"
+  }
+}

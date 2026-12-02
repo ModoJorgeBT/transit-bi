@@ -30,7 +30,7 @@ Cuatro llamadas no produjeron explicación válida: tres `invalid_output` (respu
 ## Limitaciones
 
 - Las explicaciones son retrospectivas y heurísticas; no establecen causalidad.
-- Los datos son sintéticos y el periodo es de enero de 2024.
+- Las explicaciones reales revisadas corresponden al snapshot mensual de enero de 2024; las suites de integración separadas usan datos sintéticos. Procedencia cotejada en docs/evidence/final/ai-existing-review.json.
 - El costo registrado es 0,0057 USD en 11 llamadas. Las llamadas fallidas no registran tokens, por lo que el costo real puede ser algo mayor.
 - Se realizaron llamadas adicionales a las cinco autorizadas inicialmente (ver el historial de la tarea). La autorización posterior cubrió dos llamadas; el resto quedó registrado en el manifiesto.
 - No se ha medido la tasa de fallos sobre un lote representativo; el intento con 11 llamadas no es una estimación estadística.

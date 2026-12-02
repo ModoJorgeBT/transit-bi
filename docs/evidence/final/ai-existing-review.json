@@ -1,0 +1,85 @@
+{
+  "result": "passed",
+  "command": "python tests/integration/review_existing_ai.py",
+  "new_provider_calls": 0,
+  "source": "existing T-068 manifest and SQL persisted explanations",
+  "reviewed_count": 7,
+  "rule_direction_combinations": 6,
+  "cases": [
+    {
+      "alert_id": "6E04F307-BE2C-4D3F-8182-FBEE10B38ACA",
+      "rule_id": "amount_hourly",
+      "direction": "increase",
+      "snapshot_id": "d0c49243-cb28-4253-867d-8f69161c1bdb",
+      "schema_and_references": "passed",
+      "numeric_fields_not_generated": "passed",
+      "matches_persisted_evidence": "passed",
+      "semantic_review": "conditional hypotheses and suggested checks; retrospective limitation; no confirmed cause or fraud"
+    },
+    {
+      "alert_id": "2D7C99AE-BA05-4185-87EB-511B189A1ED2",
+      "rule_id": "amount_hourly",
+      "direction": "decrease",
+      "snapshot_id": "d0c49243-cb28-4253-867d-8f69161c1bdb",
+      "schema_and_references": "passed",
+      "numeric_fields_not_generated": "passed",
+      "matches_persisted_evidence": "passed",
+      "semantic_review": "conditional hypotheses and suggested checks; retrospective limitation; no confirmed cause or fraud"
+    },
+    {
+      "alert_id": "A44EB7ED-882F-4EE9-B73D-C900C7C7060C",
+      "rule_id": "amount_hourly",
+      "direction": "increase",
+      "snapshot_id": "d0c49243-cb28-4253-867d-8f69161c1bdb",
+      "schema_and_references": "passed",
+      "numeric_fields_not_generated": "passed",
+      "matches_persisted_evidence": "passed",
+      "semantic_review": "conditional hypotheses and suggested checks; retrospective limitation; no confirmed cause or fraud"
+    },
+    {
+      "alert_id": "A1AF1655-9FB3-4DBA-A793-C9F3410597D1",
+      "rule_id": "demand_hourly",
+      "direction": "decrease",
+      "snapshot_id": "d0c49243-cb28-4253-867d-8f69161c1bdb",
+      "schema_and_references": "passed",
+      "numeric_fields_not_generated": "passed",
+      "matches_persisted_evidence": "passed",
+      "semantic_review": "conditional hypotheses and suggested checks; retrospective limitation; no confirmed cause or fraud"
+    },
+    {
+      "alert_id": "D0471CD8-3F2B-42C5-A4DE-8977088111A1",
+      "rule_id": "duration_hourly",
+      "direction": "decrease",
+      "snapshot_id": "d0c49243-cb28-4253-867d-8f69161c1bdb",
+      "schema_and_references": "passed",
+      "numeric_fields_not_generated": "passed",
+      "matches_persisted_evidence": "passed",
+      "semantic_review": "conditional hypotheses and suggested checks; retrospective limitation; no confirmed cause or fraud"
+    },
+    {
+      "alert_id": "E8863742-4A57-4BF7-909E-D2BFDA035862",
+      "rule_id": "demand_hourly",
+      "direction": "increase",
+      "snapshot_id": "d0c49243-cb28-4253-867d-8f69161c1bdb",
+      "schema_and_references": "passed",
+      "numeric_fields_not_generated": "passed",
+      "matches_persisted_evidence": "passed",
+      "semantic_review": "conditional hypotheses and suggested checks; retrospective limitation; no confirmed cause or fraud"
+    },
+    {
+      "alert_id": "937048D8-2A99-4A50-9D19-ABC4F3B45076",
+      "rule_id": "duration_hourly",
+      "direction": "increase",
+      "snapshot_id": "d0c49243-cb28-4253-867d-8f69161c1bdb",
+      "schema_and_references": "passed",
+      "numeric_fields_not_generated": "passed",
+      "matches_persisted_evidence": "passed",
+      "semantic_review": "conditional hypotheses and suggested checks; retrospective limitation; no confirmed cause or fraud"
+    }
+  ],
+  "limitations": [
+    "No new provider availability test.",
+    "Historical failed calls have incomplete token/cost reporting.",
+    "Azure key not rotated by user decision."
+  ]
+}

@@ -1,8 +1,8 @@
 # Matriz conciliada de trazabilidad — TRANSIT BI
 
-Corte documental: 2026-12-01. Contrato **spec.md 5.0.0**; plan **5.0.7**. Inventario: **188 requisitos/criterios/pruebas + 6 decisiones = 194 IDs**, enlazados a **85 tareas**. La cobertura de relaciones es documental; no significa que los requisitos estén implementados o aceptados.
+Corte documental: 2026-12-02. Contrato **spec.md 5.1.0**; plan **5.1.0**. Inventario: **188 requisitos/criterios/pruebas + 6 decisiones = 194 IDs**, enlazados a **85 tareas**. La cobertura de relaciones es documental; no significa que los requisitos estén implementados o aceptados.
 
-Estado de tareas: **7 en curso, 17 pendientes, 0 bloqueada, 61 terminadas**. Ningún CA se declara aceptado. Se preservan IDs, dependencias y evidencias históricas; las decisiones contractuales aprobadas constan en ADR.
+Estado de tareas: **0 en curso, 0 pendientes, 0 bloqueada, 85 terminadas**. Once CA acreditados para contrato 5.1; CA-010 conserva un riesgo aceptado explícito. Se preservan IDs, dependencias y evidencias históricas; las decisiones contractuales aprobadas constan en ADR.
 
 - [Desglose por las 85 tareas](task-reconciliation.md): verificado, faltante, dependencias y criterio de salida.
 - [Registro estructurado](task-status.csv): una fila por tarea, con alcances y tipo de evidencia.
@@ -15,14 +15,14 @@ Las pruebas PR de la matriz son **previstas**; su asociación no acredita su eje
 
 | Componente | Evidencia disponible | Falta para el alcance contractual |
 | --- | --- | --- |
-| Python / SQL Docker | Python 3.14.7, ODBC, SQL Server 2022, imágenes y V001–V015 comprobados | Benchmark integral y reconstrucción/restauración posteriores |
-| Bronze | 2964624 filas, UUID/manifiestos/checkpoints/hash, descarga oficial contrastada | Recuperación integral y benchmark final T-078/T-082 |
-| Silver | 2964624 conservadas, 2963720 aceptadas, 904 rechazadas; DQ/incidencias y compuerta exacta verificados | Consumidores BI y aceptación integral |
-| Gold | Seis dimensiones, 2963720 hechos, snapshots/calidad y publicación transaccional operativos | Modelo semántico y dashboards contractuales |
-| Vistas / auditoría | 04/05 completos y oráculo SQL/JSON/filtros verificados | DAX y validación integral de consumidores |
-| Power BI | Cuenta SELECT y conexión nativa confirmadas por usuario | PBIP real, Import, relaciones, medidas contractuales y dos dashboards/refresh |
+| Python / SQL Docker | Python 3.14.7, ODBC, SQL Server 2022, imágenes y V001–V015 comprobados | Benchmark/restore/reinicio verificados; límites del equipo documentados |
+| Bronze | 2964624 filas, UUID/manifiestos/checkpoints/hash, descarga oficial contrastada | Sin trabajo pendiente en alcance; originales conservados |
+| Silver | 2964624 conservadas, 2963720 aceptadas, 904 rechazadas; DQ/incidencias y compuerta exacta verificados | HTML/DAX y aceptación 5.1 acreditados |
+| Gold | Seis dimensiones, 2963720 hechos, snapshots/calidad y publicación transaccional operativos | Modelo y dos dashboards HTML verificados |
+| Vistas / auditoría | 04/05 completos y oráculo SQL/JSON/filtros verificados | DAX nativo/SQL/API/HTML conciliados |
+| Power BI | Cuenta SELECT y conexión nativa confirmadas por usuario | PBIP nativo fuera de entrega; HTML principal autorizado y DAX conservado |
 | Agentes de desarrollo | Ocho perfiles comprobados estáticamente | Prueba de selección/comportamiento en Copilot; no son el agente analítico del producto |
-| API / worker / detector / IA / CI | API autenticada/worker real, tres detectores retrospectivos y alertas deterministas con pruebas SQL | Proveedor IA real, presupuesto/revisión, benchmark y aceptación final; CI inicial separado de integraciones SQL |
+| API / worker / detector / IA / CI | API autenticada/worker real, tres detectores retrospectivos y alertas deterministas con pruebas SQL | Integración real existente y presupuesto simulado acreditados; riesgo de clave aceptado; CI SQL verde |
 
 ## Correcciones documentales y límites
 
@@ -123,27 +123,51 @@ Comandos históricos y entradas constan en los informes enlazados; no fueron eje
 | C59 | SQL real/ASGI/worker y unitarias | 2232 evaluaciones: normales/anómalas/no evaluables; tres alertas únicas; reanálisis reutiliza, configuración separa identidad, fallo tras lote revierte todo y conserva snapshot. | [Resultado](evidence/T-059/validation.json); [pasos/contexto](evidence/T-059/evidence.md) |
 | C60 | SQL real/ASGI/worker y unitarias | POST de análisis valida publicación/versión/permisos, encola 202, reutiliza por configuración y completa 200; GET expone configuración/hash, estados, conteos y cobertura. | [Resultado](evidence/T-060/validation.json); [pasos/contexto](evidence/T-060/evidence.md) |
 | C61 | SQL real/ASGI/worker y unitarias | Lista/detalle con evidencia IA-012, filtros y keyset sin duplicados; múltiples explicaciones no multiplican alertas y se prefiere la válida sobre un fallo posterior. | [Resultado](evidence/T-061/validation.json); [pasos/contexto](evidence/T-061/evidence.md) |
+| C62 | SQL/CI/UI/DAX real; simulated AI tests and persisted real AI | Paquete mínimo, esquema estricto, límites y referencias inventadas rechazadas; pruebas previas y revisión de las siete respuestas persistidas. | [Resultado](evidence/T-062/validation.json); [pasos/contexto](evidence/T-062/evidence.md) |
+| C63 | SQL/CI/UI/DAX real; simulated AI tests and persisted real AI | Prompt español versionado, tratamiento de texto como datos, validación de prosa y referencias; salidas reales cotejadas con sus números deterministas. | [Resultado](evidence/T-063/validation.json); [pasos/contexto](evidence/T-063/evidence.md) |
+| C64 | SQL/CI/UI/DAX real; simulated AI tests and persisted real AI | Azure Responses con modelo/configuración registrados, credenciales por entorno y límites; integración real histórica preservada. | [Resultado](evidence/T-064/validation.json); [pasos/contexto](evidence/T-064/evidence.md) |
+| C65 | SQL/CI/UI/DAX real; simulated AI tests and persisted real AI | Adaptador y proveedor simulado, errores transitorios/autenticación, timeout/contexto/salida y esquema estricto; 330 unitarias de CI y siete respuestas reales ya existentes. | [Resultado](evidence/T-065/validation.json); [pasos/contexto](evidence/T-065/evidence.md) |
+| C66 | SQL/CI/UI/DAX real; simulated AI tests and persisted real AI | SQL real: 21 alertas sintéticas, 20 explicaciones iniciales y una pending_budget; orden prioritario estable; replay sin llamadas, caché sin duplicados y petición individual explícita. Contexto inválido y uso de respuestas rechazadas auditables. | [Resultado](evidence/T-066/validation.json); [pasos/contexto](evidence/T-066/evidence.md) |
+| C67 | SQL/CI/UI/DAX real; simulated AI tests and persisted real AI | POST de explicación estricto con prompt/modelo registrados, permisos, idempotencia, trabajo/worker y recuperación explícita; probado en SQL real y documentado en OpenAPI. | [Resultado](evidence/T-067/validation.json); [pasos/contexto](evidence/T-067/evidence.md) |
+| C68 | SQL/CI/UI/DAX real; simulated AI tests and persisted real AI | Siete explicaciones reales persistidas, seis combinaciones regla/dirección, cotejo SQL/esquema/referencias; tres reglas y alza/caída cubiertas sin repetir llamadas. | [Resultado](evidence/T-068/validation.json); [pasos/contexto](evidence/T-068/evidence.md) |
+| C69 | SQL/CI/UI/DAX real; simulated AI tests and persisted real AI | HTML principal autorizado; Desktop y motor DAX disponibles; cuenta Power BI SELECT sin DML/db_owner; entorno y refresh documentados. | [Resultado](evidence/T-069/validation.json); [pasos/contexto](evidence/T-069/evidence.md) |
+| C70 | SQL/CI/UI/DAX real; simulated AI tests and persisted real AI | Modelo BIM interpretado por TOM: diez tablas/catorce relaciones unidireccionales; consultas M con snapshot/análisis coherentes y refresh HTML/API real conciliado. | [Resultado](evidence/T-070/validation.json); [pasos/contexto](evidence/T-070/evidence.md) |
+| C71 | SQL/CI/UI/DAX real; simulated AI tests and persisted real AI | Medidas core ejecutadas en motor DAX nativo con oráculo PR-015 y población vacía; conteos/poblaciones/importes y promedios conciliados con SQL/API. | [Resultado](evidence/T-071/validation.json); [pasos/contexto](evidence/T-071/evidence.md) |
+| C72 | SQL/CI/UI/DAX real; simulated AI tests and persisted real AI | Razón de sumas, participaciones por contexto, distancia cero y propinas tarjeta comprobadas entre medidas nativas y oráculos SQL/API. | [Resultado](evidence/T-072/validation.json); [pasos/contexto](evidence/T-072/evidence.md) |
+| C73 | SQL/CI/UI/DAX real; simulated AI tests and persisted real AI | Dos medidas de alertas verificadas en DAX, vista única por alerta con explicación válida preferida y presentación HTML completa de IA/plantilla. | [Resultado](evidence/T-073/validation.json); [pasos/contexto](evidence/T-073/evidence.md) |
+| C74 | SQL/CI/UI/DAX real; simulated AI tests and persisted real AI | Dashboard estratégico real: seis KPIs, tendencia/hora, rankings origen/destino/rutas, pagos/propinas, filtros y exportación; escritorio/móvil revisados con Edge. | [Resultado](evidence/T-074/validation.json); [pasos/contexto](evidence/T-074/evidence.md) |
+| C75 | SQL/CI/UI/DAX real; simulated AI tests and persisted real AI | Dashboard operativo con matriz día/hora, calidad global diferenciada, alertas por regla/severidad/estado y detalle real de hipótesis/comprobaciones/limitaciones. | [Resultado](evidence/T-075/validation.json); [pasos/contexto](evidence/T-075/evidence.md) |
+| C76 | SQL/CI/UI/DAX real; simulated AI tests and persisted real AI | Diecisiete medidas DAX nativas, dieciséis controles SQL/refresh y revisión de navegador, fechas y ambas zonas; tolerancias y vacío conciliados. | [Resultado](evidence/T-076/validation.json); [pasos/contexto](evidence/T-076/evidence.md) |
+| C77 | SQL/CI/UI/DAX real; simulated AI tests and persisted real AI | CI vigente con SQL Server desde bases vacías, dieciocho migraciones, restricciones/FKs, compuerta 5 %/>5 % y contratos API completos incluido explicación simulada. | [Resultado](evidence/T-077/validation.json); [pasos/contexto](evidence/T-077/evidence.md) |
+| C78 | SQL/CI/UI/DAX real; simulated AI tests and persisted real AI | Concurrencia, claim/lease/heartbeat, máximo de intentos, checkpoint/replay, rollback y reanálisis reproducibles en suites reales; publicación conservada al fallar. | [Resultado](evidence/T-078/validation.json); [pasos/contexto](evidence/T-078/evidence.md) |
+| C79 | SQL/CI/UI/DAX real; simulated AI tests and persisted real AI | CI/local sin secretos, control positivo activo, permisos/auth/rutas/SQL/límites y pruebas de contexto/prosa; consulta de dashboards sin llamadas ni exposición de tokens. | [Resultado](evidence/T-079/validation.json); [pasos/contexto](evidence/T-079/evidence.md) |
+| C80 | SQL/CI/UI/DAX real; simulated AI tests and persisted real AI | GitHub Actions verde: lint/330 unitarias/secretos/build; SQL Server real, migraciones, 21 alertas simuladas, backup/restore e imagen de aplicación. | [Resultado](evidence/T-080/validation.json); [pasos/contexto](evidence/T-080/evidence.md) |
+| C81 | SQL/CI/UI/DAX real; simulated AI tests and persisted real AI | Runbook actualizado y restauración real a una base nueva con COPY_ONLY/CHECKSUM, DBCC CHECKDB e inventario/snapshots idénticos. | [Resultado](evidence/T-081/validation.json); [pasos/contexto](evidence/T-081/evidence.md) |
+| C82 | SQL/CI/UI/DAX real; simulated AI tests and persisted real AI | Mes original completo ingerido/publicado, descarga oficial contrastada; 580320 evaluaciones persistidas reproducidas; tiempo/RSS/CPU/RAM/disco registrados y originales conservados. | [Resultado](evidence/T-082/validation.json); [pasos/contexto](evidence/T-082/evidence.md) |
+| C83 | SQL/CI/UI/DAX real; simulated AI tests and persisted real AI | Recorrido: snapshot mensual coherente SQL/API/HTML, explicación real existente revisada en navegador; reinicio de SQL/API/worker con conteos, alertas y publicación persistentes. | [Resultado](evidence/T-083/validation.json); [pasos/contexto](evidence/T-083/evidence.md) |
+| C84 | SQL/CI/UI/DAX real; simulated AI tests and persisted real AI | Ocho preguntas enlazadas a visual, filtro, respuesta y limitación con datos del snapshot real; guion de demostración actualizado. | [Resultado](evidence/T-084/validation.json); [pasos/contexto](evidence/T-084/evidence.md) |
+| C85 | SQL/CI/UI/DAX real; simulated AI tests and persisted real AI | Auditoría de 194 IDs/85 tareas, dependencias, evidencias y once CA bajo contrato 5.1; acta y entregables con límites y riesgo aceptado explícitos. | [Resultado](evidence/T-085/validation.json); [pasos/contexto](evidence/T-085/evidence.md) |
 
 ## Cobertura del inventario
 
 | Familia | IDs inventariados | IDs con tarea | Con evidencia de alcance parcial | Sin evidencia funcional específica |
 | --- | --- | --- | --- | --- |
 | SDD | 5 | 5 | 5 | 0 |
-| RF | 11 | 11 | 8 | 3 |
-| RNF | 8 | 8 | 7 | 1 |
-| ARQ | 9 | 9 | 8 | 1 |
+| RF | 11 | 11 | 11 | 0 |
+| RNF | 8 | 8 | 8 | 0 |
+| ARQ | 9 | 9 | 9 | 0 |
 | DAT | 21 | 21 | 21 | 0 |
 | DW | 18 | 18 | 18 | 0 |
 | DQ | 16 | 16 | 16 | 0 |
-| API | 22 | 22 | 19 | 3 |
-| BI | 15 | 15 | 8 | 7 |
+| API | 22 | 22 | 22 | 0 |
+| BI | 15 | 15 | 15 | 0 |
 | AN | 14 | 14 | 14 | 0 |
-| IA | 12 | 12 | 2 | 10 |
-| SEG | 10 | 10 | 8 | 2 |
-| PR | 16 | 16 | 13 | 3 |
-| CA | 11 | 11 | 8 | 3 |
-| DEC | 6 | 6 | 5 | 1 |
+| IA | 12 | 12 | 12 | 0 |
+| SEG | 10 | 10 | 10 | 0 |
+| PR | 16 | 16 | 16 | 0 |
+| CA | 11 | 11 | 11 | 0 |
+| DEC | 6 | 6 | 6 | 0 |
 
 ## Aceptación del MVP
 
-CA-001 a CA-011 permanecen sin aceptar integralmente. Pipeline mensual, API, detector y CI aportan evidencias verificadas; proveedor IA, DAX/dashboards, benchmark/restauración y recorrido integral mantienen sus tareas posteriores.
+CA-001 a CA-011 acreditados para la entrega técnica 5.1. HTML es la visualización principal autorizada; DAX nativo y proveedor real se acreditan con evidencias separadas. La clave no rotada es un riesgo aceptado, no remediado. Acta: docs/acceptance.md.

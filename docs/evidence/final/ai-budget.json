@@ -1,0 +1,43 @@
+{
+  "result": "passed",
+  "command": "python tests/integration/test_ai_budget.py",
+  "database": "TransitBI_analysis_a062eaf8",
+  "analysis_id": "0e36f1a9-a0e1-407c-b859-490effa4bfbc",
+  "provider": "simulated",
+  "real_sql_server": true,
+  "new_real_provider_calls": 0,
+  "checks": [
+    {
+      "name": "twenty_calls_only",
+      "passed": true
+    },
+    {
+      "name": "twenty_one_pending_budget",
+      "passed": true
+    },
+    {
+      "name": "stable_priority_excludes_lowest_relative_last",
+      "passed": true
+    },
+    {
+      "name": "initial_replay_no_extra_cost",
+      "passed": true
+    },
+    {
+      "name": "cache_no_duplicate_valid_rows",
+      "passed": true
+    },
+    {
+      "name": "explicit_individual_request_only_one",
+      "passed": true
+    },
+    {
+      "name": "all_original_alerts_unchanged",
+      "passed": true
+    }
+  ],
+  "check_count": 7,
+  "initial_calls": 20,
+  "replay_calls": 0,
+  "explicit_calls": 1
+}

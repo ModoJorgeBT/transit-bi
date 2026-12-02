@@ -1,0 +1,69 @@
+{
+  "result": "passed",
+  "verified_at_utc": "2026-12-02T06:24:23.250Z",
+  "command": "python tests/integration/test_browser.py",
+  "browser": "Microsoft Edge headless/CDP",
+  "real_sql_api": true,
+  "new_provider_calls": 0,
+  "checks": [
+    {
+      "name": "public_shell_renders",
+      "passed": true
+    },
+    {
+      "name": "real_month_loaded",
+      "passed": true
+    },
+    {
+      "name": "six_kpi_cards",
+      "passed": true
+    },
+    {
+      "name": "charts_and_routes_render",
+      "passed": true
+    },
+    {
+      "name": "token_not_in_dom",
+      "passed": true
+    },
+    {
+      "name": "operational_quality_reconciles",
+      "passed": true
+    },
+    {
+      "name": "server_severity_filter_has_medium_results",
+      "passed": true
+    },
+    {
+      "name": "real_explanation_origin",
+      "passed": true
+    },
+    {
+      "name": "real_explanation_sections",
+      "passed": true
+    },
+    {
+      "name": "date_and_both_zone_filters",
+      "passed": true
+    },
+    {
+      "name": "quality_whole_file_label_consistent",
+      "passed": true
+    },
+    {
+      "name": "mobile_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "name": "no_javascript_exceptions",
+      "passed": true
+    }
+  ],
+  "check_count": 13,
+  "screenshots": [
+    "strategic-desktop.png",
+    "operational-desktop.png",
+    "real-explanation.png",
+    "strategic-mobile.png"
+  ]
+}

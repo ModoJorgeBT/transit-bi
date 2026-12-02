@@ -1,0 +1,65 @@
+{
+  "result": "passed",
+  "command": "python tests/integration/test_warehouse.py",
+  "database": "TransitBI_api_306ca026",
+  "real_sql_server": true,
+  "fresh_databases": true,
+  "migrations": 18,
+  "fk_disabled_or_untrusted": 0,
+  "constraints": "passed",
+  "executed_suites": [
+    "tests/integration/validate_pipeline.py",
+    "tests/integration/api/test_data_contracts.py",
+    "tests/integration/api/test_metric_oracle.py",
+    "tests/integration/api/test_analyses.py"
+  ],
+  "pipeline_checks": 45,
+  "recovery_concurrency_gate_checks": [
+    {
+      "name": "repeated_load_idempotent",
+      "passed": true
+    },
+    {
+      "name": "over_five_percent_sql_gate",
+      "passed": true
+    },
+    {
+      "name": "failed_gate_diagnostic_persisted",
+      "passed": true
+    },
+    {
+      "name": "failed_gate_no_publication",
+      "passed": true
+    },
+    {
+      "name": "failed_gate_preserves_previous_publication",
+      "passed": true
+    },
+    {
+      "name": "two_consumers_one_claim",
+      "passed": true
+    },
+    {
+      "name": "heartbeat_extends_lease_120_seconds",
+      "passed": true
+    },
+    {
+      "name": "unexpired_lease_not_reclaimed",
+      "passed": true
+    },
+    {
+      "name": "expired_lease_recovered",
+      "passed": true
+    },
+    {
+      "name": "third_attempt_claimed",
+      "passed": true
+    },
+    {
+      "name": "maximum_three_attempts",
+      "passed": true
+    }
+  ],
+  "ai_phase": "explanation endpoint tested with simulated provider; no paid calls",
+  "provenance": "GitHub Actions 46823751777, SQL Server job, commit 99c32aa1ec2c90f1b2474e7546c8e53ee6763af4"
+}
