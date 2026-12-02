@@ -1,4 +1,4 @@
-"""T-053..061: real SQL/worker/ASGI, deterministic full-month synthetic oracle."""
+"""T-053..061 and T-066: real SQL/worker/ASGI, deterministic full-month synthetic oracle."""
 
 from contextlib import closing
 from copy import deepcopy
@@ -8,6 +8,7 @@ import importlib
 import json
 from pathlib import Path
 import sys
+from types import SimpleNamespace
 from uuid import uuid4
 
 ROOT=Path(__file__).resolve().parents[3]
@@ -88,6 +89,32 @@ def main():
     check('severity_filter',len(request(app,'/api/v1/alerts',token=reader,query=query+'&severity=high')[1]['items'])==2)
     check('rule_filter',len(request(app,'/api/v1/alerts',token=reader,query=query+'&rule_id=amount_hourly')[1]['items'])==1)
     check('explanation_filter',len(request(app,'/api/v1/alerts',token=reader,query=query+'&explanation_status=skipped_disabled')[1]['items'])==3)
+    service=importlib.import_module('ai_agent.service')
+    ai=importlib.import_module('ai_agent.providers')
+    model=ai.load_model(SimpleNamespace(ai_models_path=ROOT/'infra/docker/config/models.json',ai_model_config_id='azure-foundry-gpt-4-1-mini-v1'))
+    prompt=service.prompt_text()
+    def latest_states(connection,text):
+        rows=connection.cursor().execute("SELECT e.alert_id,e.state FROM ops.AlertExplanation e JOIN ops.Alert a ON a.alert_id=e.alert_id WHERE a.analysis_id=? AND e.prompt_hash=? ORDER BY e.created_at_utc,e.explanation_id",created['analysis_id'],hashlib.sha256(text.encode()).hexdigest()).fetchall()
+        return {alert:state for alert,state in rows}
+    with closing(worker.connect()) as connection:
+        first=ai.Simulated()
+        service.explain_analysis(connection,created['analysis_id'],first,model,budget=2)
+        check('budget_caps_provider_calls',first.calls==2)
+        check('budget_overflow_is_pending',sorted(latest_states(connection,prompt).values())==['pending_budget','succeeded','succeeded'])
+        second=ai.Simulated()
+        service.explain_analysis(connection,created['analysis_id'],second,model,budget=2)
+        check('cache_hits_do_not_consume_budget',second.calls==1 and set(latest_states(connection,prompt).values())=={'succeeded'})
+        third=ai.Simulated()
+        service.explain_analysis(connection,created['analysis_id'],third,model,budget=20)
+        check('cached_reanalysis_makes_no_calls',third.calls==0)
+        failing=prompt+'\n# fallo controlado'
+        broken=ai.Simulated(failures=[ai.ProviderError('provider_failed')])
+        service.explain_analysis(connection,created['analysis_id'],broken,model,budget=1,prompt=failing)
+        evidence_kept=connection.cursor().execute("SELECT COUNT(*) FROM ops.AlertExplanation e JOIN ops.Alert a ON a.alert_id=e.alert_id WHERE a.analysis_id=? AND e.state='failed' AND e.error_code='provider_failed' AND e.explanation_json IS NOT NULL",created['analysis_id']).fetchone()[0]
+        check('failure_keeps_template_evidence',evidence_kept==1 and broken.calls==1)
+        recovered=ai.Simulated()
+        service.explain_analysis(connection,created['analysis_id'],recovered,model,budget=20,prompt=failing)
+        check('failed_explanation_recovers_without_new_alerts',recovered.calls==3 and set(latest_states(connection,failing).values())=={'succeeded'} and len(request(app,'/api/v1/alerts',token=reader,query=query)[1]['items'])==3)
     check('invalid_limit_cursor_422',request(app,'/api/v1/alerts',token=reader,query=query+'&limit=101')[0]==422 and request(app,'/api/v1/alerts',token=reader,query=query+'&cursor=invalid')[0]==422)
     check('missing_analysis_and_alert_404',request(app,'/api/v1/analyses/'+str(uuid4()),token=reader)[0]==404 and request(app,'/api/v1/alerts/'+str(uuid4()),token=reader)[0]==404)
     pipeline=importlib.import_module('monitoring.anomalies.pipeline')

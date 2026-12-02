@@ -1,8 +1,8 @@
 {
   "result": "passed",
-  "database": "TransitBI_analysis_6a758672",
-  "snapshot_id": "62c4e657-b9f8-4dc8-9921-c926f2f72ac1",
-  "analysis_id": "580a945f-c78c-4250-8c9c-56e18c04d065",
+  "database": "TransitBI_analysis_5bf7474d",
+  "snapshot_id": "cf605754-c8e7-49ef-ae06-fa134e479817",
+  "analysis_id": "aa54b894-d71c-4a63-a9c1-1742d2780b52",
   "input_rows": 3031,
   "summary": {
     "normal": 88,
@@ -116,6 +116,30 @@
       "passed": true
     },
     {
+      "name": "budget_caps_provider_calls",
+      "passed": true
+    },
+    {
+      "name": "budget_overflow_is_pending",
+      "passed": true
+    },
+    {
+      "name": "cache_hits_do_not_consume_budget",
+      "passed": true
+    },
+    {
+      "name": "cached_reanalysis_makes_no_calls",
+      "passed": true
+    },
+    {
+      "name": "failure_keeps_template_evidence",
+      "passed": true
+    },
+    {
+      "name": "failed_explanation_recovers_without_new_alerts",
+      "passed": true
+    },
+    {
       "name": "invalid_limit_cursor_422",
       "passed": true
     },
@@ -152,7 +176,7 @@
       "passed": true
     }
   ],
-  "check_count": 33,
+  "check_count": 39,
   "real_sql_server": true,
   "llm_called": false,
   "command": "python tests/integration/api/test_analyses.py",
