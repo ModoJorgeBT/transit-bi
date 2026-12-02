@@ -79,6 +79,11 @@ def publication(connection,snapshot_id):
     return one(connection,'SELECT snapshot_id,run_id,service,period,catalog_version,published_at_utc,is_active FROM ops.v_run_manifest WHERE snapshot_id=? AND state=\'succeeded\'',str(snapshot_id))
 
 
+def explanation_summary(connection,analysis_id):
+    rows=many(connection,'SELECT explanation_state,COUNT_BIG(*) AS alerts FROM gold.vw_fact_alert WHERE analysis_id=? GROUP BY explanation_state',str(analysis_id))
+    return {row['explanation_state']:row['alerts'] for row in rows}
+
+
 def metrics(connection,snapshot_id,start=None,end=None,pickup=None,dropoff=None):
     published=publication(connection,snapshot_id)
     period=date.fromisoformat(published['period'])

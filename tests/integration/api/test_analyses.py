@@ -107,6 +107,7 @@ def main():
         third=ai.Simulated()
         service.explain_analysis(connection,created['analysis_id'],third,model,budget=20)
         check('explicit_larger_test_budget_explains_remaining',third.calls==1)
+        check('analysis_explanation_counts_follow_persisted_state',request(app,'/api/v1/analyses/'+created['analysis_id'],token=reader)[1]['summary']['explanations']=={'succeeded':3})
         failing=prompt+'\n# fallo controlado'
         broken=ai.Simulated(failures=[ai.ProviderError('provider_failed')])
         service.explain_analysis(connection,created['analysis_id'],broken,model,budget=1,prompt=failing)

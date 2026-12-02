@@ -86,6 +86,7 @@ def dashboard(snapshot_id:UUID,date_from:date|None=None,date_to:date|None=None,p
         alerts=db.many(connection,f'SELECT TOP(100) alert_id,rule_id,bucket_start_local,pickup_zone_key,severity,observed_value,baseline_median,relative_deviation,explanation_state FROM gold.vw_fact_alert WHERE {awhere} ORDER BY CASE severity WHEN \'high\' THEN 0 ELSE 1 END,bucket_start_local,pickup_zone_key,rule_id',*aargs)
         import json
         analysis['summary']=json.loads(analysis.pop('summary_json') or '{}')
+        analysis['summary']['explanations']=db.explanation_summary(connection,analysis['analysis_id'])
     return {'snapshot':db.publication(connection,snapshot_id),'metrics':metrics,'zones':zones,
             'daily':grouped('pickup_date_key','pickup_date_key'),'hourly':grouped('pickup_time_key','pickup_time_key'),
             'heatmap':grouped('pickup_date_key,pickup_time_key','pickup_date_key,pickup_time_key'),

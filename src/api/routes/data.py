@@ -96,6 +96,7 @@ def get_analysis(analysis_id:UUID,connection=Depends(connection)):
     row=db.one(connection,'SELECT analysis_id,snapshot_id,job_id,state,rules_version,config_hash,config_json,started_at_utc,finished_at_utc,summary_json,unknown_zone_trips FROM ops.AnalysisRun WHERE analysis_id=?',str(analysis_id))
     row['configuration']=json.loads(row.pop('config_json'))
     row['summary']=json.loads(row.pop('summary_json') or '{}')
+    row['summary']['explanations']=db.explanation_summary(connection,analysis_id)
     row['analysis_mode']='retrospective'
     return row
 
