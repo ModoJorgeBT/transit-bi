@@ -1,0 +1,153 @@
+{
+  "conclusion": "success",
+  "createdAt": "2026-12-02T00:31:49Z",
+  "databaseId": 46779663119,
+  "headSha": "2c9b2e0a8511e02e3ded3f66f154888862cc26ad",
+  "jobs": [
+    {
+      "completedAt": "2026-12-02T00:33:23Z",
+      "conclusion": "success",
+      "databaseId": 143114197723,
+      "name": "Python 3.14 \u2014 lint, fixtures y secretos",
+      "startedAt": "2026-12-02T00:31:51Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-02T00:31:53Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-02T00:31:52Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T00:32:02Z",
+          "conclusion": "success",
+          "name": "Checkout sin credenciales persistidas",
+          "number": 2,
+          "startedAt": "2026-12-02T00:31:53Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T00:32:45Z",
+          "conclusion": "success",
+          "name": "Python fijado",
+          "number": 3,
+          "startedAt": "2026-12-02T00:32:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T00:32:46Z",
+          "conclusion": "success",
+          "name": "Verificar pol\u00edtica de archivos",
+          "number": 4,
+          "startedAt": "2026-12-02T00:32:45Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T00:33:04Z",
+          "conclusion": "success",
+          "name": "Instalar dependencias con hashes",
+          "number": 5,
+          "startedAt": "2026-12-02T00:32:46Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T00:33:05Z",
+          "conclusion": "success",
+          "name": "Verificar dependencias",
+          "number": 6,
+          "startedAt": "2026-12-02T00:33:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T00:33:06Z",
+          "conclusion": "success",
+          "name": "Lint completo del c\u00f3digo",
+          "number": 7,
+          "startedAt": "2026-12-02T00:33:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T00:33:06Z",
+          "conclusion": "success",
+          "name": "Preparar directorios de prueba en checkout limpio",
+          "number": 8,
+          "startedAt": "2026-12-02T00:33:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T00:33:11Z",
+          "conclusion": "success",
+          "name": "Pruebas unitarias con fixtures sint\u00e9ticos",
+          "number": 9,
+          "startedAt": "2026-12-02T00:33:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T00:33:13Z",
+          "conclusion": "success",
+          "name": "Construir paquete sin red",
+          "number": 10,
+          "startedAt": "2026-12-02T00:33:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T00:33:14Z",
+          "conclusion": "success",
+          "name": "Preparar esc\u00e1ner fijado y verificar checksum",
+          "number": 11,
+          "startedAt": "2026-12-02T00:33:13Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T00:33:18Z",
+          "conclusion": "success",
+          "name": "Escanear historial y candidatos con control positivo",
+          "number": 12,
+          "startedAt": "2026-12-02T00:33:14Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T00:33:19Z",
+          "conclusion": "success",
+          "name": "Conservar solo resultados sanitizados",
+          "number": 13,
+          "startedAt": "2026-12-02T00:33:18Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T00:33:19Z",
+          "conclusion": "success",
+          "name": "Post Python fijado",
+          "number": 25,
+          "startedAt": "2026-12-02T00:33:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T00:33:21Z",
+          "conclusion": "success",
+          "name": "Post Checkout sin credenciales persistidas",
+          "number": 26,
+          "startedAt": "2026-12-02T00:33:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T00:33:21Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 27,
+          "startedAt": "2026-12-02T00:33:21Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/ModoJorgeBT/transit-bi/actions/runs/46779663119/job/143114197723"
+    }
+  ],
+  "status": "completed",
+  "updatedAt": "2026-12-02T00:33:24Z",
+  "url": "https://github.com/ModoJorgeBT/transit-bi/actions/runs/46779663119",
+  "unit_tests_passed": 284,
+  "sql_integration_in_ci": false,
+  "command": "gh run view 46779663119; gh run download 46779663119 --name ci-results-46779663119"
+}

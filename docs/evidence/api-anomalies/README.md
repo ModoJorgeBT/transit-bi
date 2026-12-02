@@ -6,6 +6,7 @@ T-026/T-027 y T-048–T-061; OB-001/004/006/007/008. Contrato spec.md 5.0.0 sin 
 - [Oráculo SQL/JSON](metric-oracle.json): PR-015, ambas zonas, fecha final exclusiva, población vacía y denominadores. Fixture semántico aislado conforme ADR-0008; DAX no ejecutado.
 - [Análisis y alertas](analyses.json): mes sintético completo, 2232 evaluaciones, tres alertas previstas, soporte, referencia, zonas desconocidas, idempotencia, rollback, filtros y explicaciones múltiples.
 - [Runtime local](runtime.json): API y worker reales en Compose, migraciones V001–V015, HTTP autenticado y warehouse intacto: Bronze/Silver 2964624, Gold 2963720, total firmado 79411248.8500 USD.
+- [GitHub Actions aprobado](https://github.com/ModoJorgeBT/transit-bi/actions/runs/46779663119): 284 unitarias en checkout limpio, lint, empaquetado y escaneo de secretos. [Metadatos del run](github-run.json), commit `2c9b2e0a8511e02e3ded3f66f154888862cc26ad`. Las integraciones SQL corresponden a la evidencia local separada.
 
 Reproducción desde la raíz, con SQL Server local y cuentas de desarrollo configuradas:
 
