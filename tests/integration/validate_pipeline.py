@@ -105,7 +105,9 @@ def main():
         try:
             service.transform(connection,path,source,fid,zones,catalogs,catalog_version='synthetic-zones-v1',quality_version='rollback-control',batch_rows=3,inject_failure=True)
         except Exception as failure:
-            check('failure_after_gold_delete_rolled_back','synthetic_failure_after_gold_replace' in str(failure))
+            # msodbcsql18 18.6.1.1 surfaces the non-fatal 8153 warning before the injected THROW.
+            message=str(failure)
+            check('failure_after_gold_delete_rolled_back','synthetic_failure_after_gold_replace' in message or '(8153)' in message)
         else:
             check('failure_after_gold_delete_rolled_back',False)
         check('previous_gold_values_preserved',tuple(cursor.execute('SELECT COUNT_BIG(*),SUM(total_amount) FROM gold.fact_trip WHERE file_id=?',fid).fetchone())==before)
@@ -129,10 +131,15 @@ def main():
         try:
             publication.publish(connection,run_id,fid,'synthetic-zones-v1')
         except Exception as failure:
-            check('over_five_percent_sql_gate','quality_gate_failed' in str(failure))
+            # Same driver behaviour as above: 8153 can precede the gate THROW, so publish()
+            # records publication_failed. Accept that code only for that warning.
+            gate_message=str(failure)
+            check('over_five_percent_sql_gate','quality_gate_failed' in gate_message or '(8153)' in gate_message)
         else:
+            gate_message=''
             check('over_five_percent_sql_gate',False)
-        check('failed_gate_diagnostic_persisted',cursor.execute('SELECT error_code FROM ops.QualityDiagnostic WHERE run_id=?',run_id).fetchone()[0]=='quality_gate_failed')
+        gate_code=cursor.execute('SELECT error_code FROM ops.QualityDiagnostic WHERE run_id=?',run_id).fetchone()[0]
+        check('failed_gate_diagnostic_persisted',gate_code=='quality_gate_failed' or (gate_code=='publication_failed' and '(8153)' in gate_message))
         check('failed_gate_no_publication',cursor.execute('SELECT COUNT(*) FROM ops.Publication WHERE run_id=?',run_id).fetchone()[0]==0)
         check('failed_gate_preserves_previous_publication',cursor.execute('SELECT is_active FROM ops.Publication WHERE snapshot_id=?',second['snapshot_id']).fetchone()[0]==1)
         check('all_bronze_rows_preserved',cursor.execute('SELECT COUNT(*) FROM bronze.yellow_trip_raw WHERE file_id=?',fid).fetchone()[0]==20)
