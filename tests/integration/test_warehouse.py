@@ -17,7 +17,9 @@ def main():
     commands=['tests/integration/validate_pipeline.py','tests/integration/api/test_data_contracts.py','tests/integration/api/test_metric_oracle.py','tests/integration/api/test_analyses.py']
     for script in commands:
         result=subprocess.run([sys.executable,script],cwd=ROOT,capture_output=True,text=True,encoding='utf-8',errors='replace')
-        (ROOT/'.cache'/(Path(script).stem+'-final.log')).write_text(result.stdout+result.stderr,encoding='utf-8')
+        logs=ROOT/'.cache/ci-results'
+        logs.mkdir(parents=True,exist_ok=True)
+        (logs/(Path(script).stem+'-final.log')).write_text(result.stdout+result.stderr,encoding='utf-8')
         assert result.returncode==0,'Integration failed: '+script+'; inspect local sanitized log'
     database=json.loads((ROOT/'.cache/api-database.json').read_text())['database']
     load=importlib.import_module('api.settings').load_settings

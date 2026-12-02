@@ -97,5 +97,5 @@ jobs:
           name: sql-results-${{ github.run_id }}
           path: |
             docs/evidence/final/
-            .cache/*-final.log
+            .cache/ci-results/
           retention-days: 7
