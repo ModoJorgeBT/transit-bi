@@ -3,7 +3,10 @@
 from dataclasses import dataclass
 import json
 from pathlib import Path
+import socket
 import time
+import urllib.error
+import urllib.request
 from uuid import uuid4
 
 from ai_agent.evidence import serialize
@@ -75,6 +78,68 @@ class CopilotNative:
                     raise ProviderError('invalid_bridge_response') from None
             time.sleep(0.1)
         raise ProviderError('timeout',transient=True)
+
+
+EXPLANATION_JSON_SCHEMA={
+    'type':'object',
+    'additionalProperties':False,
+    'required':['alert_id','summary','hypotheses','recommended_checks','limitations','evidence_refs'],
+    'properties':{
+        'alert_id':{'type':'string'},
+        'summary':{'type':'string','maxLength':800},
+        'hypotheses':{'type':'array','items':{'type':'string','maxLength':300},'maxItems':3},
+        'recommended_checks':{'type':'array','items':{'type':'string','maxLength':300},'minItems':1,'maxItems':5},
+        'limitations':{'type':'array','items':{'type':'string','maxLength':300},'minItems':1,'maxItems':5},
+        'evidence_refs':{'type':'array','items':{'type':'string'},'minItems':1,'maxItems':30},
+    },
+}
+
+
+def _post_azure(url,body,api_key,timeout):
+    request=urllib.request.Request(url,data=json.dumps(body).encode('utf-8'),method='POST',headers={'Content-Type':'application/json','api-key':api_key})
+    try:
+        with urllib.request.urlopen(request,timeout=timeout) as response:
+            return json.loads(response.read().decode('utf-8'))
+    except urllib.error.HTTPError as failure:
+        failure.read()
+        raise ProviderError(_AZURE_STATUS_CODES.get(failure.code,'provider_failed'),transient=failure.code in {429,500,502,503,504}) from None
+    except (TimeoutError,socket.timeout):
+        raise ProviderError('timeout',transient=True) from None
+    except urllib.error.URLError:
+        raise ProviderError('unavailable',transient=True) from None
+    except ValueError:
+        raise ProviderError('invalid_bridge_response') from None
+
+
+_AZURE_STATUS_CODES={401:'authentication',403:'authentication',429:'quota',500:'unavailable',502:'unavailable',503:'unavailable',504:'unavailable'}
+
+
+class AzureResponses:
+    """Azure AI Foundry Responses API with strict json_schema; the key only travels in the api-key header."""
+    def __init__(self,endpoint,api_key,transport=_post_azure):
+        self.endpoint=endpoint
+        self.api_key=api_key
+        self.transport=transport
+
+    def complete(self,prompt,package,schema,config):
+        if not config.get('model'):
+            raise ProviderError('model_not_selected')
+        body={
+            'model':config['model'],
+            'instructions':prompt,
+            'input':'Responde en JSON con exactamente los campos del esquema.\n'+serialize(package),
+            'max_output_tokens':config['max_output_tokens'],
+            'text':{'format':{'type':'json_schema','name':'explanation','strict':True,'schema':EXPLANATION_JSON_SCHEMA}},
+        }
+        data=self.transport(self.endpoint,body,self.api_key,config['timeout_seconds'])
+        if data.get('status')!='completed':
+            incomplete=(data.get('incomplete_details') or {}).get('reason')
+            raise ProviderError('output_limit' if incomplete=='max_output_tokens' else 'provider_failed')
+        text=data.get('output_text')
+        if text is None:
+            text=''.join(part.get('text','') for item in data.get('output',[]) for part in item.get('content',[]) if part.get('type')=='output_text')
+        usage=data.get('usage') or {}
+        return Result(text,usage.get('input_tokens'),usage.get('output_tokens'))
 
 
 class Simulated:
