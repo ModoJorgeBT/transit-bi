@@ -36,7 +36,7 @@
     "pricing_basis": "GPT-4.1-mini Standard Global: 0.40 input / 1.60 output USD per 1M tokens",
     "schema_accepted": true,
     "response_validation": "rejected with unsupported_prose_claim: the summary repeated the zone name, which the T-063 guard blocks",
-    "notes": "Two earlier calls were made during diagnosis: one HTTP 400 (input lacked the word 'json' for json_object format) and one HTTP 200 with json_object that failed schema validation. Neither is counted as acceptance."
+    "notes": "Two earlier calls were made during diagnosis: one HTTP 400 (input lacked the word 'json' for json_object format) and one HTTP 200 with json_object that failed schema validation. Neither is counted as acceptance. After the live call, src/ai_agent/prompts/v1.txt was changed to forbid numbers, dates, codes, URLs and zone names in prose; that change was NOT verified live and requires a new authorized call (T-068)."
   },
   "secrets": "The API key is not stored in the repository or in this evidence file."
 }
