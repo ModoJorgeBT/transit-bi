@@ -22,8 +22,10 @@
       "max_context_characters": 6000,
       "max_attempts": 3,
       "initial_explanations": 20,
-      "billing": "Azure AI Foundry pay-as-you-go; precio por token pendiente de confirmar en la tarifa vigente",
+      "billing": "Azure AI Foundry pay-as-you-go, Standard, GPT-4.1-mini-2025-04-14 Global (captura de tarifa del usuario)",
       "cost_per_token_usd": null,
+      "cost_per_million_tokens_usd": {"input": 0.40, "cached_input": 0.10, "output": 1.60},
+      "pricing_source": "Tarifa Azure AI Foundry capturada por el usuario; verificar vigencia antes de presupuestar",
       "endpoint_env": "AI_ENDPOINT",
       "api_key_env": "AI_API_KEY"
     }

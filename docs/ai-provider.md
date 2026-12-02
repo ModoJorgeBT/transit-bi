@@ -10,7 +10,7 @@ Estado: **configurado, pendiente de validación en vivo**. La llamada real al pr
 | Proveedor | Azure AI Foundry, API de respuestas (`provider: azure_openai_responses`) |
 | Modelo | `gpt-4.1-mini` |
 | Límites | 30 s de timeout, 800 tokens de salida, 6 000 caracteres de contexto, 3 intentos, 20 explicaciones por análisis |
-| Costo | Pendiente: `cost_per_token_usd` es `null` hasta confirmar la tarifa vigente |
+| Costo | USD por millón de tokens (Standard, Global): entrada 0.40, entrada en caché 0.10, salida 1.60. Fuente: tarifa capturada por el usuario; confirmar vigencia antes de presupuestar. |
 
 Registro: `infra/docker/config/models.json`.
 
