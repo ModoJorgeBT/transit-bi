@@ -81,7 +81,7 @@ jobs:
           sudo apt-get update -qq
           sudo ACCEPT_EULA=Y apt-get install -y msodbcsql18=18.6.1.1-1 unixodbc
       - name: Dependencias Linux con hashes
-        run: python -m pip --isolated install --only-binary=:all: --require-hashes -r requirements-linux-py314.lock
+        run: "python -m pip --isolated install --only-binary=:all: --require-hashes -r requirements-linux-py314.lock"
       - name: SQL efímero con secretos generados
         run: python infra/ci/prepare_integration.py
       - name: Suites completas sobre bases vacías SQL Server
