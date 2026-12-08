@@ -129,7 +129,7 @@ class AzureResponses:
             'instructions':prompt,
             'input':'Responde en JSON con exactamente los campos del esquema.\n'+serialize(package),
             'max_output_tokens':config['max_output_tokens'],
-            'text':{'format':{'type':'json_schema','name':'explanation','strict':True,'schema':EXPLANATION_JSON_SCHEMA}},
+            'text':{'format':{'type':'json_schema','name':'explanation','strict':True,'schema':schema}},
         }
         data=self.transport(self.endpoint,body,self.api_key,config['timeout_seconds'])
         if data.get('status')!='completed':

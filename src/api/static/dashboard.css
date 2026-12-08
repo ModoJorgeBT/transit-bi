@@ -3,3 +3,10 @@
 .card-head{gap:12px;flex-wrap:wrap}#alerts{max-height:480px;overflow:auto}#detail h4{font-size:13px;margin:20px 0 7px}#detail ul{font-size:12px;padding-left:20px}#detail li{margin-bottom:5px}
 
 .weekday-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:12px}.weekday-strip span{border-radius:5px;background:#f2f6eb;text-align:center;padding:7px 2px}.weekday-strip small{display:block;color:#76856c;font-size:9px}.weekday-strip b{font-size:10px;font-weight:600}
+
+/* T-087 / CHAT-001: accessible data assistant, shared by both dashboard views. */
+.chat-card{margin-top:24px}.chat-form{display:flex;align-items:flex-end;gap:16px}.chat-form label{flex:1;font-size:12px;display:flex;flex-direction:column;gap:8px}.chat-form textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:68px;border:1px solid #cbd4c5;border-radius:10px;padding:12px;font:inherit;background:#fff;color:#203b30}.chat-form textarea:focus-visible{outline:2px solid #476b3e;outline-offset:2px}.chat-history{max-height:500px;overflow:auto;overflow-wrap:anywhere}.chat-entry{padding:16px;margin-bottom:12px;border:1px solid #e1e7dc;border-radius:12px;background:#f7faf4}.chat-entry h4{margin:0 0 8px}.chat-answer{white-space:pre-wrap;line-height:1.7}.chat-entry details{font-size:12px}.chat-entry summary{cursor:pointer}.chat-form button:disabled{opacity:.5;cursor:default}@media(max-width:700px){.chat-form{flex-direction:column;align-items:stretch}.chat-form label{width:100%}.chat-card .card-head{flex-wrap:wrap;gap:12px}}
+
+#chat-clear{border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--dark);background:var(--paper)}#chat-title{scroll-margin-top:24px}@media(max-width:760px){header{flex-wrap:wrap}.status{width:100%;flex-wrap:wrap;justify-content:flex-start}.status span:not(.dot){display:inline}}
+
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{min-width:0;padding:16px 14px}.kpi-value{font-size:clamp(16px,4vw,24px);overflow-wrap:anywhere}}

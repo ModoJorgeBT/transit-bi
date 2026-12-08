@@ -25,6 +25,7 @@ class Settings(BaseModel):
     download_max_bytes: int = Field(default=1073741824, gt=0)
     api_max_body_bytes: int = Field(default=65536, gt=0)
     batch_rows: int = Field(default=10000, ge=1, le=50000)
+    chat_enabled: bool = False  # T-087 / CHAT-004: independent from alert explanations.
 
     @field_validator("server")
     @classmethod
@@ -56,5 +57,6 @@ def load_settings(env_file=None, *, identity="WORKER", database=None):
                     password=values.get("SQL_PASSWORD","") if not env_file else values.get(f"SQLSERVER_{identity}_PASSWORD",""),
                     code_commit=values.get('TRANSIT_CODE_COMMIT','uncommitted'),
                     reader_token=values.get('API_READER_TOKEN',''),operator_token=values.get('API_OPERATOR_TOKEN',''),
+                    chat_enabled=values.get('AI_CHAT_ENABLED','false'),
                     raw_dir=values.get("DATA_RAW_DIR","data/raw"), processed_dir=values.get("DATA_PROCESSED_DIR","data/processed"),
                     batch_rows=values.get("INGESTION_BATCH_ROWS",10000), download_max_bytes=values.get("DOWNLOAD_MAX_BYTES",1073741824), api_max_body_bytes=values.get("API_MAX_BODY_BYTES",65536))

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="940" viewBox="0 0 1400 940">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#637d70"/></marker><style>text{font-family:'Segoe UI',Arial,sans-serif;fill:#19382f}.title{font-size:31px;font-weight:700}.sub{font-size:16px;fill:#617a6e}.label{font-size:20px;font-weight:600}.small{font-size:15px;fill:#506c5f}.node{fill:white;stroke:#cedccd;stroke-width:2}.dark{fill:#19382f;stroke:#19382f}.white{fill:white}.edge{fill:none;stroke:#637d70;stroke-width:2.5;marker-end:url(#arrow)}.dash{stroke-dasharray:6 5}</style></defs>
+<rect width="1400" height="940" fill="#f4f6f2"/>
+<rect width="1400" height="14" fill="#ccf36b"/>
+<text x="55" y="66" class="title">TRANSIT BI · Arquitectura de la POC</text>
+<text x="55" y="98" class="sub">Contrato 5.3.0 · Diciembre 2026 · Lotes mensuales, evidencia y publicaciones aisladas</text>
+<rect x="45" y="130" width="1310" height="650" rx="25" fill="#e9efe5"/>
+<text x="68" y="162" class="small">EQUIPO LOCAL · DOCKER COMPOSE</text>
+<rect x="70" y="190" width="235" height="94" rx="14" class="node"/>
+<text x="91" y="226" class="label">Fuentes TLC</text><text x="91" y="253" class="small">Viajes Parquet + zonas CSV</text>
+<rect x="70" y="326" width="235" height="94" rx="14" class="node"/>
+<text x="91" y="362" class="label">Raw + manifiestos</text><text x="91" y="389" class="small">Originales y hash SHA-256</text>
+<path d="M188 284V320" class="edge"/>
+<rect x="365" y="190" width="240" height="94" rx="14" class="dark"/>
+<text x="386" y="226" class="label white">API + HTML</text><text x="386" y="253" class="small white">Token, validación y consultas</text>
+<rect x="365" y="326" width="240" height="94" rx="14" class="node"/>
+<text x="386" y="362" class="label">Cola persistente</text><text x="386" y="389" class="small">ops.Job · idempotencia</text>
+<path d="M485 284V320" class="edge"/>
+<rect x="365" y="468" width="240" height="106" rx="14" class="dark"/>
+<text x="386" y="505" class="label white">Worker Python</text><text x="386" y="532" class="small white">ETL, análisis y solicitudes IA</text><text x="386" y="555" class="small white">Lease 120 s · heartbeat 30 s</text>
+<path d="M485 420V461" class="edge"/><path d="M188 420V520H358" class="edge"/>
+<rect x="665" y="190" width="275" height="384" rx="17" class="node"/>
+<text x="688" y="225" class="label">SQL Server</text>
+<rect x="688" y="246" width="228" height="65" rx="9" fill="#e8efdf"/><text x="706" y="272" class="label">Bronze</text><text x="706" y="296" class="small">Origen y trazabilidad</text>
+<rect x="688" y="329" width="228" height="65" rx="9" fill="#e8efdf"/><text x="706" y="355" class="label">Silver</text><text x="706" y="379" class="small">Calidad y elegibilidad</text>
+<rect x="688" y="412" width="228" height="65" rx="9" fill="#d7e8b5"/><text x="706" y="438" class="label">Gold</text><text x="706" y="462" class="small">Estrella + snapshots</text>
+<text x="688" y="514" class="small">Cola, auditoría, alertas y respuestas</text><text x="688" y="542" class="small">Volumen persistente · roles SQL</text>
+<path d="M605 520H658" class="edge"/><path d="M665 237H612" class="edge"/>
+<rect x="1000" y="190" width="325" height="94" rx="14" class="node"/>
+<text x="1022" y="226" class="label">Dashboards HTML</text><text x="1022" y="253" class="small">Estratégico · Operativo · Chat</text>
+<path d="M605 210H640V177H1162V184" class="edge"/>
+<rect x="1000" y="326" width="325" height="94" rx="14" class="node"/>
+<text x="1022" y="362" class="label">Detector determinista</text><text x="1022" y="389" class="small">Demanda · importe · duración</text>
+<path d="M940 373H993" class="edge"/>
+<rect x="1000" y="468" width="325" height="106" rx="14" class="node"/>
+<text x="1022" y="505" class="label">Modelo Power BI</text><text x="1022" y="532" class="small">M + DAX nativo verificado</text><text x="1022" y="555" class="small">Reporte PBIP visual no terminado</text>
+<path d="M940 520H993" class="edge"/>
+<rect x="70" y="631" width="280" height="103" rx="14" class="node"/>
+<text x="91" y="669" class="label">Flyway migrate</text><text x="91" y="696" class="small">20 migraciones versionadas</text><text x="91" y="718" class="small">Termina antes de API / worker</text>
+<path d="M350 683H802V581" class="edge dash"/>
+<rect x="1000" y="631" width="325" height="103" rx="14" class="node"/>
+<text x="1022" y="669" class="label">Validación y evidencia</text><text x="1022" y="696" class="small">IDs de hechos, cifras inmutables</text><text x="1022" y="718" class="small">Estados, modelo y tokens en SQL</text>
+<path d="M1000 400H955V550H947" class="edge"/>
+<rect x="365" y="811" width="575" height="93" rx="14" fill="#19382f"/>
+<text x="389" y="849" class="label white">Azure AI Foundry · GPT-4.1-mini</text><text x="389" y="878" class="small white">Explicaciones / selección de evidencia · clave solo en worker</text>
+<path d="M485 574V804" class="edge"/><path d="M940 858H1162V741" class="edge"/>
+<text x="55" y="847" class="small">CI: GitHub Actions</text><text x="55" y="874" class="small">Pruebas + locks + artefactos</text>
+<text x="1000" y="843" class="small">Azure no detecta ni calcula KPI.</text><text x="1000" y="870" class="small">Sin entrenamiento propio.</text>
+</svg>

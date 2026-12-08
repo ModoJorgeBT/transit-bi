@@ -1,6 +1,6 @@
 # TRANSIT BI
 
-Plataforma académica para analizar NYC Yellow Taxi por mes. Entrega visual principal **HTML**, con modelo dimensional, consultas M y DAX conservados. Contrato 5.2.0; decisiones [ADR-0013](docs/adr/0013-html-primary-bi.md) y [ADR-0014](docs/adr/0014-multimonth.md).
+Plataforma académica para analizar NYC Yellow Taxi por mes. Entrega visual principal **HTML**, con modelo dimensional, consultas M y DAX conservados. Contrato 5.3.0; decisiones [ADR-0013](docs/adr/0013-html-primary-bi.md), [ADR-0014](docs/adr/0014-multimonth.md) y [ADR-0015](docs/adr/0015-grounded-data-chat.md).
 
 ## Abrir la solución
 
@@ -9,6 +9,16 @@ En el equipo configurado: [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Dent
 - **Estratégico:** volumen, importes elegibles, distancia/duración, tendencia, día de semana/hora, zonas/rutas y pagos/propinas.
 - **Operativo:** matriz día/hora, conciliación y calidad por archivo, alertas por regla/severidad/estado, hipótesis y comprobaciones de explicaciones persistidas.
 - El filtro final de fecha es exclusivo. Alertas no responden a destino/pago; calidad por regla conserva el alcance del archivo. Los límites están visibles.
+
+## Asistente Azure en el HTML — T-087
+
+Conecta con el token habitual y pulsa **Asistente IA ↓**. Aplica primero el mes, fechas y zonas; pregunta, por ejemplo, «¿Cuántos viajes hubo?» o «¿Qué día tuvo mayor actividad?». Cada respuesta conserva su snapshot/filtros y fuentes, aunque cambies la selección después. Las preguntas son independientes; no hay memoria de conversación enviada al modelo. No introduzcas claves ni datos personales.
+
+Azure selecciona hechos calculados por el servidor; los textos y cifras se muestran desde esa evidencia. Cobertura: indicadores existentes, mayor/menor volumen por día/hora, cinco zonas principales, tres rutas principales, pagos, conciliación del archivo y conteo/estado de alertas. Las preguntas fuera de cobertura reciben una limitación. No ejecuta SQL generado ni modifica datos.
+
+`AI_CHAT_ENABLED=true` habilita el chat en API/worker, utilizando las variables Azure ya configuradas solo en el worker. Es independiente de `AI_ENABLED`: las explicaciones masivas continúan deshabilitadas. Cada pregunta nueva puede generar una llamada facturable; límite global de 20 preguntas por día UTC, incluidas las fallidas. Reenviar la misma pregunta con los mismos filtros en la sesión reutiliza el trabajo. Una llamada reservada no se repite automáticamente después de una interrupción. Desactivar el chat no impide consultar resultados guardados.
+
+Implementación, pruebas y límites de validación en [EV-T-087](docs/evidence/T-087/evidence.md). Una única pregunta real autorizada verificó Azure y el total aceptado de enero; 374 unitarias, 26 controles SQL y 11 controles Edge complementan esa validación. Una respuesta no acredita calidad semántica general. Las pruebas sintéticas del selector están identificadas y separadas de la respuesta real. La implementación existente de explicaciones reales conserva su evidencia separada.
 
 ## Incorporar otro mes
 
@@ -40,6 +50,8 @@ La entrega inicial acredita **330 pruebas unitarias**, SQL Server real en CI, re
 Trazabilidad: [plan](plan.md), [matriz](docs/validation.md), [estado CSV](docs/task-status.csv), [desglose por tarea](docs/task-reconciliation.md) y [acta](docs/acceptance.md). Fuentes vigentes en [evidencias finales](docs/evidence/final/README.md); las anteriores se conservan como históricas.
 
 ## Operación y entrega
+
+Actualización documental T-088 (2026-12-08), revisada contra la consigna Cenfotec: [fuente completa para NotebookLM](docs/entregables/guia-presentacion-notebooklm.md), [documento técnico E4 PDF con anexo E7](docs/entregables/documento-tecnico-final.pdf), [manual/runbook PDF](docs/entregables/manual-usuario-y-runbook.pdf), [técnico Markdown](docs/entregables/documento-tecnico-final.md) y [manual Markdown](docs/entregables/manual-usuario-y-runbook.md). Los Word canónicos se actualizaron; la presentación PPTX original conserva su corte histórico. Se distinguen implementación, propuestas de soporte/TCO a tres años y brechas de consigna. Generación y verificación en [EV-T-088](docs/evidence/T-088/evidence.md).
 
 - [Runbook](docs/runbook.md): arranque, migraciones, roles, refresh, reintentos y backup/restore. No hay reset de datos al arrancar.
 - [Demostración de las ocho preguntas](docs/demo.md), [benchmark](docs/benchmark.md) y [recorrido integral](docs/end-to-end-validation.md).

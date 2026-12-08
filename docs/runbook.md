@@ -1,6 +1,18 @@
 # Operación y recuperación — Transit BI
 
-Entrega visual principal: HTML. Modelo TMSL/M/DAX conservado. Contrato 5.2.0; ADR-0013/0014. Los resultados iniciales de cierre 5.1 se conservan como baseline.
+Entrega visual principal: HTML. Modelo TMSL/M/DAX conservado. Contrato 5.3.0; ADR-0013/0014/0015. Los resultados iniciales de cierre 5.1 se conservan como baseline. Guía de entrega revisada contra la consigna: [manual E7](entregables/manual-usuario-y-runbook.md), también integrado en el técnico E4.
+
+## Chat de datos — ampliación 5.3.0, T-087
+
+El botón **Asistente IA ↓** abre el panel común a ambas vistas. Aplica los filtros antes de preguntar; el chat utiliza los filtros del último resultado cargado, no cambios aún sin aplicar. Las respuestas anteriores conservan el alcance que tenían al enviarse.
+
+Configura `AI_CHAT_ENABLED=true` en `.env` y recrea API/worker con `docker compose --profile application up -d api worker`. Azure usa `AI_ENDPOINT`, `AI_API_KEY` y `AI_MODEL_CONFIG_ID` solo en worker. No se necesita habilitar `AI_ENABLED`. La actualización inicial requiere renderizar/aplicar/validar V020 y reconstruir las imágenes; `python infra/bi/deploy_chat.py` realiza esa actualización local preservando snapshots y registra EV-T-087, sin llamar al proveedor.
+
+Máximo compartido: 20 preguntas nuevas por día UTC. Se reserva una plaza incluso si Azure falla o la pregunta queda fuera de cobertura. Se exige Idempotency-Key para POST `/api/v1/bi/questions`; GET `/api/v1/bi/questions/{job_id}` consulta el resultado. El HTML reutiliza la clave de la última pregunta idéntica durante la sesión. No se reintenta automáticamente una llamada Azure reservada tras interrupción; `chat_attempt_interrupted` indica ese caso. Una pregunta nueva genera una nueva reserva y puede generar gasto. `chat_daily_budget` devuelve 429. `AI_CHAT_ENABLED=false` deshabilita nuevos envíos; los resultados existentes siguen consultables.
+
+Ante fallos, consulta el código controlado del resultado: autenticación, cuota, timeout, contexto o salida inválida. No se muestran excepciones del proveedor. Las preguntas y respuestas quedan persistidas localmente; no introduzcas secretos. La prueba de navegador intercepta respuestas únicamente dentro del navegador de prueba; no instala un proveedor sintético en el producto. Se validó una consulta real Azure autorizada el 2026-12-08, separada de las pruebas sintéticas. El worker usa `AI_MODELS_PATH=/app/infra/docker/config/models.json` para resolver el registro dentro de la imagen instalada.
+
+`infra/bi/verify_chat_live.py` conserva una clave idempotente fija de esa prueba autorizada. No cambiarla ni crear nuevas pruebas pagadas sin autorización. La opción `--resume-before-provider` solo reanuda ese mismo trabajo si falló por procesamiento, sin resultado y sin reserva de proveedor; nunca repite una llamada ya reservada. El fallo inicial por ruta de modelos no llegó al proveedor; la evidencia final acredita una sola llamada real.
 
 ## Uso en este equipo
 
@@ -35,7 +47,7 @@ Configurar `SQL_USER`/`SQL_PASSWORD` de la aplicación con su cuenta no administ
 
 Construir la imagen Python con `docker build -f infra/docker/Dockerfile --build-arg TRANSIT_CODE_COMMIT=<commit> -t transit-bi-python:final .`, establecer `TRANSIT_PYTHON_IMAGE` y `TRANSIT_MIGRATE_IMAGE` a las imágenes construidas y ejecutar `docker compose --profile application up -d api worker`.
 
-`python infra/bi/verify_runtime.py` realiza la actualización y prueba de reinicio explícitas, preserva volúmenes y deshabilita IA para esa ejecución. No es un import ni un reset. La API debe retornar 200 en `/health/live` y `/health/ready`; readiness exige dieciocho migraciones SQL.
+`infra/bi/verify_runtime.py` conserva el procedimiento del cierre histórico 5.1 y escribe su evidencia histórica; no usarlo para sobrescribir el cierre con otra versión. La actualización local actual del chat se acredita en `infra/bi/deploy_chat.py` y EV-T-087. La API debe retornar 200 en `/health/live` y `/health/ready`; readiness exige veinte migraciones SQL y no comprueba Azure.
 
 ## Datos, refresh y reintentos
 

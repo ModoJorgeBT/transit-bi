@@ -1,0 +1,49 @@
+{
+  "result": "passed",
+  "verified_at_utc": "2026-12-08T18:25:36.592040+00:00",
+  "command": "python infra/bi/verify_chat_live.py",
+  "authorization": "User explicitly authorized one real question on 2026-12-08",
+  "job_id": "893f3e9b-eb5c-45cf-8bbb-1679113170c4",
+  "checks": {
+    "job_completed": true,
+    "real_azure_origin": true,
+    "correct_grounded_fact": true,
+    "replay_same_job": true,
+    "tokens_recorded": true
+  },
+  "answer": {
+    "answer": "Viajes aceptados: 2,963,720.",
+    "answerable": true,
+    "evidence": [
+      {
+        "id": "metric.accepted_trips",
+        "text": "Viajes aceptados: 2,963,720."
+      }
+    ],
+    "limitations": [
+      "Cada pregunta es independiente y usa los filtros aplicados, sin comparar meses.",
+      "Las cifras provienen del warehouse; Azure selecciona evidencia y no calcula valores.",
+      "Importes registrados no son utilidad; propinas solo cubren tarjeta.",
+      "Las alertas son retrospectivas y no confirman causas ni fraude.",
+      "Rankings: volumen de viajes, cinco zonas y tres rutas principales; no otros ordenamientos."
+    ],
+    "model": "gpt-4.1-mini",
+    "origin": "azure_evidence_selection",
+    "scope": {
+      "date_from": "2024-01-01",
+      "date_to": "2024-02-01",
+      "dropoff_location_id": null,
+      "period": "2024-01",
+      "pickup_location_id": null,
+      "snapshot_id": "d0c49243-cb28-4253-867d-8f69161c1bdb"
+    }
+  },
+  "model": "gpt-4.1-mini",
+  "prompt_version": "chat-v1",
+  "input_tokens": 1283,
+  "output_tokens": 18,
+  "provider_reserved": true,
+  "automatic_provider_retries": 0,
+  "recovered_before_provider": true,
+  "scope": "One real question; not a statistical evaluation of semantic selection quality"
+}

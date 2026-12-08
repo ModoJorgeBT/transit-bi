@@ -18,10 +18,11 @@ from monitoring.observability import event
 from api.errors import ApiError,error_body
 from api.routes.data import router
 from api.routes import bi as _bi  # noqa: F401 -- registers dashboard route before include_router
+from api.routes import chat as _chat  # noqa: F401 -- T-087 / CHAT-002
 from api.security import authorize
 from fastapi.security import HTTPAuthorizationCredentials
 
-EXPECTED_MIGRATIONS = 19
+EXPECTED_MIGRATIONS = 20
 
 
 def migrations_ready(connection):

@@ -1,0 +1,9 @@
+{
+  "result": "passed",
+  "command": "python -m pytest tests/unit -q --basetemp=.cache/pytest-chat-final2 --junitxml=.cache/chat-unit.xml",
+  "tests": 374,
+  "failures": 0,
+  "errors": 0,
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "junit_sha256": "1b22aa0366db4da076a3307d813a0763144bbe4aed9e03f483e85bb3a6efdb74"
+}

@@ -94,6 +94,8 @@ jobs:
         run: python tests/integration/test_ai_budget.py
       - name: Multimes calendario y snapshots aislados
         run: python tests/integration/test_multimonth.py
+      - name: Chat con evidencia, presupuesto y recuperación sin consumo Azure
+        run: python tests/integration/test_data_chat.py
       - name: Verificar backup y restauración aislada
         run: python tests/integration/test_restore.py
       - name: Construir imagen de aplicación
@@ -106,5 +108,6 @@ jobs:
           path: |
             docs/evidence/final/
             docs/evidence/T-086/integration.json
+            docs/evidence/T-087/integration.json
             .cache/ci-results/
           retention-days: 7

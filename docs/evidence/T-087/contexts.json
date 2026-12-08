@@ -1,0 +1,17 @@
+{
+  "result": "passed",
+  "actual_published_data": true,
+  "new_azure_calls": 0,
+  "months": [
+    {
+      "period": "2024-02",
+      "context_characters": 3328,
+      "facts": 34
+    },
+    {
+      "period": "2024-01",
+      "context_characters": 3392,
+      "facts": 34
+    }
+  ]
+}

@@ -24,6 +24,7 @@ def authorize(request:Request,credentials:HTTPAuthorizationCredentials|None=Depe
     is_reader=bool(reader) and hmac.compare_digest(supplied,reader)
     if not (is_operator or is_reader):
         raise ApiError(401,'unauthorized')
-    if request.method!='GET' and not is_operator:
+    chat_question=request.method=='POST' and request.url.path=='/api/v1/bi/questions'
+    if request.method!='GET' and not is_operator and not chat_question:
         raise ApiError(403,'forbidden')
     return 'operator' if is_operator else 'reader'

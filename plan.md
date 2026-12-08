@@ -1,7 +1,7 @@
 # Plan — Transit BI
 
-**Versión:** 5.2.0 (cierre técnico con HTML principal, modelo/DAX y riesgo aceptado).
-**Fecha:** 2026-12-02.
+**Versión:** 5.3.0 (ampliación del chat Azure sobre la entrega HTML).
+**Fecha:** 2026-12-08.
 **Contrato base:** [spec.md](spec.md), versión 5.2.0.
 **Intención de negocio:** [intent.md](intent.md).  
 **Estado:** cierre técnico conciliado mediante evidencias por tarea y acta. Ver [aceptación](docs/acceptance.md), [desglose](docs/task-reconciliation.md) y [matriz](docs/validation.md). HTML es la entrega visual principal; no se afirma un reporte PBIP nativo.
@@ -303,3 +303,19 @@ Una simulación de IA no cerrará su integración real; un fixture no sustituir�
 | T-086 | OB-001, OB-002, OB-003, OB-004, OB-005, OB-006, OB-008 | RF-001 a RF-003, DAT-001 a DAT-006, DQ-003, API-002, API-009, API-013, API-014, BI-001, BI-014 | Parametrizar el período en adquisición/manifiesto/calidad/publicación y selección BI; conservar enero. | T-085 | src/ingestion/periods.py, módulos de pipeline/API/BI y migración aditiva | Meses arbitrarios, bisiesto/cambio de año, idempotencia y conflicto de hash/mes probados en SQL; febrero real conciliado y enero preservado; selector funcional sin nuevas llamadas IA. |
 
 **Cierre T-086 (contrato 5.2.0):** período mensual parametrizado, 350 unitarias, 39 controles SQL multimes, 19 migraciones y siete controles en Edge. Febrero real: 3.007.526 recibidos = 3.006.696 aceptados + 830 rechazados; enero preservado. Ver [evidencia](docs/evidence/T-086/evidence.md) y `docs/evidence/T-086/validation.json`. No se realizaron nuevas llamadas IA.
+
+### Añadido T-087 — asistente Azure en el HTML (2026-12-08)
+
+| Tarea | Objetivo | Requisitos | Descripción y resultado esperado | Dependencia | Código o artefacto previsto | Verificación de salida |
+| --- | --- | --- | --- | --- | --- | --- |
+| T-087 | OB-004, OB-007, OB-008 | CHAT-001 a CHAT-005, RNF-001, RNF-006, RNF-007, SEG-001 | Integrar preguntas sobre datos filtrados con selección Azure de evidencia, respuesta verificable, cola persistente, presupuesto e idempotencia; activación independiente de explicaciones. | T-086 | src/ai_agent/chat.py, API/worker/HTML, V020, ADR-0015 | Unitarias de grounding, autenticación y errores; SQL Server real para presupuesto/idempotencia/lease y persistencia; navegador real. Llamada Azure real separada de pruebas sin gasto. |
+
+**Cierre T-087:** integrada y habilitada en Docker local. 374 unitarias, 26 controles en SQL Server real, 11 controles en Edge y 20 migraciones. Una única consulta Azure autorizada seleccionó el hecho correcto de enero (2.963.720 viajes aceptados), con 1.283 tokens de entrada y 18 de salida; reenvío idempotente sin nueva llamada. Snapshots de enero/febrero conservados. EV-T-087: [evidencia](docs/evidence/T-087/evidence.md). Se corrigió la ruta del registro de modelos en el worker instalado; el fallo previo ocurrió antes de contactar al proveedor. Una respuesta real no acredita calidad estadística para todas las preguntas. No se efectuaron llamadas adicionales.
+
+### Ampliación documental T-088 — entrega según consigna Cenfotec (2026-12-08)
+
+| Tarea | Objetivo | Requisitos | Descripción y resultado esperado | Dependencia | Código o artefacto previsto | Verificación de salida |
+| --- | --- | --- | --- | --- | --- | --- |
+| T-088 | OB-005, OB-008 | RF-011, RNF-002, SDD-002, SDD-003, SDD-005, CA-005, CA-009, CA-011 | Revisar consigna del profesor; integrar cinco fases, resultados POC, SDD/TDD/MLOps, arquitectura, gobierno y soporte propuesto a tres años. Crear fuente Markdown para NotebookLM, documento técnico y manual/runbook actualizados. | T-087 | docs/entregables/*.md, documentos Word/PDF y EV-T-088 | Cobertura de E4/E7 y guía E6, contraste requisito/evidencia/brecha, cifras conciliadas, enlaces/formatos válidos, ausencia de secretos y distinción entre implementado, propuesto y pendiente. |
+
+**Cierre T-088:** se revisó la consigna Word del profesor y se integraron cinco fases, resultados POC, SDD/TDD/MLOps/LLMOps, arquitectura, comparativa ponderada, cronograma, RACI, TCO, gobierno y soporte a tres años. Fuente NotebookLM autocontenida, técnico E4 PDF (28 páginas) con anexo E7 y manual separado PDF (8 páginas), más Word/Markdown editables y diagrama. Validación documental de 22 controles; cifras, formatos, anexo, fuentes y ausencia de secretos. Se declaran brechas de tercera fuente, refresco desatendido y UAT; no se simula su implementación. Evidencia en `docs/evidence/T-088/validation.json`. Sin nuevas llamadas Azure ni despliegues funcionales.

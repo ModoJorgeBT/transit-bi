@@ -1,0 +1,21 @@
+{
+  "result": "passed",
+  "command": "node infra/reporting/print_academic_pdf.mjs",
+  "exported_at_utc": "2026-12-08T19:06:21.699Z",
+  "renderer": "Edg/158.0.4370.61",
+  "renderer_version": "@933a6f1fcbadb6aa7d2048f66b7228145e38e68d",
+  "documents": [
+    {
+      "name": "documento-tecnico-final",
+      "pages": 28,
+      "pdf_bytes": 622318
+    },
+    {
+      "name": "manual-usuario-y-runbook",
+      "pages": 8,
+      "pdf_bytes": 177000
+    }
+  ],
+  "external_uploads": 0,
+  "word_automation": "Unavailable for unattended export; same Markdown rendered locally using Edge"
+}

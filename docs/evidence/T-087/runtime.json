@@ -1,0 +1,49 @@
+{
+  "result": "passed",
+  "verified_at_utc": "2026-12-08T18:25:10.378067+00:00",
+  "command": "python infra/bi/deploy_chat.py",
+  "base_commit": "3b6d84937292b938b018adfe988dfdff0e987bc9",
+  "working_tree_changes": true,
+  "images": {
+    "TRANSIT_PYTHON_IMAGE": "sha256:5283fc6faaa1311d37a2cb7d954a317d795d944742fe3543a7396294e49a08df",
+    "TRANSIT_MIGRATE_IMAGE": "sha256:fc5a39622325bee80ae9104aa1f868a41c62058f33e24dcccb4e015eb6f05cb0"
+  },
+  "migrations": 20,
+  "before": [
+    [
+      "D0C49243-CB28-4253-867D-8F69161C1BDB",
+      "2024-01-01",
+      2963720
+    ],
+    [
+      "35B208BA-4583-4553-A2BC-572513DF2845",
+      "2024-02-01",
+      3006696
+    ]
+  ],
+  "after": [
+    [
+      "D0C49243-CB28-4253-867D-8F69161C1BDB",
+      "2024-01-01",
+      2963720
+    ],
+    [
+      "35B208BA-4583-4553-A2BC-572513DF2845",
+      "2024-02-01",
+      3006696
+    ]
+  ],
+  "snapshots_preserved": true,
+  "api_ready": 200,
+  "chat": {
+    "enabled": true,
+    "daily_limit": 20
+  },
+  "worker": {
+    "chat_enabled": true,
+    "alert_ai_enabled": false,
+    "azure_configured": true
+  },
+  "new_azure_calls": 0,
+  "live_azure_validation": "pending; interactive questions may incur charges"
+}

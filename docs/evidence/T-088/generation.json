@@ -1,0 +1,19 @@
+{
+  "result": "generated",
+  "command": "python infra/reporting/build_academic_delivery.py",
+  "generated_at_utc": "2026-12-08T19:08:15.513288+00:00",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "python_docx": "1.2.0",
+  "previous_docx_sha256": {
+    "documento-tecnico-final.docx": "75331ec5debc323e3d53833b06197d919c507b7fecd86b4f34cbdb02fc1d8333",
+    "manual-usuario-y-runbook.docx": "049d5fe347805092476d46ac81a2ae39a14618de4de7f66dbc36bcb8fb7599ce"
+  },
+  "backup_location": ".cache/previous-deliverables-20261208; local only",
+  "source_markdown": [
+    "documento-tecnico-final.md",
+    "manual-usuario-y-runbook.md",
+    "guia-presentacion-notebooklm.md"
+  ],
+  "new_ai_calls": 0,
+  "external_uploads": 0
+}

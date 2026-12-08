@@ -42,6 +42,9 @@ def run_once(settings, *, handler=None):
             elif job['kind']=='explanation':
                 from ai_agent.service import run_explanation_job
                 run_explanation_job(settings,job['parameters'])
+            elif job['kind']=='chat':
+                from ai_agent.chat import run_chat_job
+                run_chat_job(settings,job['parameters'],job_context=(job['job_id'],owner))
             else:
                 raise ValueError("unsupported_job_type")
     except SourceConflict:

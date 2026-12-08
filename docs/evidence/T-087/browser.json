@@ -1,0 +1,56 @@
+{
+  "result": "passed",
+  "verified_at_utc": "2026-12-08T18:21:23.694Z",
+  "command": "python tests/integration/test_browser_chat.py",
+  "checks": [
+    {
+      "name": "public_shell_renders",
+      "passed": true
+    },
+    {
+      "name": "live_chat_enabled",
+      "passed": true
+    },
+    {
+      "name": "shared_chat_visible",
+      "passed": true
+    },
+    {
+      "name": "applied_snapshot_sent",
+      "passed": true
+    },
+    {
+      "name": "answer_escapes_html",
+      "passed": true
+    },
+    {
+      "name": "source_details_rendered",
+      "passed": true
+    },
+    {
+      "name": "scope_visible",
+      "passed": true
+    },
+    {
+      "name": "same_question_reuses_job",
+      "passed": true
+    },
+    {
+      "name": "clear_conversation",
+      "passed": true
+    },
+    {
+      "name": "mobile_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "name": "no_javascript_exceptions",
+      "passed": true
+    }
+  ],
+  "check_count": 11,
+  "real_browser": "Edge",
+  "real_api_availability": true,
+  "answer_rendering": "synthetic response intercepted in browser only",
+  "new_provider_calls": 0
+}

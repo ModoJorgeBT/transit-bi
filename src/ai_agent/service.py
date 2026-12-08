@@ -139,7 +139,7 @@ MODELS_PATH = Path(__file__).parents[2] / 'infra' / 'docker' / 'config' / 'model
 def provider_from_environment(environ):
     if environ.get('AI_ENABLED') != 'true':
         raise ValueError('ai_disabled')
-    config = load_model(SimpleNamespace(ai_models_path=MODELS_PATH, ai_model_config_id=environ.get('AI_MODEL_CONFIG_ID') or AI_MODEL_CONFIG_ID))
+    config = load_model(SimpleNamespace(ai_models_path=environ.get('AI_MODELS_PATH') or MODELS_PATH, ai_model_config_id=environ.get('AI_MODEL_CONFIG_ID') or AI_MODEL_CONFIG_ID))
     if config['provider'] != 'azure_openai_responses':
         raise ValueError('ai_not_configured')
     endpoint, api_key = environ.get(config['endpoint_env'], ''), environ.get(config['api_key_env'], '')

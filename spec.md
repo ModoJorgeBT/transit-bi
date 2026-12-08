@@ -1,8 +1,8 @@
 # Spec — Transit BI
 
-**Versión del contrato:** 5.2.0.
+**Versión del contrato:** 5.3.0.
 **Estado:** contrato vigente de entrega; implementación y límites acreditados en la matriz y evidencias.
-**Fecha:** 2026-12-02.
+**Fecha:** 2026-12-08.
 **Documentos de origen:** [intent.md](intent.md) y `docs/architecture/Arquitectura Proyecto.jpeg`.  
 **MVP:** taxis amarillos, procesamiento histórico por lotes mensuales; baseline `2024-01` y soporte de otros meses compatibles mediante T-086.
 
@@ -15,6 +15,18 @@ Conforme a ADR-0013, HTML es la visualización principal para T-069–T-076, BI-
 El período se recibe como YYYY-MM válido y se valida en servidor. API-002 acepta meses calendáricos distintos del baseline; DQ-003 compara el pickup con el mes de SourceFile, con fin exclusivo calculado y año bisiesto. DAT-001 genera la URL oficial por período sin aceptar URLs del usuario. SourceFile/publicación/caché y dashboard se aíslan por mes. Las columnas físicas compatibles y los límites de catálogos siguen vigentes; un mes nuevo no autoriza interpretar campos nuevos ni mezclar snapshots. Enero conserva su evidencia histórica. Ver ADR-0014.
 
 ## 1. Convenciones y autoridad del contrato
+
+### Chat de datos — T-087 (2026-12-08)
+
+| ID | Requisito |
+| --- | --- |
+| CHAT-001 | El HTML permitirá preguntas independientes de hasta 500 caracteres sobre el snapshot, fechas y zonas aplicados. Mostrará el alcance de cada respuesta, fuentes y límites; cambiar filtros no reinterpretará respuestas anteriores. |
+| CHAT-002 | API autenticada reader/operator: POST `/api/v1/bi/questions` con Idempotency-Key encola; GET `/api/v1/bi/questions/{job_id}` consulta. No habrá llamadas Azure ni agregación pesada dentro del POST. |
+| CHAT-003 | El worker construirá hechos mediante consultas parametrizadas existentes. Azure seleccionará únicamente IDs de evidencia en JSON estricto; el servidor compondrá la respuesta con textos y cifras originales. Rechazará referencias desconocidas, duplicadas o JSON inválido. Sin SQL libre, herramientas externas ni historial conversacional enviado al modelo. |
+| CHAT-004 | Usar `AI_CHAT_ENABLED`, independiente de `AI_ENABLED`. Máximo global de 20 preguntas nuevas por día UTC, reservado transaccionalmente; reenvío idempotente no consume otra reserva. Máximo una llamada por trabajo, sin reintento automático tras reserva de proveedor, para evitar cobros duplicados ante lease/reinicio. Timeout 30 s, contexto 6000 caracteres y salida 800 tokens. |
+| CHAT-005 | Persistir resultado, evidencia, versión de prompt, modelo y tokens disponibles en SQL Server. Claves solo en worker; no enviarlas al navegador ni guardarlas en logs. IA desactivada/proveedor fallido no afectará al dashboard. Preguntas fuera de los hechos disponibles responderán con cobertura insuficiente. |
+
+Cobertura: indicadores existentes, día/hora de mayor o menor volumen, cinco zonas principales de origen/destino, tres rutas principales, pagos, conciliación del archivo y conteo de alertas. No cubre datos por viaje, comparaciones entre meses, búsqueda externa, causas, predicción ni consultas arbitrarias. Fechas y zonas se cambian en los filtros del dashboard, no mediante la pregunta. ADR-0015.
 
 | ID | Requisito |
 | --- | --- |

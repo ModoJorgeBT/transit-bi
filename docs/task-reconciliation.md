@@ -2,6 +2,10 @@
 
 Corte documental: 2026-12-02. Plan 5.2.0; contrato spec.md 5.2.0. 86 tareas: 0 en curso, 0 pendientes, 0 bloqueada y 86 terminadas. No es un porcentaje de avance del MVP.
 
+Actualización 2026-12-08: contrato/plan 5.3.0, T-087 terminada; inventario actual de 87 tareas terminadas. La conciliación detallada anterior conserva su corte histórico. T-087 añade chat HTML con Azure, 374 unitarias, 26 controles SQL real, 11 Edge y una consulta real autorizada con evidencia correcta. Referencias: [EV-T-087](evidence/T-087/evidence.md), [matriz](validation.md), `task-status.csv`. La calidad semántica general no se infiere de una sola pregunta.
+
+Actualización documental posterior T-088: 88 tareas terminadas, con fuente NotebookLM, técnico de cinco fases y E7 en Markdown/Word/PDF. Validación de 22 controles documentales; [EV-T-088](evidence/T-088/evidence.md). No agrega una fuente de datos, un scheduler ni una aceptación académica externa; conserva sus brechas explícitas.
+
 Fuente estructurada: [task-status.csv](task-status.csv). Relaciones completas por requisito/tarea/prueba prevista en [traceability.csv](traceability.csv). Evidencias históricas inspeccionadas; las suites SQL/Power BI/IA no se reejecutaron en esta conciliación.
 
 “Verificado” se limita al alcance y tipo de evidencia citado; “pendiente” reproduce el trabajo faltante y su comprobación contractual. Una confirmación del usuario no sustituye pruebas de refresh/modelo. Solo se cierran tareas con su criterio de salida y dependencias satisfechos; la aceptación global conserva sus pendientes.

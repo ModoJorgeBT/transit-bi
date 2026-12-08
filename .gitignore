@@ -80,3 +80,5 @@ Thumbs.db
 Desktop.ini
 *.tmp
 *.part
+# Archivos temporales de Office; conservar localmente mientras el documento esté abierto.
+~$*

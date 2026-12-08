@@ -171,4 +171,20 @@ Comandos históricos y entradas constan en los informes enlazados; no fueron eje
 
 ## Aceptación del MVP
 
+### Actualización documental — T-088
+
+OB-005/OB-008; RF-011, RNF-002, SDD-002/003/005, CA-005/009/011. Entrega según consigna suministrada: fuente NotebookLM autocontenida, técnico E4 de cinco fases y manual E7 integrado como anexo y separado. 22 verificaciones documentales, PDF de 28/8 páginas, Word válidos, cifras/ponderaciones/TCO comprobados y ausencia de secretos conocidos. Evidencia: `docs/evidence/T-088/validation.json`. Las brechas de tercera fuente independiente, refresco desatendido, UAT, SLA y continuidad productiva se conservan explícitas. No es una nueva aceptación académica externa ni una repetición de las suites funcionales.
+
+### Ampliación 5.3.0 — T-087
+
+La matriz de la entrega 5.1 y T-086 conserva sus evidencias históricas. El inventario vigente añade cinco requisitos CHAT (199 IDs totales) y la tarea 87. Esta ampliación no revalida el cierre académico anterior.
+
+| Objetivo | Requisitos | Tarea | Artefactos | Verificación | Evidencia y estado |
+| --- | --- | --- | --- | --- | --- |
+| OB-004, OB-007, OB-008 | CHAT-001, CHAT-002 | T-087 | HTML/chat.js, routes/chat.py | HTTP autenticado, filtros y fuentes en Edge real | EV-T-087; implementación local verificada |
+| OB-004, OB-007 | CHAT-003 | T-087 | ai_agent/chat.py, prompts/chat-v1.txt, read model compartido | Selección cerrada, rechazo de IDs inventados y respuesta determinista; pruebas sintéticas y una consulta Azure real autorizada | EV-T-087/live.json; correcta evidencia de viajes aceptados en enero |
+| OB-007, OB-008 | CHAT-004, CHAT-005 | T-087 | V020, worker, Settings y Compose | SQL Server real: idempotencia, 20 reservas concurrentes, recuperación sin repetir llamada, permisos y persistencia | EV-T-087; verificado sin consumo Azure |
+
+T-087 terminada para el alcance autorizado: 374 unitarias, 26 controles SQL, 11 controles Edge y una consulta Azure real (1.283 tokens de entrada, 18 de salida). El reenvío idempotente reutilizó la respuesta. La consulta real acredita conectividad y selección correcta de un hecho; no mide precisión semántica sobre un conjunto representativo. Los tests sintéticos se conservan identificados como tales.
+
 CA-001 a CA-011 acreditados para la entrega técnica 5.1. HTML es la visualización principal autorizada; DAX nativo y proveedor real se acreditan con evidencias separadas. La clave no rotada es un riesgo aceptado, no remediado. Acta: docs/acceptance.md.

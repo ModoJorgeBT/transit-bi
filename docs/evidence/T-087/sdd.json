@@ -1,0 +1,53 @@
+{
+  "verified_at_utc": "2026-12-08T18:26:52.831257+00:00",
+  "task": "T-087",
+  "objective": "OB-008",
+  "requirements": [
+    "SDD-001",
+    "SDD-002",
+    "SDD-003",
+    "SDD-004",
+    "SDD-005"
+  ],
+  "command": ".\\.venv\\Scripts\\python.exe docs/evidence/T-001/validate_sdd.py",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "spec_version": "5.3.0",
+  "plan_version": "5.3.0",
+  "result": "passed",
+  "known_ids": 199,
+  "task_count": 87,
+  "objectives_covered": [
+    "OB-001",
+    "OB-002",
+    "OB-003",
+    "OB-004",
+    "OB-005",
+    "OB-006",
+    "OB-007",
+    "OB-008"
+  ],
+  "dependency_graph": "acyclic",
+  "semantic_review": [
+    "Tareas se mantienen en el alcance de intent y conservan IDs",
+    "Evidencia parcial separada de requisitos/PR completos y pendientes",
+    "Desconocido -1 alineado en DW, detector, API y tareas",
+    "PR-015 aislado del pipeline; DQ-005 conserva rechazo NULL",
+    "Flyway JDBC separado de Python/ODBC; ampliación multimes aditiva ADR-0014"
+  ],
+  "business_decisions": "Aprobación humana registrada en ADR-0008/0009",
+  "artifact_sha256": {
+    "intent.md": "bbe85f24d3eef0da010975fffc7ace8c69bed8f774302843692fb992960a911d",
+    "spec.md": "53c5e7e177c8ae4ff00183730f9a82500b302ab0777cef8d69402659f6ad1d13",
+    "plan.md": "28b1598ddb560f2829639b1c94bbfbd6e6fa0a3d23d2c127d3457fd723088a45",
+    "docs/evidence/template.md": "c921dbd40972e31cc189b91e5eaa5b67c8dce6df883b61f28598922477130c7b",
+    "docs/adr/0008-sdd-unknown-zone-and-semantic-oracle.md": "11f62b271c6c98d97a149cf5293b4ceeb70050466880c6cb9dcb099d5566e406",
+    "docs/adr/0009-flyway-migrations.md": "1db16a85f47c6da548eb2a6d017f11d6b292885504e2eece1e601b6364835fd2",
+    "docs/evidence/T-001/validate_sdd.py": "b7bf9abb16b2888b7acdf04307d5493e4c8e0f03977ddcee87eefbe33ef4fb01"
+  },
+  "not_executed": [
+    "SQL/ETL",
+    "Medidas DAX en Power BI",
+    "Detector/IA/API/CI"
+  ],
+  "scope": "Revalidación SDD multimes T-086; el cierre T-001 original se conserva sin sobrescribir"
+}

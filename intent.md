@@ -9,6 +9,8 @@ La entrega visual principal son dos dashboards HTML sobre Gold/API, por decisió
 
 Ampliación T-086 autorizada: incorporar cualquier período mensual válido con esquema Yellow Taxi compatible, conservando snapshots e historial. Enero sigue como baseline y febrero como validación inicial; no se limita la implementación a esos meses.
 
+Ampliación T-087 autorizada (2026-12-08): añadir al HTML un asistente Azure para preguntas independientes sobre los indicadores, rankings, calidad y alertas del snapshot y filtros seleccionados. Sus respuestas citarán hechos calculados por el servidor. No ejecutará SQL generado, modificará datos ni confirmará causalidad. El chat tendrá activación y presupuesto separados de las explicaciones de alertas existentes.
+
 ## 1. Contexto y justificación del proyecto
 
 Transit BI es una plataforma analítica para estudiar el comportamiento del transporte de taxis de Nueva York mediante datos de viajes de la NYC Taxi & Limousine Commission (TLC). Su finalidad es identificar patrones de movilidad, evaluar indicadores económicos y operativos, detectar comportamientos atípicos y generar alertas explicadas por un agente de inteligencia artificial.

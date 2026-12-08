@@ -1,0 +1,38 @@
+{
+  "verified_at_utc": "2026-12-08T19:16:54.735517+00:00",
+  "tasks": [
+    "T-087",
+    "T-088"
+  ],
+  "objectives": [
+    "OB-004",
+    "OB-005",
+    "OB-007",
+    "OB-008"
+  ],
+  "action": "prepare user-authorized commit and push",
+  "branch": "ci/t006-20261201",
+  "unit_tests": 374,
+  "lint": "passed",
+  "gitleaks": {
+    "verified_at_utc": "2026-12-08T19:15:46.933623+00:00",
+    "scanner": "Gitleaks 8.30.1",
+    "result": "passed",
+    "history_findings": 0,
+    "candidate_findings": 0,
+    "positive_control_detected": true,
+    "candidate_files": 679,
+    "redaction": "100%",
+    "secret_values_logged": false
+  },
+  "documents": "22 checks passed",
+  "git_diff_check": "passed",
+  "new_azure_calls": 0,
+  "office_lock_files": "ignored; local bytes preserved",
+  "publication_note": "Resource hostname redacted from approved-payload copy; full approved file retained only in ignored cache",
+  "payload_review_sha256": "8285bfc8e97e586c00aaac5812d76c8b858626ec2b576bb0462c746f709f653b",
+  "not_repeated": [
+    "SQL integration already evidenced in T-087; no new SQL changes since that validation",
+    "No new provider calls"
+  ]
+}

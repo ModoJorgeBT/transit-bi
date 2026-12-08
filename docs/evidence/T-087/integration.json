@@ -1,0 +1,116 @@
+{
+  "result": "passed",
+  "command": "python tests/integration/test_data_chat.py",
+  "database": "TransitBI_chat_92680d5f",
+  "real_sql_server": true,
+  "synthetic_provider_only": true,
+  "new_azure_calls": 0,
+  "verified_at_utc": "2026-12-08T12:14:25.014336-06:00",
+  "checks": [
+    {
+      "name": "ingestion_queued_2024-01",
+      "passed": true
+    },
+    {
+      "name": "ingestion_worker_2024-01",
+      "passed": true
+    },
+    {
+      "name": "published_2024-01",
+      "passed": true
+    },
+    {
+      "name": "ingestion_queued_2024-02",
+      "passed": true
+    },
+    {
+      "name": "ingestion_worker_2024-02",
+      "passed": true
+    },
+    {
+      "name": "published_2024-02",
+      "passed": true
+    },
+    {
+      "name": "reader_enqueues_without_provider",
+      "passed": true
+    },
+    {
+      "name": "pending_result_null",
+      "passed": true
+    },
+    {
+      "name": "idempotency_same_job",
+      "passed": true
+    },
+    {
+      "name": "idempotency_conflict",
+      "passed": true
+    },
+    {
+      "name": "invalid_scope_rejected",
+      "passed": true
+    },
+    {
+      "name": "unknown_zone_rejected",
+      "passed": true
+    },
+    {
+      "name": "real_worker_dispatch",
+      "passed": true
+    },
+    {
+      "name": "answer_persisted_and_grounded",
+      "passed": true
+    },
+    {
+      "name": "monthly_isolation",
+      "passed": true
+    },
+    {
+      "name": "one_provider_call",
+      "passed": true
+    },
+    {
+      "name": "completed_replay_no_spend",
+      "passed": true
+    },
+    {
+      "name": "unknown_evidence_rejected",
+      "passed": true
+    },
+    {
+      "name": "claim_interrupted_job",
+      "passed": true
+    },
+    {
+      "name": "recovery_does_not_repeat_paid_call",
+      "passed": true
+    },
+    {
+      "name": "worker_independent_off_switch",
+      "passed": true
+    },
+    {
+      "name": "concurrent_daily_budget",
+      "passed": true
+    },
+    {
+      "name": "replay_works_after_budget_exhausted",
+      "passed": true
+    },
+    {
+      "name": "api_cannot_update_chat_result",
+      "passed": true
+    },
+    {
+      "name": "stale_owner_cannot_publish",
+      "passed": true
+    },
+    {
+      "name": "api_worker_not_sa",
+      "passed": true
+    }
+  ],
+  "check_count": 26
+}

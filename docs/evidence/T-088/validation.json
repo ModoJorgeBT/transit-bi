@@ -1,0 +1,163 @@
+{
+  "task": "T-088",
+  "result": "passed",
+  "objective": [
+    "OB-005",
+    "OB-008"
+  ],
+  "contract": "5.3.0",
+  "verified_at_utc": "2026-12-08T19:16:06.013944+00:00",
+  "command": "python infra/reporting/validate_academic_delivery.py --assignment <supplied-docx>",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "base_commit": "3b6d84937292b938b018adfe988dfdff0e987bc9",
+  "working_tree_changes": true,
+  "assignment_name": "Proyecto Final Visualización Cenfotec (3).docx",
+  "assignment_sha256": "e42e2c3f95d1cee66ba373c81dbf7dcad50ba966ec12b83415e8fcad1efff75c",
+  "checks": [
+    {
+      "name": "five_phases",
+      "passed": true
+    },
+    {
+      "name": "notebook_self_contained",
+      "passed": true
+    },
+    {
+      "name": "methodologies_and_architecture",
+      "passed": true
+    },
+    {
+      "name": "professor_planning_coverage",
+      "passed": true
+    },
+    {
+      "name": "explicit_academic_gaps",
+      "passed": true
+    },
+    {
+      "name": "no_fictitious_training_or_uat",
+      "passed": true
+    },
+    {
+      "name": "manual_user_and_support_parts",
+      "passed": true
+    },
+    {
+      "name": "presentation_fifteen_minutes",
+      "passed": true
+    },
+    {
+      "name": "weighted_comparison_arithmetic",
+      "passed": true
+    },
+    {
+      "name": "tco_arithmetic",
+      "passed": true
+    },
+    {
+      "name": "poc_counts_reconcile",
+      "passed": true
+    },
+    {
+      "name": "units_and_factual_limits",
+      "passed": true
+    },
+    {
+      "name": "documento-tecnico-final_word_text_and_tables",
+      "passed": true
+    },
+    {
+      "name": "documento-tecnico-final_pdf_signature",
+      "passed": true
+    },
+    {
+      "name": "e7_annex_in_e4_word",
+      "passed": true
+    },
+    {
+      "name": "manual-usuario-y-runbook_word_text_and_tables",
+      "passed": true
+    },
+    {
+      "name": "manual-usuario-y-runbook_pdf_signature",
+      "passed": true
+    },
+    {
+      "name": "pdf_renderer_success",
+      "passed": true
+    },
+    {
+      "name": "actual_teacher_document_reviewed",
+      "passed": true
+    },
+    {
+      "name": "no_known_secrets_in_sources_or_word",
+      "passed": true
+    },
+    {
+      "name": "markdown_utf8_accents",
+      "passed": true
+    },
+    {
+      "name": "task_registered",
+      "passed": true
+    }
+  ],
+  "check_count": 22,
+  "word": {
+    "documento-tecnico-final": {
+      "tables": 23,
+      "text_characters": 65692
+    },
+    "manual-usuario-y-runbook": {
+      "tables": 2,
+      "text_characters": 17112
+    }
+  },
+  "artifacts": {
+    "docs/entregables/documento-tecnico-final.md": {
+      "bytes": 52877,
+      "sha256": "d893d846a130a1b5c0df7d21ecff20efe6ac8185c8bede561350594acd0b8ece"
+    },
+    "docs/entregables/manual-usuario-y-runbook.md": {
+      "bytes": 17406,
+      "sha256": "79520a3ed4c48f630b84fe9cbfe39c75a48244aac5e8a4b76df16e2bb4f96ef5"
+    },
+    "docs/entregables/guia-presentacion-notebooklm.md": {
+      "bytes": 77097,
+      "sha256": "b7353177b40c4c00044180cf4daea367ed533701c1d1921f4255dda3f64a0814"
+    },
+    "docs/entregables/documento-tecnico-final.docx": {
+      "bytes": 164413,
+      "sha256": "d3e653d9807eca8fe49e285439dde14fae1545945dc6e54b11a96081a3924066"
+    },
+    "docs/entregables/manual-usuario-y-runbook.docx": {
+      "bytes": 44988,
+      "sha256": "54b9b1c4ac8addf4381d8cc60dea27c5b5543afff059030498e4fb4b55991edc"
+    },
+    "docs/entregables/documento-tecnico-final.pdf": {
+      "bytes": 622318,
+      "sha256": "97aa71801a5220bec088ff06c3bd1319ca314c5774abb70f05648af0c98195fe"
+    },
+    "docs/entregables/manual-usuario-y-runbook.pdf": {
+      "bytes": 177000,
+      "sha256": "1c6e6d96de3425409fe203f9a7051585d595d81ef0d42c5837d4035302fb44a4"
+    },
+    "docs/entregables/arquitectura-transit-bi.svg": {
+      "bytes": 5365,
+      "sha256": "5e32bc3649629b699f2e3e6a1e44d2448db8abfc9890f1eb2bf32b5335c64597"
+    },
+    "docs/entregables/arquitectura-transit-bi.png": {
+      "bytes": 98345,
+      "sha256": "977e08db9d28a1ab9c32bffcc6b1d2b482cef5e4a15f544ed396daf6016b2d11"
+    }
+  },
+  "new_service_deployments": 0,
+  "new_azure_calls": 0,
+  "not_executed": [
+    "No functional suites rerun for prose changes",
+    "No UAT claimed",
+    "No third source or scheduler implemented",
+    "No upload to NotebookLM"
+  ]
+}
